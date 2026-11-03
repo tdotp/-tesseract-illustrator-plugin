@@ -9,7 +9,7 @@ import { ROOT } from '../lib/fixtures.mjs'; import { REAL_SHA } from '../lib/a8.
 import { construirRC, VERSION_RC } from '../../tools/build/build-rc.mjs'; import { construirExperimental, EXP_IDS } from '../../tools/build/build-experimental.mjs'; import { verifyDir } from '../../tools/build/build.mjs';
 
 const E = path.join(ROOT, 'docs/release/evidencia'); const leer = (f) => JSON.parse(fs.readFileSync(path.join(E, f), 'utf8')); const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-let tmp, A, B, HEAD; const codigoIgualQueHead = () => spawnSync('git', ['-C', ROOT, 'diff', '--quiet', 'HEAD', '--', 'src', 'panel', 'experimental', 'tools/build']).status === 0;
+let tmp, A, B, HEAD; const codigoIgualQueHead = () => spawnSync('git', ['-C', ROOT, 'diff', '--quiet', 'HEAD', '--', 'src', 'panel', 'experimental', 'ui', 'tools/build']).status === 0;
 before(async () => { tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-rc-test-')); HEAD = execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); A = await construirRC({ commit: HEAD, out: path.join(tmp, 'a') }); B = await construirRC({ commit: HEAD, out: path.join(tmp, 'b') }); });
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 

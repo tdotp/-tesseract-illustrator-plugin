@@ -6,7 +6,7 @@
 //   node tools/build/build-rc.mjs --commit <sha> --verify                                    reconstruye en un temporal y compara con lo existente
 // Contenido: extension/ (carpeta CEP lista para instalar con tools/a4/a4-experimental.sh o empaquetar como ZXP firmado), RELEASE.json, LEEME.txt, SHA256SUMS
 // y el .zip determinista (orden fijo, fecha fija, permisos fijos). NO instala, NO firma y NO distribuye nada.
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync, spawnSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const VERSION_RC = '3.0.0-rc.1';
@@ -25,7 +25,8 @@ export async function construirRC({ commit, version = VERSION_RC, out = path.joi
   const completo = execFileSync('git', ['-C', ROOT, 'rev-parse', '--verify', commit + '^{commit}'], { encoding: 'utf8' }).trim();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-rc-')); const arbol = path.join(tmp, 'arbol'); fs.mkdirSync(arbol);
   try {
-    execFileSync('/bin/sh', ['-c', `git -C "${ROOT}" archive ${completo} src panel experimental tools/build package.json | tar -x -C "${arbol}"`]); fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(arbol, 'node_modules'));
+    const conUI = spawnSync('git', ['-C', ROOT, 'cat-file', '-e', `${completo}:ui`]).status === 0; // la capa ui/ existe desde Ebony A2; los commits anteriores (el RC cerrado) no la tienen
+    execFileSync('/bin/sh', ['-c', `git -C "${ROOT}" archive ${completo} src panel experimental ${conUI ? 'ui ' : ''}tools/build package.json | tar -x -C "${arbol}"`]); fs.symlinkSync(path.join(ROOT, 'node_modules'), path.join(arbol, 'node_modules'));
     const B = await import(pathToFileURL(path.join(arbol, 'tools/build/build-experimental.mjs')).href); const ext = path.join(tmp, 'extension');
     // Con cwd = el árbol archivado (esbuild escribe rutas relativas al directorio de trabajo en los comentarios del bundle) y fuera de un
     // repositorio git (BUILD_INFO sin commit): mismos bytes que una construcción normal desde la raíz del repositorio, e independientes de commits posteriores

@@ -52,7 +52,8 @@ test('A · SOMBRA (predeterminado): flujo completo idéntico al bundle normal (G
   const e0 = F.errors.length;
   await abrir(F, 'dist'); R.dist = await flujo(F, { base: -1 }); const gDist = await globales(F);
   await abrir(F, 'exp'); assert.equal(await F.eval(`${CTRL}.modo()`), 'sombra'); R.expSombra = await flujo(F, { base: -1 }); const gExp = await globales(F);
-  for (const k of ['glb', 'panelData', 'creaseEdges', 'arbol', 'adj', 'base', 'mallas', 'nFold', 'log', 'status', 'experimental']) assert.deepEqual(R.expSombra[k], R.dist[k], k);
+  for (const k of ['glb', 'panelData', 'creaseEdges', 'arbol', 'adj', 'base', 'mallas', 'nFold', 'log', 'experimental']) assert.deepEqual(R.expSombra[k], R.dist[k], k);
+  assert.equal(R.dist.status, 'GLB exported from current 3D pose'); assert.equal(R.expSombra.status, 'GLB saved: /tmp/x.glb', 'Ebony A2: en el bundle de producto el éxito genérico (KI-25) no pisa el resultado real');
   assert.equal(R.dist.experimental, false); assert.equal(R.expSombra.mallas, 11); assert.deepEqual(F.errors.slice(e0), [], 'sin errores de página');
   await F.eval('new Promise((r) => setTimeout(r, 300))'); const reg = await F.eval(`${CTRL}.registro()`);
   const p = reg.find((x) => x.etapa === 'buildPanels' && x.comparacion); assert.deepEqual([p.comparacion.legacy.paneles, p.comparacion.experimental.paneles], [11, 13]);
