@@ -22,6 +22,10 @@ export const MODULO_SUSTITUIDO = './core/engine.js';
 export const ENTRADA_EXPERIMENTAL = path.join(ROOT, 'experimental', 'integracion', 'entrada-cep.js');
 export const SUSTITUCIONES = Object.freeze({ [MODULO_SUSTITUIDO]: ENTRADA_EXPERIMENTAL, './ui/fold-controls.js': path.join(ROOT, 'experimental', 'integracion', 'fold-controls-cep.js'), './ui/controller.js': path.join(ROOT, 'experimental', 'integracion', 'controller-cep.js') });
 export const DEFAULT_OUT = path.join(ROOT, 'dist-experimental');
+// Ebony A1: capa de presentación del bundle de producto. ui/ se superpone a los estáticos de panel/ (que no cambia: lo exigen d0.test y el bundle normal) y aporta
+// index.html y CSS; ui/scripts/ entra en main.js por las sustituciones. Los estáticos que la capa deja sin uso no se copian. Sin ui/, el resultado es el de siempre.
+export const UI_DIR = path.join(ROOT, 'ui');
+export const UI_OMITIDOS = Object.freeze(['style.css', 'tesseract_logo.svg', 'tesseract_icon.svg', 'linkedin_logo.svg']);
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const SKIP = new Set(['.DS_Store', 'main.js.bak']); const isDoc = (n) => /\.md$/i.test(n);
 function listFiles(dir) { const out = []; (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (SKIP.has(e.name) || isDoc(e.name)) continue; const p = path.join(d, e.name); e.isDirectory() ? walk(p) : out.push(path.relative(dir, p)); } })(dir); return out.sort(); }
@@ -49,8 +53,8 @@ export function safeOutExperimental(out) {
 }
 
 // redirigir=false: control de paridad (misma configuración SIN sustituir el motor ⇒ el main.js del bundle normal, salvo la cabecera)
-export async function construirExperimental({ entry = DEFAULT_ENTRY, assets = DEFAULT_ASSETS, out = DEFAULT_OUT, redirigir = true, debugPort = null } = {}) {
-  entry = path.resolve(entry); assets = path.resolve(assets); out = safeOutExperimental(out);
+export async function construirExperimental({ entry = DEFAULT_ENTRY, assets = DEFAULT_ASSETS, ui = UI_DIR, out = DEFAULT_OUT, redirigir = true, debugPort = null } = {}) {
+  entry = path.resolve(entry); assets = path.resolve(assets); out = safeOutExperimental(out); const conUI = redirigir && fs.existsSync(ui);
   if (!fs.existsSync(entry)) throw new Error('no existe ' + entry);
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   const srcMain = fs.readFileSync(entry); const srcHash = sha(srcMain); const redirecciones = [];
@@ -68,14 +72,15 @@ export async function construirExperimental({ entry = DEFAULT_ENTRY, assets = DE
     for (const f of ['experimental/integracion/entrada-cep.js', 'experimental/integracion/selector.js', 'experimental/integracion/motor-v1.js', 'experimental/integracion/interfaz-cep.js', 'experimental/integracion/fold-controls-cep.js', 'experimental/integracion/controller-cep.js', 'src/core/engine.js', 'src/ui/fold-controls.js', 'src/ui/controller.js']) if (!entradas.includes(f.split('/').join(path.sep))) throw new Error('falta en el bundle: ' + f); }
   else if (experimentales.length) throw new Error('control de paridad con código experimental: ' + experimentales.join(', '));
   fs.writeFileSync(path.join(out, 'main.js'), res.outputFiles[0].contents);
-  for (const rel of listFiles(assets)) { if (rel === 'main.js') continue; const to = path.join(out, rel); fs.mkdirSync(path.dirname(to), { recursive: true });
+  for (const rel of listFiles(assets)) { if (rel === 'main.js' || (conUI && UI_OMITIDOS.includes(rel))) continue; const to = path.join(out, rel); fs.mkdirSync(path.dirname(to), { recursive: true });
     if (rel === path.join('CSXS', 'manifest.xml')) fs.writeFileSync(to, transformManifestExperimental(fs.readFileSync(path.join(assets, rel), 'utf8'))); else fs.copyFileSync(path.join(assets, rel), to); }
+  if (conUI) for (const rel of listFiles(ui)) { if (rel.split(path.sep)[0] === 'scripts') continue; const to = path.join(out, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ui, rel), to); }
   if (debugPort) fs.writeFileSync(path.join(out, '.debug'), `<?xml version="1.0" encoding="UTF-8"?>\n<ExtensionList><Extension Id="${EXP_IDS.extensionId}"><HostList><Host Name="ILST" Port="${Number(debugPort)}"/></HostList></Extension></ExtensionList>\n`);
   const uniq = [...new Set(listFiles(out).concat(debugPort ? ['.debug'] : []).filter((f) => !['SHA256SUMS', 'BUILD_INFO.json'].includes(f)))].sort();
   const sums = uniq.map((f) => `${sha(fs.readFileSync(path.join(out, f)))}  ./${f}`).join('\n') + '\n'; fs.writeFileSync(path.join(out, 'SHA256SUMS'), sums);
   let commit = null, dirty = null; try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); dirty = execFileSync('git', ['-C', ROOT, 'status', '--porcelain'], { encoding: 'utf8' }).trim() !== ''; } catch {}
   const info = { producto: 'Tesseract V3 EXPERIMENTAL (bundle IIFE; mismo src/main.js que el bundle normal; motor = selector F2A-3)', version: VERSION_PRODUCTO, linea: 'producto (D-0); no es un RC aprobado', herramientas: { node: process.version, esbuild: esbuild.version, target: TARGET, formato: 'iife', minify: false },
-    fuente: { entrada: path.relative(ROOT, entry) || entry, estaticos: path.relative(ROOT, assets) || '.', main_js_sha256: srcHash, main_js_bytes: srcMain.length },
+    fuente: { entrada: path.relative(ROOT, entry) || entry, estaticos: path.relative(ROOT, assets) || '.', ...(conUI ? { interfaz: path.relative(ROOT, ui) } : {}), main_js_sha256: srcHash, main_js_bytes: srcMain.length },
     motor: redirigir ? { modulo_sustituido: MODULO_SUSTITUIDO, sustituido_por: path.relative(ROOT, ENTRADA_EXPERIMENTAL), sustituciones: Object.fromEntries(Object.entries(SUSTITUCIONES).map(([k, v]) => [k, path.relative(ROOT, v)])), modo_predeterminado: 'sombra', control: '__tessMotorExperimental', modulos_experimentales: experimentales } : { control_de_paridad: true },
     identidad: EXP_IDS, depuracion: debugPort ? { puerto: Number(debugPort), nota: '.debug solo para validación; NO distribuir' } : null,
     salida: Object.fromEntries(uniq.map((f) => [f, { sha256: sha(fs.readFileSync(path.join(out, f))), bytes: fs.statSync(path.join(out, f)).size }])), repo: { commit, con_cambios_sin_confirmar: dirty }, instalado: false };
