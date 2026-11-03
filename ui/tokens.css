@@ -1,0 +1,45 @@
+/* Tesseract V3 — Ebony / Gray / Crimson. Paleta de tres colores base (Ebony UI Integration Kit).
+   Los demás grises son variaciones neutrales para separación, contraste y estados.
+   No hay colores técnicos añadidos (rojo = acento; los errores siempre llevan texto/icono). */
+:root {
+  --color-ebony: #131210;
+  --color-gray: #E9DFDD;
+  --color-crimson: #FF1627;
+  --surface-app: #131210;
+  --surface-panel: #171615;
+  --surface-raised: #232222;
+  --surface-viewer: #151414;
+  --surface-input: #242322;
+  --surface-neutral: #353434;
+  --border-subtle: #33312F;
+  --border-strong: #55514F;
+  --text-primary: #E9DFDD;
+  --text-secondary: #A6A09E;
+  --text-muted: #807B79;
+  --text-disabled: #696563;
+  --action-primary: #FF1627;
+  --action-hover: #E81324;
+  --action-foreground: #131210;
+  --focus-ring: #FF1627;
+  --state-info: #E9DFDD;
+  --state-success: #E9DFDD;
+  --state-warning: #E9DFDD;
+  --state-error: #FF1627;
+  --fold-line: #B1ABAA;
+  --fold-line-model: #55514F; /* pliegue dibujado sobre el cartón claro del modelo; --fold-line es para fondo oscuro */
+  --fold-selected: #FF1627;
+  --panel-base: #E9DFDD;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-size-small: 12px;
+  --font-size-body: 13px;
+  --font-size-brand: 15px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --header-height: 48px;
+  --step-height: 40px;
+  --tabs-height: 44px;
+  --inspector-height: 104px;
+  --footer-height: 48px;
+  --foldbar-height: 34px;
+}

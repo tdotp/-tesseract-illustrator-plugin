@@ -16,11 +16,11 @@ import { TARGET, DEFAULT_ENTRY, DEFAULT_ASSETS, verifyDir } from './build.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // D-0 (2026-11-01): este bundle es la LÍNEA DE PRODUCTO de Tesseract V3 (el RC 3.0.0-rc.1 queda cerrado como referencia en el commit 7258524).
 // Versión de desarrollo posterior al RC; no es un RC aprobado. El manifiesto CEP solo admite x.y.z: 3.0.1; la etiqueta completa va en BUILD_INFO.
-export const VERSION_PRODUCTO = '3.0.1-dev.1';
+export const VERSION_PRODUCTO = '3.0.1-dev.2';
 export const EXP_IDS = { bundleId: 'com.tato.tesseract.v3.experimental', extensionId: 'com.tato.tesseract.v3.experimental.panel', version: '3.0.1', name: 'Tesseract V3 (experimental)', menu: 'Tesseract V3 (experimental)' };
 export const MODULO_SUSTITUIDO = './core/engine.js';
 export const ENTRADA_EXPERIMENTAL = path.join(ROOT, 'experimental', 'integracion', 'entrada-cep.js');
-export const SUSTITUCIONES = Object.freeze({ [MODULO_SUSTITUIDO]: ENTRADA_EXPERIMENTAL, './ui/fold-controls.js': path.join(ROOT, 'experimental', 'integracion', 'fold-controls-cep.js'), './ui/controller.js': path.join(ROOT, 'experimental', 'integracion', 'controller-cep.js') });
+export const SUSTITUCIONES = Object.freeze({ [MODULO_SUSTITUIDO]: ENTRADA_EXPERIMENTAL, './ui/fold-controls.js': path.join(ROOT, 'experimental', 'integracion', 'fold-controls-cep.js'), './ui/controller.js': path.join(ROOT, 'ui', 'scripts', 'controller-ebony.js') });
 export const DEFAULT_OUT = path.join(ROOT, 'dist-experimental');
 // Ebony A1: capa de presentación del bundle de producto. ui/ se superpone a los estáticos de panel/ (que no cambia: lo exigen d0.test y el bundle normal) y aporta
 // index.html y CSS; ui/scripts/ entra en main.js por las sustituciones. Los estáticos que la capa deja sin uso no se copian. Sin ui/, el resultado es el de siempre.
@@ -69,7 +69,7 @@ export async function construirExperimental({ entry = DEFAULT_ENTRY, assets = DE
   const entradas = Object.keys(res.metafile.inputs).map((f) => path.relative(ROOT, path.resolve(f)));
   const experimentales = entradas.filter((f) => f.startsWith('experimental' + path.sep)).sort();
   if (redirigir) { if (JSON.stringify([...redirecciones].sort()) !== JSON.stringify(Object.keys(SUSTITUCIONES).sort())) throw new Error(`se esperaba exactamente 1 sustitución de cada uno de ${Object.keys(SUSTITUCIONES).join(', ')} (desde src/main.js), hubo: ${redirecciones.join(', ') || 'ninguna'}`);
-    for (const f of ['experimental/integracion/entrada-cep.js', 'experimental/integracion/selector.js', 'experimental/integracion/motor-v1.js', 'experimental/integracion/interfaz-cep.js', 'experimental/integracion/fold-controls-cep.js', 'experimental/integracion/controller-cep.js', 'src/core/engine.js', 'src/ui/fold-controls.js', 'src/ui/controller.js']) if (!entradas.includes(f.split('/').join(path.sep))) throw new Error('falta en el bundle: ' + f); }
+    for (const f of ['experimental/integracion/entrada-cep.js', 'experimental/integracion/selector.js', 'experimental/integracion/motor-v1.js', 'experimental/integracion/interfaz-cep.js', 'experimental/integracion/fold-controls-cep.js', 'experimental/integracion/controller-cep.js', 'src/core/engine.js', 'src/ui/fold-controls.js', 'src/ui/controller.js', 'ui/scripts/controller-ebony.js', 'ui/scripts/shell.js', 'ui/scripts/mensajes.js']) if (!entradas.includes(f.split('/').join(path.sep))) throw new Error('falta en el bundle: ' + f); }
   else if (experimentales.length) throw new Error('control de paridad con código experimental: ' + experimentales.join(', '));
   fs.writeFileSync(path.join(out, 'main.js'), res.outputFiles[0].contents);
   for (const rel of listFiles(assets)) { if (rel === 'main.js' || (conUI && UI_OMITIDOS.includes(rel))) continue; const to = path.join(out, rel); fs.mkdirSync(path.dirname(to), { recursive: true });

@@ -1,0 +1,114 @@
+[
+ {
+  "ventana": "400x560",
+  "vista": "creases",
+  "visorAlto": 280,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "400x560",
+  "vista": "material",
+  "visorAlto": 280,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "400x560",
+  "vista": "artwork",
+  "visorAlto": 280,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "400x560",
+  "vista": "debug",
+  "visorAlto": 280,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "480x640",
+  "vista": "creases",
+  "visorAlto": 320,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "480x640",
+  "vista": "material",
+  "visorAlto": 320,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "480x640",
+  "vista": "artwork",
+  "visorAlto": 320,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "480x640",
+  "vista": "debug",
+  "visorAlto": 320,
+  "pct": 50,
+  "scrollX": false
+ },
+ {
+  "ventana": "501x701",
+  "vista": "creases",
+  "visorAlto": 355,
+  "pct": 51,
+  "scrollX": false
+ },
+ {
+  "ventana": "501x701",
+  "vista": "material",
+  "visorAlto": 355,
+  "pct": 51,
+  "scrollX": false
+ },
+ {
+  "ventana": "501x701",
+  "vista": "artwork",
+  "visorAlto": 355,
+  "pct": 51,
+  "scrollX": false
+ },
+ {
+  "ventana": "501x701",
+  "vista": "debug",
+  "visorAlto": 355,
+  "pct": 51,
+  "scrollX": false
+ },
+ {
+  "ventana": "601x799",
+  "vista": "creases",
+  "visorAlto": 413,
+  "pct": 52,
+  "scrollX": false
+ },
+ {
+  "ventana": "601x799",
+  "vista": "material",
+  "visorAlto": 413,
+  "pct": 52,
+  "scrollX": false
+ },
+ {
+  "ventana": "601x799",
+  "vista": "artwork",
+  "visorAlto": 413,
+  "pct": 52,
+  "scrollX": false
+ },
+ {
+  "ventana": "601x799",
+  "vista": "debug",
+  "visorAlto": 413,
+  "pct": 52,
+  "scrollX": false
+ }
+]

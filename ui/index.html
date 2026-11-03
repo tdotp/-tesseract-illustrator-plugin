@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="dark" />
+  <title>Tesseract V3</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- Diseño: Ebony UI Integration Kit. Los ids proceden del plugin: los exigen src/main.js, los controladores y las pruebas. -->
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z M3 7l9 5 9-5M12 12v10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.4"/><path d="m3 17 5-5 4 4 4-5 5 6"/></symbol>
+    <symbol id="i-diagnostic" viewBox="0 0 24 24"><path d="M5 3v18M19 3v18M9 8l3-3 3 3M9 16l3 3 3-3"/></symbol>
+    <symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v14m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5m0 3v1"/></symbol>
+  </svg>
+
+  <div id="tesseract-app" class="app" data-phase="import">
+    <header class="app-header">
+      <div class="brand"><svg class="icon brand-mark"><use href="#i-cube"></use></svg><span>Tesseract V3</span></div>
+      <div class="header-right">
+        <button id="app-menu-trigger" type="button" class="icon-button dots-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="app-menu"><svg class="icon"><use href="#i-ellipsis"></use></svg></button>
+      </div>
+      <div id="app-menu" class="app-menu" hidden>
+        <button id="menu-export" type="button" disabled>Exportar</button>
+        <button id="menu-diagnostics" type="button">Diagnóstico</button>
+        <button id="test-btn" type="button">Probar conexión con Illustrator</button>
+        <a id="maker-link" class="menu-link" href="https://www.linkedin.com/in/gerardocalambasp/" target="_blank" rel="noopener noreferrer">Iterado por tatto_posada</a>
+      </div>
+    </header>
+
+    <nav class="step-nav" aria-label="Etapas">
+      <button id="back-btn" type="button" class="step active" aria-current="step">01. Importación</button>
+      <button id="step-workspace" type="button" class="step" disabled title="Extrae el troquel y construye el 3D primero">02. 3D</button>
+    </nav>
+
+    <!-- Importación: P1, P2, P3 y P4 son estados de esta misma vista. -->
+    <section id="import-view">
+      <div id="import-screen" class="import-screen" data-state="empty" aria-label="Importación">
+        <div class="import-intro">
+          <h1>Importa el<br>troquel</h1>
+          <p>Lee el documento activo de Illustrator,<br class="optional-break"> valida las capas y prepara el modelo 3D.</p>
+        </div>
+        <div id="dieline-preview" class="dieline-preview">
+          <canvas id="preview-canvas" width="640" height="320" class="dieline-canvas" aria-label="Vista 2D del troquel extraído"></canvas>
+          <p id="dieline-empty" class="dieline-empty">El troquel aparecerá aquí al extraerlo.</p>
+        </div>
+        <div class="import-status" id="import-status"><svg class="icon"><use id="import-status-icon" href="#i-info"></use></svg><span id="import-status-label">Se necesitan las capas Cuts y Creases.</span></div>
+        <ul id="import-problems" class="import-problems" hidden></ul>
+        <div class="import-footer">
+          <button id="continue-3d-btn" type="button" class="button button-primary" disabled>Continuar a 3D <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          <button id="extract-btn" type="button" class="button button-primary">Extraer troquel</button>
+        </div>
+        <!-- Contrato del controlador: nodos reales que la interfaz refleja en español. -->
+        <div class="contract-nodes" hidden>
+          <button id="preview-btn" type="button" tabindex="-1">Preview 2D</button>
+          <div id="validation-status" class="check-status">Waiting for extraction...</div>
+          <ul id="problems-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="three-view" style="display:none;">
+      <div id="workspace-screen" class="workspace-screen">
+        <section id="three-viewport" class="viewer" aria-label="Visor 3D">
+          <canvas id="preview-3d" width="360" height="380" class="viewer-canvas"></canvas>
+          <div class="viewer-top">
+            <span class="viewer-title">Vista 3D</span>
+            <div class="viewer-tools">
+              <button id="gesture-help-trigger" type="button" class="icon-button viewer-tool" aria-label="Ayuda de gestos" aria-expanded="false" aria-controls="gesture-help"><svg class="icon"><use href="#i-info"></use></svg></button>
+              <button id="fit-view" type="button" class="icon-button viewer-tool" title="Encuadrar" aria-label="Encuadrar modelo" disabled><svg class="icon"><use href="#i-expand"></use></svg></button>
+            </div>
+          </div>
+          <dl id="gesture-help" class="gesture-help" hidden>
+            <div><dt>Shift + clic</dt><dd>Cambiar base</dd></div>
+            <div><dt>Alt/Opción + clic</dt><dd>Seleccionar pliegue</dd></div>
+            <div><dt>Arrastrar</dt><dd>Orbitar</dd></div>
+            <div><dt>Rueda</dt><dd>Zoom</dd></div>
+          </dl>
+          <p id="viewer-empty" class="viewer-empty">Sin modelo. Extrae un troquel y construye el 3D.</p>
+          <div id="viewport-badge" hidden></div>
+        </section>
+
+        <!-- Plegado general: control visible de un único estado, el deslizador ALL real de #fold-panel. -->
+        <div id="fold-bar" class="fold-bar" hidden>
+          <label for="fold-all">Plegado</label>
+          <input type="range" id="fold-all" min="-180" max="180" step="1" value="0" />
+          <output id="fold-all-value" for="fold-all" class="slider-output">0°</output>
+        </div>
+
+        <nav class="tab-nav tooltabs" role="tablist" aria-label="Herramientas 3D">
+          <button type="button" class="tab tooltab active" role="tab" id="tab-btn-creases" aria-selected="true" aria-controls="tab-creases" data-tab="creases"><svg class="icon"><use href="#i-cube"></use></svg><span>Plegado</span></button>
+          <button type="button" class="tab tooltab" role="tab" id="tab-btn-material" aria-selected="false" aria-controls="tab-material" data-tab="material"><svg class="icon"><use href="#i-layers"></use></svg><span>Materiales</span></button>
+          <button type="button" class="tab tooltab" role="tab" id="tab-btn-artwork" aria-selected="false" aria-controls="tab-artwork" data-tab="artwork"><svg class="icon"><use href="#i-image"></use></svg><span>Artwork</span></button>
+          <button type="button" class="tab tooltab" role="tab" id="tab-btn-debug" aria-selected="false" aria-controls="tab-debug" data-tab="debug"><svg class="icon"><use href="#i-diagnostic"></use></svg><span>Diagnóstico</span></button>
+        </nav>
+
+        <div id="inspector-scroll" class="inspector" aria-label="Controles de la sección">
+          <section id="tab-creases" class="tabpanel inspector-panel active" role="tabpanel" aria-labelledby="tab-btn-creases">
+            <div class="section-heading"><span>Pliegues</span><span id="fold-meta" class="section-meta"></span></div>
+            <p id="fold-empty" class="panel-note">Construye el 3D para ver los pliegues.</p>
+            <div id="crease-controls-slot"></div>
+            <div class="contract-nodes" hidden>
+              <div id="interaction-mode-pill">Crease selection</div>
+              <div id="interaction-status"></div>
+            </div>
+          </section>
+
+          <section id="tab-material" class="tabpanel inspector-panel" role="tabpanel" aria-labelledby="tab-btn-material">
+            <div class="section-heading"><span>Material</span><span class="section-meta">Tipo de cartón</span></div>
+            <div class="material-options" role="group" aria-label="Material del modelo">
+              <button type="button" class="material-swatch" data-material="white" aria-pressed="true"><span class="swatch"></span><span>Blanco</span></button>
+              <button type="button" class="material-swatch" data-material="kraft" aria-pressed="false"><span class="swatch"></span><span>Kraft</span></button>
+              <button type="button" class="material-swatch" data-material="gray" aria-pressed="false"><span class="swatch"></span><span>Gris</span></button>
+            </div>
+            <div class="material-thickness">
+              <label for="thickness-visible">Espesor</label>
+              <span class="number-field"><input id="thickness-visible" class="numinput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="thickness-rango" value="0,25" /><span class="number-unit">mm</span></span>
+              <span id="thickness-rango" class="visually-hidden">De 0,1 a 20 milímetros</span>
+            </div>
+            <div class="contract-nodes" hidden>
+              <select id="material-preset" tabindex="-1"><option value="white">White</option><option value="kraft">Kraft</option><option value="gray">Gray</option></select>
+              <input id="thickness-input" type="number" min="0.1" max="20" step="0.05" value="0.25" tabindex="-1" />
+              <button id="apply-thickness-btn" type="button" tabindex="-1">Apply</button>
+              <div id="material-pill">White board</div>
+            </div>
+          </section>
+
+          <section id="tab-artwork" class="tabpanel inspector-panel" role="tabpanel" aria-labelledby="tab-btn-artwork">
+            <div class="section-heading"><span>Artwork</span><span id="art-source-visible" class="section-meta">Sin arte</span></div>
+            <div class="art-list">
+              <div id="art-row-front" class="art-row"><span class="art-thumbnail" aria-hidden="true"></span><div><strong>Frontal</strong><small>Sin cargar</small></div></div>
+              <div id="art-row-back" class="art-row"><span class="art-thumbnail" aria-hidden="true"></span><div><strong>Posterior</strong><small>Sin cargar</small></div></div>
+            </div>
+            <p id="art-status-visible" class="panel-note"></p>
+            <button id="refresh-art-btn" type="button" class="text-link">Actualizar arte desde Illustrator</button>
+            <div class="contract-nodes" hidden>
+              <div id="art-source-pill">No art</div>
+              <div id="art-status"></div>
+            </div>
+          </section>
+
+          <section id="tab-debug" class="tabpanel inspector-panel" role="tabpanel" aria-labelledby="tab-btn-debug">
+            <div class="section-heading"><span>Diagnóstico</span></div>
+            <!-- La barra de motor real (interfaz-cep.js) se inserta justo después de este nodo. -->
+            <div id="status-area" class="visually-hidden" aria-hidden="true">Ready</div>
+            <details class="diag-detail">
+              <summary><svg class="icon"><use href="#i-check"></use></svg>Validación<svg class="icon trailing"><use href="#i-chevron"></use></svg></summary>
+              <p id="diag-validation" class="panel-note">Sin extracción.</p>
+            </details>
+            <details id="debug-details" class="diag-detail">
+              <summary><svg class="icon"><use href="#i-info"></use></svg>Registro técnico (interno, en inglés)<svg class="icon trailing"><use href="#i-chevron"></use></svg></summary>
+              <pre id="log-area" class="log"></pre>
+            </details>
+            <label class="diag-toggle"><input id="debug-toggle" type="checkbox" /><span>Mostrar JSON del troquel</span></label>
+            <textarea id="output-json" readonly class="json" aria-label="JSON del troquel extraído" style="display:none;"></textarea>
+          </section>
+        </div>
+
+        <footer class="workspace-footer">
+          <button id="fold-reset" type="button" class="reset-button" aria-label="Volver al plano" title="Volver al plano" disabled><svg class="icon"><use href="#i-reset"></use></svg></button>
+          <button id="open-export" type="button" class="export-button" disabled title="Construye el 3D antes de exportar">Exportar GLB <svg class="icon"><use href="#i-down"></use></svg></button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Exportación: superficie secundaria, no una quinta pestaña. La acción PNG sigue oculta hasta validarse en la etapa de Exportación. -->
+    <div id="export-overlay" class="overlay" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="export-heading">
+        <div class="sheet-heading"><h2 id="export-heading">Exportar</h2><button id="close-export" type="button" class="icon-button" aria-label="Cerrar exportación"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+        <p>Exporta la pose actual del modelo.</p>
+        <button id="export-glb-btn" type="button" class="sheet-action"><svg class="icon"><use href="#i-cube"></use></svg><span><strong>Modelo GLB</strong><small>Illustrator te pedirá dónde guardarlo</small></span><svg class="icon trailing"><use href="#i-chevron"></use></svg></button>
+        <button id="export-3d-btn" type="button" hidden tabindex="-1">Imagen PNG</button>
+      </div>
+    </div>
+
+    <!-- Canal global único de mensajes: aparece sobre el visor sin mover la retícula. -->
+    <div id="global-message" class="global-message" role="status" aria-live="polite" hidden>
+      <svg class="icon"><use id="global-message-icon" href="#i-info"></use></svg>
+      <span id="global-message-text"></span>
+      <button id="global-message-action" type="button" class="message-action" hidden></button>
+      <button id="global-message-close" type="button" class="icon-button" aria-label="Cerrar mensaje"><svg class="icon"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <div id="error-msg" class="visually-hidden" aria-hidden="true" style="display:none;">Este panel debe ejecutarse dentro de Adobe Illustrator.</div>
+  </div>
+
+  <script src="libs/three.min.js"></script>
+  <script src="libs/OrbitControls.js"></script>
+
+  <script src="main.js"></script>
+  <script>
+    (function(){
+      var link = document.getElementById('maker-link');
+      if(!link) return;
+      function openExternal(url){
+        try{
+          if(window.cep && window.cep.util && typeof window.cep.util.openURLInDefaultBrowser === 'function'){
+            window.cep.util.openURLInDefaultBrowser(url);
+            return true;
+          }
+        }catch(e){}
+        try{
+          if(window.__adobe_cep__ && typeof window.__adobe_cep__.openURLInDefaultBrowser === 'function'){
+            window.__adobe_cep__.openURLInDefaultBrowser(url);
+            return true;
+          }
+        }catch(e){}
+        try{
+          window.open(url, '_blank');
+          return true;
+        }catch(e){}
+        return false;
+      }
+      link.addEventListener('click', function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        openExternal(link.getAttribute('href'));
+      });
+    })();
+  </script>
+</body>
+</html>

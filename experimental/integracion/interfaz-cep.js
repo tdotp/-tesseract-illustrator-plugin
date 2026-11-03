@@ -110,7 +110,7 @@ export function crearInterfaz(S, selector) {
     diag.append(resumen, lista); barra.append(fila, confirmar, aviso, diag);
     activar.addEventListener('click', () => { E.confirmando = true; refrescar(); });
     no.addEventListener('click', () => { E.confirmando = false; refrescar(); });
-    si.addEventListener('click', () => { E.confirmando = false; const ok = selector.cambiarModo('activo', { confirmacion: CONFIRMACION_ACTIVO }); mensaje(ok ? 'info' : 'error', ok ? 'Modo ACTIVO: pulse «Continue to 3D» (o vuelva a extraer) para construir con el motor experimental.' : 'No se pudo activar el motor experimental.'); });
+    si.addEventListener('click', () => { E.confirmando = false; const ok = selector.cambiarModo('activo', { confirmacion: CONFIRMACION_ACTIVO }); mensaje(ok ? 'info' : 'error', ok ? 'Modo ACTIVO: pulse «Continuar a 3D» (o vuelva a extraer) para construir con el motor experimental.' : 'No se pudo activar el motor experimental.'); });
     desactivar.addEventListener('click', () => { E.confirmando = false; selector.cambiarModo('sombra'); mensaje('info', 'Modo SOMBRA: las construcciones nuevas usan el legacy; el modelo en pantalla conserva su motor hasta reconstruir.'); });
     estado.parentNode.insertBefore(barra, estado.nextSibling);
     E.dom = { barra, modo, construccion, activar, desactivar, confirmar, aviso, resumen, lista };

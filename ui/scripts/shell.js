@@ -1,0 +1,187 @@
+// Ebony A2 — Carcasa de presentación: navegación, menú, hoja de exportación, canal global de mensajes y reflejo en español de los nodos reales del plugin.
+// No contiene lógica de negocio: los controles nuevos solo reenvían a los controles reales (src/ui/*, interfaz-cep.js) y leen su estado. Sin datos de demostración.
+import { MATERIAL_PRESETS } from '../../src/config/look.js';
+import { pathToFileURL } from '../../src/bridge/cep.js';
+import { traducirEstado, traducirArte, traducirValidacion, traducirProblema, traducirPliegue } from './mensajes.js';
+
+const ICONOS = { info: '#i-info', success: '#i-check', warning: '#i-warning', error: '#i-warning' };
+const NOMBRE_MATERIAL = { white: 'Blanco', kraft: 'Kraft', gray: 'Gris' };
+const MS_MENSAJE_BREVE = 5000;
+const $ = (id) => document.getElementById(id);
+const observar = (nodo, f, opciones = { childList: true, characterData: true, subtree: true }) => { const o = new MutationObserver(f); if (nodo) o.observe(nodo, opciones); return o; };
+
+export function instalarCarcasa(S, deps) {
+  const { show3D, setActiveTab, fitCamera3D } = deps;
+
+  /* ── canal global: un error persistente no lo borra un aviso breve posterior ── */
+  const persistentes = []; let breve = null, temporizador = 0;
+  function pintarMensaje() {
+    const m = breve && (!persistentes.length || breve.severidad === 'error') ? breve : persistentes[persistentes.length - 1];
+    const caja = $('global-message'); caja.hidden = !m; if (!m) return;
+    caja.dataset.severity = m.severidad; caja.setAttribute('role', m.severidad === 'error' ? 'alert' : 'status'); caja.setAttribute('aria-live', m.severidad === 'error' ? 'assertive' : 'polite');
+    $('global-message-icon').setAttribute('href', ICONOS[m.severidad] || ICONOS.info); $('global-message-text').textContent = m.texto;
+    const a = $('global-message-action'); a.hidden = !m.accion; a.textContent = m.accion ? m.accion.etiqueta : ''; a.onclick = m.accion ? () => { if (m.accion.vista !== 'import') { show3D(); setActiveTab(m.accion.destino); } } : null;
+  }
+  const quitar = (clave) => { for (let i = persistentes.length - 1; i >= 0; i--) if (persistentes[i].clave === clave) persistentes.splice(i, 1); };
+  function resolver(clave) { quitar(clave); pintarMensaje(); }
+  function publicar(m) {
+    if (!m) return; clearTimeout(temporizador);
+    (m.resuelve || []).forEach(quitar);
+    if (!m.texto) { breve = null; pintarMensaje(); return; }
+    if (m.clave) { quitar(m.clave); persistentes.push(m); breve = null; }
+    else { breve = m; if (!m.fija) temporizador = setTimeout(() => { breve = null; pintarMensaje(); }, MS_MENSAJE_BREVE); }
+    pintarMensaje();
+  }
+  $('global-message-close').addEventListener('click', () => { if (breve) breve = null; else persistentes.pop(); clearTimeout(temporizador); pintarMensaje(); });
+
+  /* ── estado real → interfaz ── */
+  const hayModelo = () => S.panelMeshes.length > 0 && !!$('fold-panel');
+  function contexto() { const preset = MATERIAL_PRESETS[S.currentMaterialPreset]; return { paneles: S.panelMeshes.length, pliegues: S.foldTree.length, espesor: S.currentThicknessMm, material: preset ? NOMBRE_MATERIAL[preset.key] : '' }; }
+  function reflejarModelo() {
+    const hay = hayModelo();
+    $('fold-bar').hidden = !hay; $('fold-reset').disabled = !hay; $('open-export').disabled = !hay; $('menu-export').disabled = !hay; $('fit-view').disabled = !hay; $('viewer-empty').hidden = hay; $('fold-empty').hidden = hay;
+    const paso = $('step-workspace'); paso.disabled = !hay; if (hay) paso.removeAttribute('title'); else paso.title = 'Extrae el troquel y construye el 3D primero';
+    $('fold-meta').textContent = hay ? `${S.panelMeshes.length} paneles · ${S.foldTree.length} pliegues · base P${S.currentBasePanelIndex}` : '';
+  }
+  function reflejarFase() {
+    const en3d = $('three-view').style.display !== 'none'; $('tesseract-app').dataset.phase = en3d ? 'workspace' : 'import';
+    [['back-btn', !en3d], ['step-workspace', en3d]].forEach(([id, activo]) => { const b = $(id); b.classList.toggle('active', activo); if (activo) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  }
+
+  /* ── importación: P1 sin troquel, P2 leyendo, P3 válido o con avisos, P4 error ── */
+  function fijarImportacion(estado, texto) {
+    const p = $('import-screen'); p.dataset.state = estado; const puede = estado === 'ready' || estado === 'warning';
+    const ex = $('extract-btn'); ex.className = puede ? 'text-button' : 'button button-primary'; ex.textContent = puede ? 'Volver a extraer' : estado === 'reading' ? 'Leyendo…' : 'Extraer troquel';
+    $('continue-3d-btn').hidden = !puede; $('import-status-icon').setAttribute('href', estado === 'ready' ? '#i-check' : estado === 'empty' || estado === 'reading' ? '#i-info' : '#i-warning');
+    if (texto) $('import-status-label').textContent = texto;
+  }
+  function reflejarValidacion() {
+    const v = traducirValidacion($('validation-status').textContent); fijarImportacion(v.estado, v.texto); $('diag-validation').textContent = v.texto;
+    const lista = $('import-problems'); lista.textContent = ''; const reales = [...$('problems-list').children]; lista.hidden = !reales.length;
+    reales.forEach((li) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = traducirProblema(li.textContent); b.addEventListener('click', () => li.click()); const fila = document.createElement('li'); fila.appendChild(b); lista.appendChild(fila); });
+  }
+
+  /* ── línea de estado interna → canal global ── */
+  function reflejarEstado() {
+    const m = traducirEstado($('status-area').textContent, contexto()); reflejarModelo(); reflejarEspesor(); if (!m) return;
+    if (m.extraccion === 'reading') fijarImportacion('reading', 'Leyendo el documento de Illustrator…');
+    else if (m.extraccion === 'error') fijarImportacion('error', m.texto);
+    else if (m.extraccion === 'empty') { reflejarValidacion(); $('import-status-label').textContent = m.texto; }
+    publicar(m);
+  }
+
+  /* ── artwork: estado real del plugin, sin imágenes de ejemplo ── */
+  function reflejarArte() {
+    const a = traducirArte($('art-status').textContent, $('art-source-pill').textContent); $('art-status-visible').textContent = a.texto; $('art-source-visible').textContent = a.origen;
+    [['front', 'art-row-front'], ['back', 'art-row-back']].forEach(([lado, id]) => {
+      const fila = $(id), dato = S.currentArtState && S.currentArtState[lado], cargado = !!(dato && dato.texture); fila.querySelector('small').textContent = cargado ? 'Cargado desde Illustrator' : 'Sin cargar';
+      const hueco = fila.querySelector('.art-thumbnail'); hueco.textContent = ''; if (cargado && dato.path) { const img = document.createElement('img'); img.alt = ''; img.src = pathToFileURL(dato.path); img.onerror = () => img.remove(); hueco.appendChild(img); }
+    });
+    if (a.error) publicar({ severidad: 'error', clave: 'arte', texto: `Artwork: ${a.texto}`, accion: { etiqueta: 'Ver', destino: 'artwork' } });
+    else if (a.origen !== 'Buscando…') resolver('arte');
+  }
+
+  /* ── deslizadores: relleno y barra de plegado sobre el único estado real ── */
+  const realTodas = () => document.querySelector('#fold-panel details.all-creases input[type=range]');
+  const fijarRelleno = (r) => r.style.setProperty('--fill', ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min)) * 100) + '%');
+  const rellenos = () => document.querySelectorAll('#three-view input[type=range]').forEach(fijarRelleno);
+  function sincronizarBarra() { const r = realTodas(), b = $('fold-all'); if (!r) return; if (b.value !== r.value) { b.value = r.value; fijarRelleno(b); } const t = (Number(r.value) > 0 ? '+' : '') + r.value + '°'; if ($('fold-all-value').textContent !== t) $('fold-all-value').textContent = t; }
+  $('fold-all').addEventListener('input', () => { const r = realTodas(); if (!r) return; r.value = $('fold-all').value; r.dispatchEvent(new Event('input', { bubbles: true })); sincronizarBarra(); });
+  $('fold-reset').addEventListener('click', () => { const b = document.querySelector('#fold-panel > button'); if (b) b.click(); requestAnimationFrame(() => { sincronizarBarra(); rellenos(); }); });
+  document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) requestAnimationFrame(rellenos); });
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#fold-panel')) requestAnimationFrame(rellenos); });
+
+  /* ── controles de plegado reales: se decoran cada vez que buildFoldUI los recrea ── */
+  let observadorPliegue = null;
+  function decorarPliegues() {
+    const panel = $('fold-panel'); reflejarModelo(); if (observadorPliegue) { observadorPliegue.disconnect(); observadorPliegue = null; } if (!panel) return;
+    const fila = panel.children[2]; const real = fila && fila.firstElementChild;
+    if (real && !fila.classList.contains('fold-row-selected')) {
+      fila.classList.add('fold-row-selected'); real.classList.add('fold-selected-real'); const visible = document.createElement('div'); visible.className = 'fold-selected-label'; fila.insertBefore(visible, real);
+      const copiar = () => { visible.textContent = traducirPliegue(real.textContent); }; copiar(); observadorPliegue = observar(real, copiar);
+      const [deslizador, numero] = fila.querySelectorAll('input'); if (deslizador) deslizador.setAttribute('aria-label', 'Ángulo del pliegue seleccionado'); if (numero) numero.setAttribute('aria-label', 'Ángulo del pliegue seleccionado, en grados');
+    }
+    const base = panel.querySelector('select'); if (base) base.setAttribute('aria-label', 'Panel base');
+    panel.querySelectorAll('details.all-creases > div:last-child > div').forEach((f) => { const n = f.querySelector('span'), r = f.querySelector('input[type=range]'); if (n && r) r.setAttribute('aria-label', 'Ángulo del pliegue ' + n.textContent.trim().split(/\s+/)[0]); });
+    const todas = realTodas(); if (todas) todas.setAttribute('aria-hidden', 'true');
+    sincronizarBarra(); rellenos();
+  }
+
+  /* ── escena real: fondo sólido del visor y marcas con la paleta aprobada. Nada de esto se exporta al GLB (solo mallas). ── */
+  const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  function etiquetaEbony(sprite, indice, esBase, hechas) {
+    const mat = sprite.material, mapa = mat && mat.map, c = mapa && mapa.image; if (!c || hechas.has(mat)) return; hechas.add(mat);
+    const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.fillStyle = esBase ? token('--color-crimson') : token('--surface-app'); x.strokeStyle = token('--border-strong'); x.lineWidth = 2;
+    x.beginPath(); x.moveTo(24, 10); x.arcTo(c.width - 4, 10, c.width - 4, c.height - 10, 20); x.arcTo(c.width - 4, c.height - 10, 4, c.height - 10, 20); x.arcTo(4, c.height - 10, 4, 10, 20); x.arcTo(4, 10, c.width - 4, 10, 20); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = esBase ? token('--color-ebony') : token('--color-gray'); x.font = '700 38px -apple-system,BlinkMacSystemFont,Segoe UI,Tahoma,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P' + indice, c.width / 2, c.height / 2 + 2); mapa.needsUpdate = true;
+  }
+  function prepararEscena() {
+    const r = S.renderer3d; if (!r || !S.scene3d) return; r.setClearColor(token('--surface-viewer'), 1);
+    S.scene3d.children.forEach((o) => { if (o.type === 'GridHelper') o.material.opacity = 0.14; if (o.type === 'AxesHelper') o.visible = false; });
+    const hechas = new WeakSet();
+    const linea = token('--fold-line-model'), seleccion = token('--fold-selected');
+    S.scene3d.onBeforeRender = () => {
+      S.creaseVisuals.forEach((e) => { if (!e.visible || !e.visible.material) return; const c = e.edgeIdx === S.selectedFoldEdgeIdx ? seleccion : linea; if ('#' + e.visible.material.color.getHexString() !== c.toLowerCase()) e.visible.material.color.set(c); });
+      S.panelLabelSprites.forEach((sp, i) => { if (sp) etiquetaEbony(sp, i, i === S.currentBasePanelIndex, hechas); });
+      sincronizarBarra();
+    };
+  }
+
+  /* ── navegación y superficies secundarias ── */
+  const cerrarMenu = () => { $('app-menu').hidden = true; $('app-menu-trigger').setAttribute('aria-expanded', 'false'); };
+  $('app-menu-trigger').addEventListener('click', (e) => { e.stopPropagation(); const abrir = $('app-menu').hidden; $('app-menu').hidden = !abrir; $('app-menu-trigger').setAttribute('aria-expanded', String(abrir)); });
+  document.addEventListener('click', (e) => { if (!$('app-menu').hidden && !e.target.closest('#app-menu')) cerrarMenu(); });
+  $('test-btn').addEventListener('click', cerrarMenu);
+  $('menu-diagnostics').addEventListener('click', () => { cerrarMenu(); show3D(); setActiveTab('debug'); });
+  const abrirExportacion = () => { if (!hayModelo()) return; cerrarMenu(); $('export-overlay').hidden = false; };
+  const cerrarExportacion = () => { $('export-overlay').hidden = true; };
+  $('menu-export').addEventListener('click', abrirExportacion); $('open-export').addEventListener('click', abrirExportacion); $('close-export').addEventListener('click', cerrarExportacion);
+  $('export-glb-btn').addEventListener('click', cerrarExportacion); $('export-overlay').addEventListener('click', (e) => { if (e.target === $('export-overlay')) cerrarExportacion(); });
+  $('step-workspace').addEventListener('click', () => { if (hayModelo()) show3D(); }); // volver al modelo ya construido, sin reconstruir
+  $('fit-view').addEventListener('click', () => fitCamera3D());
+  $('gesture-help-trigger').addEventListener('click', () => { const abrir = $('gesture-help').hidden; $('gesture-help').hidden = !abrir; $('gesture-help-trigger').setAttribute('aria-expanded', String(abrir)); });
+  document.querySelector('.tab-nav').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const tabs = [...document.querySelectorAll('.tab-nav [role=tab]')]; const n = tabs.indexOf(e.target); if (n < 0) return;
+    const sig = tabs[(n + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; sig.focus(); sig.click(); e.preventDefault();
+  });
+  document.querySelectorAll('.tab-nav [role=tab]').forEach((b) => b.addEventListener('click', () => { $('inspector-scroll').scrollTop = 0; }));
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('export-overlay').hidden) cerrarExportacion(); else if (!$('app-menu').hidden) cerrarMenu(); else if (!$('gesture-help').hidden) $('gesture-help-trigger').click(); });
+
+  /* ── materiales y espesor: los controles visibles reenvían a los reales ── */
+  document.querySelectorAll('[data-material]').forEach((b) => {
+    const preset = MATERIAL_PRESETS[b.dataset.material]; if (preset) b.querySelector('.swatch').style.setProperty('--swatch', preset.shell);
+    b.addEventListener('click', () => { const s = $('material-preset'); s.value = b.dataset.material; s.dispatchEvent(new Event('change', { bubbles: true })); reflejarMaterial(); });
+  });
+  function reflejarMaterial() { document.querySelectorAll('[data-material]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.material === S.currentMaterialPreset))); }
+  observar($('material-pill'), reflejarMaterial);
+  // Espesor: campo con coma decimal y rango completo de 0,1 a 20 mm. El dato y su validación siguen en #thickness-input y en su manejador real.
+  const campoEspesor = $('thickness-visible');
+  const reflejarEspesor = () => { if (document.activeElement !== campoEspesor) campoEspesor.value = Number($('thickness-input').value).toFixed(2).replace('.', ','); };
+  const aplicarEspesor = (mm) => { $('thickness-input').value = String(mm); $('apply-thickness-btn').click(); campoEspesor.value = Number($('thickness-input').value).toFixed(2).replace('.', ','); };
+  campoEspesor.addEventListener('change', () => aplicarEspesor(parseFloat(campoEspesor.value.replace(',', '.'))));
+  campoEspesor.addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); const v = Number($('thickness-input').value) + (e.key === 'ArrowUp' ? 0.05 : -0.05); aplicarEspesor(Math.round(Math.max(0.1, Math.min(20, v)) * 100) / 100); });
+
+  /* ── vista 2D real: lienzo a la resolución de su marco y trazos con la paleta aprobada ── */
+  function ajustarLienzo2D() {
+    const c = $('preview-canvas'); if (!c || !c.clientWidth || !c.clientHeight) return; const r = window.devicePixelRatio || 1, w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
+    if (c.width === w && c.height === h) return; c.width = w; c.height = h; if ($('import-screen').dataset.state === 'ready' || $('import-screen').dataset.state === 'warning') $('preview-btn').click();
+  }
+  new ResizeObserver(ajustarLienzo2D).observe($('dieline-preview'));
+
+  /* ── observadores: los nodos reales son la única fuente de verdad ── */
+  observar($('status-area'), reflejarEstado); observar($('validation-status'), reflejarValidacion); observar($('problems-list'), reflejarValidacion);
+  observar($('art-status'), reflejarArte); observar($('art-source-pill'), reflejarArte); observar($('crease-controls-slot'), decorarPliegues, { childList: true });
+  observar($('three-view'), reflejarFase, { attributes: true, attributeFilter: ['style'] });
+  reflejarFase(); reflejarModelo(); reflejarMaterial(); reflejarValidacion(); reflejarArte(); rellenos(); reflejarEstado(); ajustarLienzo2D();
+  return { prepararEscena };
+}
+
+// Contexto 2D de render2D con la paleta aprobada: mismo dibujo y mismos datos; solo cambian color y trazo de los pliegues.
+export function contextoEbony(ctx) {
+  if (!ctx) return ctx; const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(); let pliegue = false;
+  const COLOR = { '#4488ff': '--text-primary', '#ff4444': '--fold-line', '#f0a000': '--color-crimson', '#ffffff': '--color-gray' };
+  return new Proxy(ctx, {
+    get(t, k) { if (k === 'setLineDash') return (d) => t.setLineDash(pliegue ? [5, 4] : d); const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; },
+    set(t, k, v) { if (k === 'strokeStyle') pliegue = v === '#ff4444'; t[k] = (k === 'strokeStyle' || k === 'fillStyle') && COLOR[v] ? token(COLOR[v]) : v; return true; },
+  });
+}

@@ -10,7 +10,7 @@
 import { test, before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync, spawnSync } from 'node:child_process';
 import { ROOT } from '../lib/fixtures.mjs'; import { JS_POST99 } from '../lib/chromium99.mjs'; import { DIST_PIN, ensureDist } from '../lib/dist.mjs';
 import { build, verifyDir, V3_IDS } from '../../tools/build/build.mjs';
-import { construirExperimental, safeOutExperimental, EXP_IDS, DEFAULT_OUT } from '../../tools/build/build-experimental.mjs';
+import { construirExperimental, safeOutExperimental, EXP_IDS, DEFAULT_OUT, UI_OMITIDOS } from '../../tools/build/build-experimental.mjs';
 import { CONFIRMACION_ACTIVO } from '../../experimental/integracion/selector.js';
 
 let tmp, X, X2, P, N; const leer = (d, f) => fs.readFileSync(path.join(d, f));
@@ -24,7 +24,7 @@ before(async () => {
 after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
 test('exactamente 3 sustituciones (solo desde src/main.js): motor ⇒ selector, controles de plegado y controlador ⇒ envoltorios de las fábricas REALES; todo lo demás, el src/ de siempre', () => {
-  assert.deepEqual(X.info.motor.sustituciones, { './core/engine.js': 'experimental/integracion/entrada-cep.js', './ui/fold-controls.js': 'experimental/integracion/fold-controls-cep.js', './ui/controller.js': 'experimental/integracion/controller-cep.js' });
+  assert.deepEqual(X.info.motor.sustituciones, { './core/engine.js': 'experimental/integracion/entrada-cep.js', './ui/fold-controls.js': 'experimental/integracion/fold-controls-cep.js', './ui/controller.js': 'ui/scripts/controller-ebony.js' }); // Ebony A2: la carcasa envuelve a controller-cep.js, que sigue en el bundle
   assert.equal(X.info.motor.modulo_sustituido, './core/engine.js'); assert.equal(X.info.motor.modo_predeterminado, 'sombra');
   for (const f of ['experimental/integracion/entrada-cep.js', 'experimental/integracion/selector.js', 'experimental/integracion/motor-v1.js', 'experimental/integracion/interfaz-cep.js', 'experimental/integracion/fold-controls-cep.js', 'experimental/integracion/controller-cep.js', 'experimental/plegado/arbol.js', 'experimental/plegado/adaptador.js']) assert.ok(X.info.motor.modulos_experimentales.includes(f), f);
   assert.ok(X.info.motor.modulos_experimentales.some((f) => f.startsWith('experimental/geometria/'))); for (const f of ['src/core/engine.js', 'src/core/legacy/panels.js', 'src/ui/fold-controls.js', 'src/ui/controller.js', 'src/ui/picking.js']) assert.ok(X.entradas.includes(f), 'el código real sigue dentro: ' + f);
@@ -41,10 +41,11 @@ test('identidad CEP propia, distinta del plugin original y de V3 normal; menú �
   const n = leer(N.out, 'CSXS/manifest.xml').toString(); assert.equal(m.replace(/com\.tato\.tesseract\.v3\.experimental/g, 'com.tato.tesseract.v3').replace(/Tesseract V3 \(experimental\)/g, 'Tesseract V3').replace(new RegExp(`Version="${EXP_IDS.version.replace(/\./g, '\\.')}"`, 'g'), `Version="${V3_IDS.version}"`), n, 'solo cambian la identidad y (D-0) la versión de la línea de producto respecto al manifiesto normal');
 });
 test('Chromium 99: sin avisos de esbuild (chrome99) y sin APIs posteriores a la 99 en el bundle experimental', () => { const t = leer(X.out, 'main.js').toString(); for (const [tok, desc] of JS_POST99) assert.ok(!t.includes(tok), desc); });
-test('control de paridad: la misma configuración sin sustituir el motor = main.js del bundle normal byte a byte; estáticos idénticos salvo el manifiesto', () => {
+test('control de paridad: la misma configuración sin sustituir el motor = main.js del bundle normal byte a byte; estáticos: los del normal salvo el manifiesto y la capa ui/ (Ebony A2)', () => {
   assert.ok(leer(P.out, 'main.js').equals(leer(N.out, 'main.js')), 'main.js idéntico'); assert.ok(leer(N.out, 'main.js').equals(leer(ROOT, 'dist/main.js')), 'y = dist/main.js (huella vigente)');
   const lista = (d) => fs.readFileSync(path.join(d, 'SHA256SUMS'), 'utf8').trim().split('\n').filter((l) => !/\.\/(main\.js|CSXS\/manifest\.xml)$/.test(l));
-  assert.deepEqual(lista(X.out), lista(N.out)); assert.equal(N.sums, fs.readFileSync(DIST_PIN, 'utf8'), 'una construcción normal limpia sigue dando la huella vigente');
+  const sinUI = (l) => l.filter((x) => !/\.\/(index\.html|tokens\.css|app\.css)$/.test(x)); const omitidos = new RegExp(`\\./(${['index.html', ...UI_OMITIDOS].join('|').replace(/\./g, '\\.')})$`);
+  assert.deepEqual(sinUI(lista(X.out)), lista(N.out).filter((x) => !omitidos.test(x))); assert.deepEqual(lista(P.out), lista(N.out), 'sin sustituciones, sin ui/'); assert.equal(N.sums, fs.readFileSync(DIST_PIN, 'utf8'), 'una construcción normal limpia sigue dando la huella vigente');
 });
 test('bundle normal intacto: dist/ = huella vigente y sin ninguna marca experimental; src/ no menciona experimental/ ni el selector', () => {
   assert.equal(fs.readFileSync(path.join(ROOT, 'dist/SHA256SUMS'), 'utf8'), fs.readFileSync(DIST_PIN, 'utf8')); assert.deepEqual(verifyDir(path.join(ROOT, 'dist')), []);

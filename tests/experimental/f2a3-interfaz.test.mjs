@@ -13,7 +13,7 @@ import { CASOS_F2A2R } from '../lib/f2/casos-plegado.mjs';
 const BARRA = `(() => { const b = document.getElementById('tess-exp-motor'); if (!b) return null; const q = (c) => b.querySelector(c); const vis = (c) => q(c).style.display !== 'none';
   return { modo: q('.tess-exp-modo').textContent, dataModo: q('.tess-exp-modo').dataset.modo, construccion: q('.tess-exp-construccion').textContent, origen: q('.tess-exp-construccion').dataset.origen,
     activar: vis('.tess-exp-activar'), desactivar: vis('.tess-exp-desactivar'), confirmar: vis('.tess-exp-confirmar'), mensaje: vis('.tess-exp-mensaje') ? q('.tess-exp-mensaje').textContent : null, tipo: q('.tess-exp-mensaje').dataset.tipo,
-    diag: q('.tess-exp-diag summary').textContent, items: [...q('.tess-exp-diag ul').children].map((li) => li.textContent), antesDeImport: b.nextElementSibling && b.nextElementSibling.id }; })()`;
+    diag: q('.tess-exp-diag summary').textContent, items: [...q('.tess-exp-diag ul').children].map((li) => li.textContent), enDiagnostico: !!b.closest('#tab-debug') }; })()`;
 const ESTADO = `(() => ({ base: __dbg.baseIndex, arbol: JSON.stringify(__dbg.tree), angulos: JSON.stringify(__dbg.angles), sel: __dbg.selectedEdge, nFold: __dbg.nFold, mallas: __dbg.scene ? T.panelMeshes().length : 0, foldPanel: !!document.getElementById('fold-panel'),
   selectBase: document.querySelector('#fold-panel select') ? document.querySelector('#fold-panel select').value : null, status: T.$('status-area').textContent, log: T.$('log-area').textContent, experimental: !!(__dbg.panelData && __dbg.panelData.f2a2) }))()`;
 const BASE = (i) => `(async () => { const s = document.querySelector('#fold-panel select'); s.value = String(${i}); T.fire(s, 'change'); await T.sleep(120); await T.raf2(); })()`;
@@ -30,13 +30,13 @@ async function abrir(t) { await B.goto(`${server.url}/${t}-caja/index.html`); aw
 const doc = (d) => B.eval(`window.__FIXTURE__ = ${JSON.stringify(d)}`);
 const construir = async () => { await B.eval('T.build()'); await espera(80); };
 
-test('G1 · barra permanente bajo la línea de estado; activación en el panel con confirmación en dos pasos; cancelar y desactivar; el bundle normal no la tiene', async () => {
+test('G1 · barra de motor en Diagnóstico (Ebony A2); activación en el panel con confirmación en dos pasos; cancelar y desactivar; el bundle normal no la tiene', async () => {
   await abrir('dist'); assert.equal(await B.eval(BARRA), null, 'el bundle normal no tiene barra'); const e0 = B.errors.length;
-  await abrir('exp'); let b = await B.eval(BARRA); assert.deepEqual([b.modo, b.dataModo, b.construccion, b.activar, b.desactivar, b.confirmar, b.mensaje, b.antesDeImport], ['SOMBRA (legacy)', 'sombra', 'Construcción actual: ninguna', true, false, false, null, 'import-view']);
+  await abrir('exp'); let b = await B.eval(BARRA); assert.deepEqual([b.modo, b.dataModo, b.construccion, b.activar, b.desactivar, b.confirmar, b.mensaje, b.enDiagnostico], ['SOMBRA (legacy)', 'sombra', 'Construcción actual: ninguna', true, false, false, null, true]);
   await B.eval(CLIC('.tess-exp-activar')); b = await B.eval(BARRA); assert.equal(b.confirmar, true); assert.equal(await B.eval(`${CTRL}.modo()`), 'sombra', 'el primer clic no activa nada');
   await B.eval(CLIC('.tess-exp-confirmar-no')); b = await B.eval(BARRA); assert.deepEqual([b.confirmar, b.dataModo], [false, 'sombra']);
   await B.eval(CLIC('.tess-exp-activar')); await B.eval(CLIC('.tess-exp-confirmar-si')); b = await B.eval(BARRA);
-  assert.deepEqual([b.modo, b.dataModo, b.activar, b.desactivar, b.tipo], ['ACTIVO (experimental)', 'activo', false, true, 'info']); assert.match(b.mensaje, /Modo ACTIVO: pulse «Continue to 3D»/); assert.equal(await B.eval(`${CTRL}.modo()`), 'activo');
+  assert.deepEqual([b.modo, b.dataModo, b.activar, b.desactivar, b.tipo], ['ACTIVO (experimental)', 'activo', false, true, 'info']); assert.match(b.mensaje, /Modo ACTIVO: pulse «Continuar a 3D»/); assert.equal(await B.eval(`${CTRL}.modo()`), 'activo');
   assert.match((await B.eval(ESTADO)).log, /modo ACTIVO — los modelos NUEVOS/); await B.eval(`${CTRL}.desactivar()`); b = await B.eval(BARRA); assert.equal(b.dataModo, 'sombra', 'la barra sigue a la consola (suscripción)');
   await B.eval(CLIC('.tess-exp-activar')); await B.eval(CLIC('.tess-exp-confirmar-si')); await B.eval(CLIC('.tess-exp-desactivar')); b = await B.eval(BARRA); assert.equal(b.dataModo, 'sombra'); assert.match(b.mensaje, /Modo SOMBRA/);
   assert.deepEqual(B.errors.slice(e0), []);

@@ -38,7 +38,7 @@ test('install autorizado: copia idéntica + .debug con la identidad experimental
   assert.equal(run(['install', AUT]).status, 3, 'nunca sobrescribe');
 });
 test('verify detecta una copia alterada; uninstall se niega con otra identidad en el destino', () => {
-  const f = path.join(DEST, 'style.css'); const orig = fs.readFileSync(f); fs.chmodSync(f, 0o644); fs.appendFileSync(f, '/* alterado */'); const v = run(['verify']); assert.equal(v.status, 1); assert.match(v.stdout, /huellas .* no coinciden/); fs.writeFileSync(f, orig);
+  const f = path.join(DEST, 'app.css'); const orig = fs.readFileSync(f); fs.chmodSync(f, 0o644); fs.appendFileSync(f, '/* alterado */'); const v = run(['verify']); assert.equal(v.status, 1); assert.match(v.stdout, /huellas .* no coinciden/); fs.writeFileSync(f, orig);
   assert.equal(run(['verify']).status, 0);
   const m = path.join(DEST, 'CSXS/manifest.xml'); const om = fs.readFileSync(m); fs.chmodSync(m, 0o644); fs.writeFileSync(m, om.toString().replace(/com\.tato\.tesseract\.v3\.experimental/g, 'com.tato.tesseract.v3'));
   const u = run(['uninstall', AUT]); assert.equal(u.status, 3); assert.match(u.stdout, /no es el bundle experimental/); assert.ok(fs.existsSync(DEST)); fs.writeFileSync(m, om);
