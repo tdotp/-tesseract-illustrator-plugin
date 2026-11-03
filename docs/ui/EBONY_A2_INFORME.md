@@ -37,11 +37,11 @@ Las líneas base y final se ejecutaron en esta máquina con el RC experimental i
 
 | Batería | Línea base `e246cee` | Tras A2 |
 |---|---|---|
-| Producto (`tests/run-all.sh`): Node | 660 de 664; 3 fallos y 1 omitida | __NODE__ |
-| Producto: navegador | 148 de 148 | __NAV__ |
-| Producto: `tests/producto` | 91 de 91 | __PROD__ |
-| Experimental | 464 de 465; 1 fallo | __EXP__ |
-| Histórica (`dist-a9` desde su commit) | No ejecutada antes de A2 | __HIST__ |
+| Producto (`tests/run-all.sh`): Node | 660 de 664; 3 fallos y 1 omitida | 660 de 664; los mismos 3 fallos y 1 omitida |
+| Producto: navegador | 148 de 148 | 148 de 148 |
+| Producto: `tests/producto` | 91 de 91 | 108 de 108 (91 + 17 nuevas) |
+| Experimental | 464 de 465; 1 fallo | 464 de 465; el mismo fallo |
+| Histórica (`dist-a9` desde su commit) | No ejecutada antes de A2 | Node 659 de 663, con los mismos 3 fallos y 1 omitida; navegador 148 de 148 |
 
 Los fallos comunes son el aislamiento estricto y el instalador en seco, porque `tesseract-v3-experimental` está instalado.
 
