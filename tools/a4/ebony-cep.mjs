@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Ebony A2 — Validación del bundle de producto en el panel REAL de Illustrator (CEP 12), por DevTools remoto (.debug → 127.0.0.1:8089). Solo conduce el panel experimental.
 //   node tools/a4/ebony-cep.mjs identidad [--esperado=<sha256>]   código EN MEMORIA (Debugger.getScriptSource), no el archivo en disco
+//   node tools/a4/ebony-cep.mjs preparar [--plegado=60]            recarga el panel, extrae y construye (para GLB comparables)
 //   node tools/a4/ebony-cep.mjs caja                              N0-A abierto (run-nivel0.mjs a4-open N0-A): importación, visor, plegado, selección, materiales, diagnóstico y motor
 //   node tools/a4/ebony-cep.mjs arte                              N0-B abierto: artwork real, error real por carpeta sin escritura (se restaura) y recuperación
 //   node tools/a4/ebony-cep.mjs glb [--cancelar] --nombre=x.glb   exportación por el diálogo NATIVO (Eventos del Sistema); con --manual lo maneja el usuario
@@ -54,8 +55,8 @@ async function identidad() {
 }
 
 async function caja() {
+  { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } // parte siempre de P1, sin modelo anterior
   const c = await abrir(); const R = { fecha: new Date().toISOString(), pasos: {} }; const P = R.pasos;
-  await c.eval(`(async () => { if (EB.$('three-view').style.display !== 'none') { EB.$('back-btn').click(); await EB.sleep(250); } })()`);
   P.importacionInicial = await dentro(c, `return { estado: EB.$('import-screen').dataset.state, continuar: [EB.$('continue-3d-btn').disabled, EB.$('continue-3d-btn').hidden], paso3d: EB.$('step-workspace').disabled, boton: EB.$('extract-btn').textContent, etiqueta: EB.$('import-status-label').textContent, medida: EB.medir() };`); P.importacionInicial.captura = await foto(c, 'caja-01-importacion-inicial');
   await clicEn(c, '#step-workspace'); P.etapa3dSinModelo = await c.eval(`EB.$('three-view').style.display`);
   await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning|error/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await c.eval('EB.sleep(400)');
@@ -76,7 +77,7 @@ async function caja() {
   await clicEn(c, '#tess-exp-motor .tess-exp-activar'); P.motorPaso1 = await c.eval(`window.__tessMotorExperimental.modo()`); P.motorCaptura = await foto(c, 'caja-10-motor-confirmar'); await clicEn(c, '#tess-exp-motor .tess-exp-confirmar-si'); await sleep(150); await clicEn(c, '#back-btn'); await sleep(200); P.activo = { estado: await construirReal(c) }; await sleep(300); await seccion(c, 'debug'); Object.assign(P.activo, await dentro(c, `const b = EB.$('tess-exp-motor'); return { modo: b.querySelector('.tess-exp-modo').textContent, construccion: b.querySelector('.tess-exp-construccion').textContent, meta: EB.$('fold-meta').textContent };`)); P.activo.captura = await foto(c, 'caja-11-motor-activo');
   await clicEn(c, '#tess-exp-motor .tess-exp-desactivar'); await sleep(150); await clicEn(c, '#back-btn'); await sleep(200); P.sombra = { estado: await construirReal(c) }; await sleep(300); Object.assign(P.sombra, await dentro(c, `const b = EB.$('tess-exp-motor'); return { modo: b.querySelector('.tess-exp-modo').textContent, construccion: b.querySelector('.tess-exp-construccion').textContent };`));
   await clicEn(c, '#app-menu-trigger'); P.menu = await foto(c, 'caja-12-menu'); const puntoMenu = `(() => { const r = EB.$('test-btn').getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { encima: e && (e.id || e.className), mensajeVisible: EB.msg().visible, mensajeRect: EB.R(EB.$('global-message')), botonRect: EB.R(EB.$('test-btn')) }; })()`; P.menuTapado = await c.eval(puntoMenu);
-  if (await c.eval(`!EB.$('global-message').hidden`)) { await clicEn(c, '#global-message-close'); await sleep(100); } await clicEn(c, '#test-btn'); await sleep(500); P.conexion = await c.eval('EB.msg()'); await clicEn(c, '#gesture-help-trigger'); P.ayudaGestos = { texto: await c.eval(`EB.$('gesture-help').textContent`), captura: await foto(c, 'caja-13-ayuda-gestos') }; await clicEn(c, '#gesture-help-trigger');
+  if (await c.eval(`!EB.$('global-message').hidden`)) { await clicEn(c, '#global-message-close'); await sleep(100); P.menuTrasCerrarMensaje = await c.eval(`EB.$('app-menu').hidden ? 'cerrado' : 'abierto'`); if (await c.eval(`EB.$('app-menu').hidden`)) await clicEn(c, '#app-menu-trigger'); } await clicEn(c, '#test-btn'); await sleep(500); P.conexion = await c.eval('EB.msg()'); await clicEn(c, '#gesture-help-trigger'); P.ayudaGestos = { texto: await c.eval(`EB.$('gesture-help').textContent`), captura: await foto(c, 'caja-13-ayuda-gestos') }; await clicEn(c, '#gesture-help-trigger');
   R.pickErrors = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); R.erroresConsola = errores(c); await c.close(); guardar('caja', R); console.log(JSON.stringify({ errores: R.erroresConsola, resumen: Object.keys(P) })); return R;
 }
 
@@ -96,6 +97,8 @@ async function arte() {
   R.erroresConsola = errores(c); await c.close(); guardar('arte', R); console.log(JSON.stringify({ errores: R.erroresConsola, resumen: Object.keys(P) })); return R;
 }
 
+async function preparar() { { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } const c = await abrir(); await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await sleep(400); const e = await construirReal(c); await c.eval(`EB.waitFor(() => !/Scanning/.test(EB.$('art-source-pill').textContent), 60000, 'arte')`); await sleep(500); console.log(e, await c.eval(`EB.$('fold-meta').textContent`), await c.eval(`EB.$('art-source-pill').textContent`)); const g = arg('plegado'); if (g) { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await c.eval(`(() => { const b = EB.$('fold-all'); b.value = '${g}'; b.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(300); console.log('plegado', await c.eval(`EB.todas().value`)); } await c.close(); return e; }
+
 async function glb() {
   const nombre = arg('nombre', 'ebony.glb'), cancelar = !!arg('cancelar'), manual = !!arg('manual'); fs.mkdirSync(GLB_DIR, { recursive: true }); const destino = path.join(GLB_DIR, nombre); const c = await abrir(); const R = { fecha: new Date().toISOString(), nombre, cancelar, manual };
   await c.eval(`(() => { window.__ebHist = []; window.__ebObs && window.__ebObs.disconnect(); window.__ebObs = new MutationObserver(() => window.__ebHist.push(EB.st())); window.__ebObs.observe(EB.$('status-area'), { childList: true, characterData: true, subtree: true }); return true; })()`);
@@ -111,11 +114,11 @@ async function glb() {
 }
 
 async function tamanos() {
-  const etiqueta = arg('etiqueta', 'flotante'), stop = path.join(OUT, 'STOP'); fs.mkdirSync(OUT, { recursive: true }); fs.rmSync(stop, { force: true }); const c = await abrir(); const R = { fecha: new Date().toISOString(), etiqueta, medidas: [], estados: [] }; let vista = '', desde = 0, ultimoEstado = null; const hechos = new Set(); const fin = Date.now() + 25 * 60000; const seccionInicial = await c.eval('EB.tab()'); guardar('tamanos-inicio-' + etiqueta, { etiqueta });
+  const etiqueta = arg('etiqueta', 'flotante'), stop = path.join(OUT, 'STOP'); fs.mkdirSync(OUT, { recursive: true }); fs.rmSync(stop, { force: true }); const c = await abrir(); const R = { fecha: new Date().toISOString(), etiqueta, medidas: [], estados: [] }; let vista = '', desde = 0, ultimoEstado = null; const hechos = new Set(); const fin = Date.now() + 120 * 60000; const seccionInicial = await c.eval('EB.tab()'); guardar('tamanos-inicio-' + etiqueta, { etiqueta });
   while (Date.now() < fin && !fs.existsSync(stop)) { const [w, h, s] = await c.eval(`[innerWidth, innerHeight, EB.st()]`); if (s !== ultimoEstado) { R.estados.push(s); ultimoEstado = s; } const k = `${w}x${h}`; if (k !== vista) { vista = k; desde = Date.now(); R.medidas.push({ transito: k, t: new Date().toISOString() }); }
     if (Date.now() - desde > 1300 && !hechos.has(k)) { hechos.add(k); for (const t of TABS) { await c.eval(`EB.$('tab-btn-${t}').click(); EB.sleep(60)`); const m = await c.eval('EB.medir()'); const estable = await c.eval(`[innerWidth, innerHeight].join('x')`) === k; R.medidas.push({ ...m, etiqueta, estable, captura: await foto(c, `${etiqueta}-${k}-${t}`, 'tamanos') }); } await c.eval(`EB.$('tab-btn-${seccionInicial}').click(); true`); console.log(`${etiqueta} ${k}: capturado`); fs.writeFileSync(path.join(OUT, `tamanos-${etiqueta}.json`), JSON.stringify(R, null, 1) + '\n'); }
     await sleep(200); }
   R.erroresConsola = errores(c); await c.close(); fs.writeFileSync(path.join(OUT, `tamanos-${etiqueta}.json`), JSON.stringify(R, null, 1) + '\n'); fs.rmSync(stop, { force: true }); console.log(`fin ${etiqueta}: ${[...hechos].join(', ')}`); return R;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|caja|arte|glb|tamanos'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }

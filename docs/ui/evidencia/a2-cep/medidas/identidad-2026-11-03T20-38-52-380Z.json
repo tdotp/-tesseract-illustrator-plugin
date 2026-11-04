@@ -1,0 +1,31 @@
+{
+ "fecha": "2026-11-03T20:38:52.333Z",
+ "scripts": 1,
+ "url": "file://~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental/main.js",
+ "memoria": {
+  "sha256": "24aae1c40969666cafdf3f2df32a12d591248665acfd0abbf0c004d08f68b786",
+  "bytes": 267206
+ },
+ "cabecera": "/* Tesseract V3 EXPERIMENTAL · bundle IIFE · fuente main.js sha256:65567e198505fc66 · motor: selector F2A-3 (experimental/integracion/entrada-cep.js en lugar de",
+ "extension": "com.tato.tesseract.v3.experimental.panel",
+ "host": "ILST",
+ "hostVersion": "30.8.2",
+ "cep": "{\"minor\":\"1\",\"micro\":\"1\",\"major\":\"12\"}",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 AdobeCEP/12.1.1 Safari/537.36",
+ "dpr": 1.25,
+ "escala": 1.25,
+ "ventana": [
+  601,
+  701
+ ],
+ "cargadoEn": "2026-11-03T20:38:40.833Z",
+ "three": "132",
+ "marcadores": {
+  "ebony": true,
+  "plegadoGeneral": true,
+  "colorEbony": "#131210",
+  "rc": false
+ },
+ "coincide": true,
+ "erroresConsola": []
+}

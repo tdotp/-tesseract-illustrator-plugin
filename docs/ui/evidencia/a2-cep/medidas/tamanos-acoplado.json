@@ -1,0 +1,942 @@
+{
+ "fecha": "2026-11-03T22:16:19.484Z",
+ "etiqueta": "acoplado",
+ "medidas": [
+  {
+   "transito": "501x700",
+   "t": "2026-11-03T22:16:19.486Z"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    145,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x700-creases.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x700-material.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x700-artwork.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    256,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x700-debug.png"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:26:26.938Z"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x799-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x799-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    196,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x799-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    234,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x799-debug.png"
+  },
+  {
+   "transito": "600x799",
+   "t": "2026-11-03T22:26:29.251Z"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:26:29.654Z"
+  },
+  {
+   "transito": "599x799",
+   "t": "2026-11-03T22:26:46.503Z"
+  },
+  {
+   "transito": "501x799",
+   "t": "2026-11-03T22:26:46.706Z"
+  },
+  {
+   "ventana": [
+    501,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x799-creases.png"
+  },
+  {
+   "ventana": [
+    501,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x799-material.png"
+  },
+  {
+   "ventana": [
+    501,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 170
+   },
+   "inspectorScroll": [
+    196,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x799-artwork.png"
+  },
+  {
+   "ventana": [
+    501,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 170
+   },
+   "inspectorScroll": [
+    256,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-501x799-debug.png"
+  },
+  {
+   "transito": "502x799",
+   "t": "2026-11-03T22:26:55.466Z"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:26:55.870Z"
+  },
+  {
+   "transito": "601x798",
+   "t": "2026-11-03T22:27:04.381Z"
+  },
+  {
+   "transito": "601x702",
+   "t": "2026-11-03T22:27:04.584Z"
+  },
+  {
+   "transito": "601x700",
+   "t": "2026-11-03T22:27:04.787Z"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    145,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x700-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x700-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x700-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    234,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "acoplado",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/acoplado-601x700-debug.png"
+  },
+  {
+   "transito": "601x702",
+   "t": "2026-11-03T22:27:22.619Z"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:27:22.832Z"
+  }
+ ],
+ "estados": [
+  "3D ready · thickness=0.3mm"
+ ],
+ "erroresConsola": []
+}

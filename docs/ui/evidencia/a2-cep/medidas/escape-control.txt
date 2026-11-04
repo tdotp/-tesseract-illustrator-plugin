@@ -1,0 +1,1 @@
+{"antes":"3D ready · thickness=0.3mm","activo":"BODY","ventana":[501,700],"foco":false,"despues":"3D ready · thickness=0.3mm"}

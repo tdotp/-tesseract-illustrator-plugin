@@ -1,0 +1,145 @@
+{
+ "fecha": "2026-11-03T20:41:19.114Z",
+ "pasos": {
+  "revision": "tests/results/ebony-cep/capturas/arte-01-revision-2d.png",
+  "cargaAutomatica": {
+   "origen": "Capas",
+   "texto": "Arte cargado desde capas. Se ajusta a la mesa completa.",
+   "interno": [
+    "Layers",
+    "Artwork loaded from layers. Mapping uses full artboard coordinates."
+   ],
+   "frontal": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "posterior": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "mensaje": {
+    "visible": true,
+    "texto": "Modelo listo: 2 paneles, 1 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "seccion": "artwork",
+   "imagen": "b6b213915297145e",
+   "captura": "tests/results/ebony-cep/capturas/arte-02-cargado.png"
+  },
+  "actualizar": {
+   "origen": "Capas",
+   "texto": "Arte cargado desde capas. Se ajusta a la mesa completa.",
+   "interno": [
+    "Layers",
+    "Artwork loaded from layers. Mapping uses full artboard coordinates."
+   ],
+   "frontal": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "posterior": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "mensaje": {
+    "visible": true,
+    "texto": "Modelo listo: 2 paneles, 1 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "seccion": "artwork"
+  },
+  "carpeta": {
+   "dir": "$TMPDIR/tesseract_art",
+   "modo": "755",
+   "modoFinal": "755"
+  },
+  "errorDesdeMateriales": {
+   "origen": "Error",
+   "texto": "No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo.",
+   "interno": [
+    "Art error",
+    "No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo."
+   ],
+   "frontal": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "posterior": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "mensaje": {
+    "visible": true,
+    "texto": "Artwork: No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo.",
+    "severidad": "error",
+    "rol": "alert",
+    "accion": "Ver"
+   },
+   "seccion": "material",
+   "estadoInterno": "3D ready · thickness=0.3mm",
+   "captura": "tests/results/ebony-cep/capturas/arte-03-error-global-en-materiales.png",
+   "visibleEn_creases": true,
+   "visibleEn_material": true,
+   "visibleEn_artwork": true,
+   "visibleEn_debug": true
+  },
+  "accionVer": {
+   "seccion": "artwork",
+   "captura": "tests/results/ebony-cep/capturas/arte-04-error-en-artwork.png"
+  },
+  "recuperacion": {
+   "origen": "Capas",
+   "texto": "Arte cargado desde capas. Se ajusta a la mesa completa.",
+   "interno": [
+    "Layers",
+    "Artwork loaded from layers. Mapping uses full artboard coordinates."
+   ],
+   "frontal": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "posterior": {
+    "texto": "Cargado desde Illustrator",
+    "miniatura": {
+     "cargada": true,
+     "ancho": 3176
+    }
+   },
+   "mensaje": {
+    "visible": false,
+    "texto": "Artwork: No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo.",
+    "severidad": "error",
+    "rol": "alert",
+    "accion": "Ver"
+   },
+   "seccion": "artwork",
+   "captura": "tests/results/ebony-cep/capturas/arte-05-recuperado.png"
+  }
+ },
+ "erroresConsola": []
+}

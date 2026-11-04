@@ -1,0 +1,28 @@
+{
+ "fecha": "2026-11-03T20:41:34.566Z",
+ "nombre": "ebony-sombra-arte-60.glb",
+ "cancelar": false,
+ "manual": false,
+ "hoja": {
+  "captura": "tests/results/ebony-cep/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB export cancelled"
+ ],
+ "estado": "GLB export cancelled",
+ "mensaje": {
+  "visible": true,
+  "texto": "Exportación cancelada. No se guardó ningún archivo.",
+  "severidad": "info",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep/capturas/glb-resultado-guardar.png",
+ "archivo": null,
+ "erroresConsola": []
+}
