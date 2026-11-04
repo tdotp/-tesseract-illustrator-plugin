@@ -20,7 +20,7 @@ export function instalarCarcasa(S, deps) {
     const caja = $('global-message'); caja.hidden = !m; if (!m) return;
     caja.dataset.severity = m.severidad; caja.setAttribute('role', m.severidad === 'error' ? 'alert' : 'status'); caja.setAttribute('aria-live', m.severidad === 'error' ? 'assertive' : 'polite');
     $('global-message-icon').setAttribute('href', ICONOS[m.severidad] || ICONOS.info); $('global-message-text').textContent = m.texto;
-    const a = $('global-message-action'); a.hidden = !m.accion; a.textContent = m.accion ? m.accion.etiqueta : ''; a.onclick = m.accion ? () => { if (m.accion.vista !== 'import') { show3D(); setActiveTab(m.accion.destino); } } : null;
+    const a = $('global-message-action'); a.hidden = !m.accion; a.textContent = m.accion ? m.accion.etiqueta : ''; a.onclick = m.accion ? () => { cerrarMenu(); if (m.accion.vista !== 'import') { show3D(); setActiveTab(m.accion.destino); } } : null;
   }
   const quitar = (clave) => { for (let i = persistentes.length - 1; i >= 0; i--) if (persistentes[i].clave === clave) persistentes.splice(i, 1); };
   function resolver(clave) { quitar(clave); pintarMensaje(); }
@@ -128,10 +128,13 @@ export function instalarCarcasa(S, deps) {
   }
 
   /* ── navegación y superficies secundarias ── */
-  const cerrarMenu = () => { $('app-menu').hidden = true; $('app-menu-trigger').setAttribute('aria-expanded', 'false'); };
-  $('app-menu-trigger').addEventListener('click', (e) => { e.stopPropagation(); const abrir = $('app-menu').hidden; $('app-menu').hidden = !abrir; $('app-menu-trigger').setAttribute('aria-expanded', String(abrir)); });
-  document.addEventListener('click', (e) => { if (!$('app-menu').hidden && !e.target.closest('#app-menu')) cerrarMenu(); });
-  $('test-btn').addEventListener('click', cerrarMenu);
+  // Menú y mensaje visibles a la vez: el mensaje baja justo bajo el menú, ambos siguen operables y el mensaje no cuenta como «clic fuera» del menú.
+  const app = $('tesseract-app');
+  const cerrarMenu = () => { $('app-menu').hidden = true; $('app-menu-trigger').setAttribute('aria-expanded', 'false'); delete app.dataset.menu; };
+  const abrirMenu = () => { $('app-menu').hidden = false; $('app-menu-trigger').setAttribute('aria-expanded', 'true'); app.style.setProperty('--menu-fondo', Math.ceil($('app-menu').getBoundingClientRect().bottom - app.getBoundingClientRect().top) + 'px'); app.dataset.menu = 'abierto'; };
+  $('app-menu-trigger').addEventListener('click', (e) => { e.stopPropagation(); if ($('app-menu').hidden) abrirMenu(); else cerrarMenu(); });
+  document.addEventListener('click', (e) => { if (!$('app-menu').hidden && !e.target.closest('#app-menu') && !e.target.closest('#global-message')) cerrarMenu(); });
+  $('test-btn').addEventListener('click', cerrarMenu); $('maker-link').addEventListener('click', cerrarMenu);
   $('menu-diagnostics').addEventListener('click', () => { cerrarMenu(); show3D(); setActiveTab('debug'); });
   const abrirExportacion = () => { if (!hayModelo()) return; cerrarMenu(); $('export-overlay').hidden = false; };
   const cerrarExportacion = () => { $('export-overlay').hidden = true; };

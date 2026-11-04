@@ -1,0 +1,187 @@
+✖ capas: el visor es su propio contexto de apilamiento, por debajo del encabezado, sin subir z-index ni desactivar la órbita (2349.620959ms)
+✔ el menú se abre con el ratón en Importación y sus opciones habilitadas reciben el puntero (4648.9905ms)
+✖ en 3D, las cuatro opciones están encima del visor en todos los tamaños, con y sin mensaje, y sobre la ayuda de gestos (1792.193916ms)
+✖ Diagnóstico desde el menú: abre la sección y cierra el menú, sin mover pose ni cámara (2639.209459ms)
+✖ Probar conexión desde el menú: llega a Illustrator una vez, informa y cierra el menú, en Importación y en 3D (2827.7075ms)
+✖ enlace de crédito desde el menú: abre la URL una sola vez y cierra el menú, en Importación y en 3D (773.0785ms)
+✔ Exportación desde el menú: abre la hoja; se cierra con el botón y con el fondo, sin Escape (2354.379459ms)
+✖ mensaje y menú visibles: no se solapan, el mensaje sigue operable y vuelve a su sitio al cerrar el menú (1786.690208ms)
+✖ un mensaje que aparece con el menú abierto tampoco lo tapa ni lo cierra (750.358042ms)
+✖ cerrar el mensaje con el menú abierto: el menú sigue abierto y nada de debajo recibe el clic (1879.67925ms)
+✖ la acción «Ver» de un error persistente con el menú abierto navega y cierra el menú (1933.501542ms)
+✔ cerrar el menú no altera pose ni cámara: con su botón, con clic en el visor y con clic en el encabezado (2617.343958ms)
+✔ tras cerrar el menú se orbita con normalidad; el arrastre sobre el visor sigue llegando a la cámara (2418.868208ms)
+✔ sin Escape: toda acción esencial tiene alternativa con el ratón (2381.494834ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 5
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31599.423417
+
+✖ failing tests:
+
+test at tests/producto/ebony-menu.test.mjs:16:1
+✖ capas: el visor es su propio contexto de apilamiento, por debajo del encabezado, sin subir z-index ni desactivar la órbita (2349.620959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   aislado: 'auto',
+  -   aislado: 'isolate',
+      capa: 'three-viewport',
+      encabezado: '5',
+      punteros: 'auto',
+      zCapa: '10'
+    }
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:19:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { aislado: 'auto', encabezado: '5', capa: 'three-viewport', punteros: 'auto', zCapa: '10' },
+    expected: { aislado: 'isolate', encabezado: '5', capa: 'three-viewport', punteros: 'auto', zCapa: '10' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:30:1
+✖ en 3D, las cuatro opciones están encima del visor en todos los tamaños, con y sin mensaje, y sobre la ayuda de gestos (1792.193916ms)
+  AssertionError [ERR_ASSERTION]: 501x700 con mensaje: #menu-diagnostics
+  + actual - expected
+  
+  + 'global-message'
+  - 'propio'
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:34:38)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'global-message',
+    expected: 'propio',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:40:1
+✖ Diagnóstico desde el menú: abre la sección y cierra el menú, sin mover pose ni cámara (2639.209459ms)
+  AssertionError [ERR_ASSERTION]: desde 3D
+  
+  'creases' !== 'debug'
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:44:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'creases',
+    expected: 'debug',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:47:1
+✖ Probar conexión desde el menú: llega a Illustrator una vez, informa y cierra el menú, en Importación y en 3D (2827.7075ms)
+  AssertionError [ERR_ASSERTION]: 3D
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:51:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:54:1
+✖ enlace de crédito desde el menú: abre la URL una sola vez y cierra el menú, en Importación y en 3D (773.0785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:56:188)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:66:1
+✖ mensaje y menú visibles: no se solapan, el mensaje sigue operable y vuelve a su sitio al cerrar el menú (1786.690208ms)
+  AssertionError [ERR_ASSERTION]: 501x700
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:69:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:74:1
+✖ un mensaje que aparece con el menú abierto tampoco lo tapa ni lo cierra (750.358042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:76:84)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:79:1
+✖ cerrar el mensaje con el menú abierto: el menú sigue abierto y nada de debajo recibe el clic (1879.67925ms)
+  AssertionError [ERR_ASSERTION]: 501x700 el menú sigue
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:82:71)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/producto/ebony-menu.test.mjs:87:1
+✖ la acción «Ver» de un error persistente con el menú abierto navega y cierra el menú (1933.501542ms)
+  AssertionError [ERR_ASSERTION]: error de dos líneas
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://~/Documents/Antigravity/Tesseract/Tesseract%20v3/tests/producto/ebony-menu.test.mjs:89:45)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

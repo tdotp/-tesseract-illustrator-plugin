@@ -386,3 +386,7 @@ Invariantes: **I-E1** orden de nodos = recorrido en preorden de `S.scene3d` (G1)
 ## 31. Ebony UI: A0-A2 (punto de parada)
 
 Capa `ui/` superpuesta en el bundle de producto (`3.0.1-dev.2`), sin cambios en `panel/`, `src/` ni goldens históricos. Detenido para validación visual; B-G no iniciadas, sin push ni instalación. Punto de entrada: `docs/ui/EBONY_A2_INFORME.md`; evidencia en `docs/ui/evidencia/a2-capturas/`. Generar capturas: `node tests/tools/ebony-capturas.mjs --out <carpeta> [--kit <carpeta del kit>]`.
+
+## 32. Ebony A2: validación CEP y corrección del menú (punto de parada)
+
+Validación real de `3.0.1-dev.2` hecha y revertida: resultados funcionales aprobados; A2 **sin aprobación visual** (`docs/ui/EBONY_A2_VALIDACION_CEP.md`). F-1 y F-2 corregidos en `3.0.1-dev.3` y probados con ratón real en Chrome headless, **sin validar en CEP real** (`docs/ui/EBONY_A2_CORRECCION_MENU.md`). Escape registrado como KI-38. RC instalado. Sin push. B-G no autorizadas.

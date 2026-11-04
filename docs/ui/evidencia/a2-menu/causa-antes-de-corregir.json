@@ -1,0 +1,304 @@
+{
+ "importacion": {
+  "recibe": [
+   {
+    "opcion": "menu-export",
+    "y": 71,
+    "recibe": "menu-export",
+    "pila": [
+     "menu-export",
+     "app-menu",
+     "step-nav",
+     "tesseract-app",
+     "BODY"
+    ]
+   },
+   {
+    "opcion": "menu-diagnostics",
+    "y": 108,
+    "recibe": "menu-diagnostics",
+    "pila": [
+     "menu-diagnostics",
+     "app-menu",
+     "import-screen",
+     "import-view",
+     "tesseract-app"
+    ]
+   },
+   {
+    "opcion": "test-btn",
+    "y": 145,
+    "recibe": "test-btn",
+    "pila": [
+     "test-btn",
+     "app-menu",
+     "H1",
+     "import-intro",
+     "import-screen"
+    ]
+   },
+   {
+    "opcion": "maker-link",
+    "y": 187,
+    "recibe": "maker-link",
+    "pila": [
+     "maker-link",
+     "app-menu",
+     "H1",
+     "import-intro",
+     "import-screen"
+    ]
+   }
+  ]
+ },
+ "contextos": {
+  "menu": [
+   "app-menu z=20",
+   "app-header z=5",
+   "HTML z=auto"
+  ],
+  "capaOrbita": [
+   "three-overlay z=10",
+   "HTML z=auto"
+  ],
+  "herramientas": [
+   "viewer-top z=12",
+   "HTML z=auto"
+  ],
+  "visorArranque": 89
+ },
+ "f1_sinMensaje": [
+  {
+   "opcion": "menu-export",
+   "y": 71,
+   "recibe": "menu-export",
+   "pila": [
+    "menu-export",
+    "app-menu",
+    "step-nav",
+    "tesseract-app",
+    "BODY"
+   ]
+  },
+  {
+   "opcion": "menu-diagnostics",
+   "y": 108,
+   "recibe": "three-overlay",
+   "pila": [
+    "three-overlay",
+    "menu-diagnostics",
+    "app-menu",
+    "preview-3d",
+    "three-viewport"
+   ]
+  },
+  {
+   "opcion": "test-btn",
+   "y": 145,
+   "recibe": "three-overlay",
+   "pila": [
+    "three-overlay",
+    "test-btn",
+    "app-menu",
+    "preview-3d",
+    "three-viewport"
+   ]
+  },
+  {
+   "opcion": "maker-link",
+   "y": 187,
+   "recibe": "three-overlay",
+   "pila": [
+    "three-overlay",
+    "maker-link",
+    "app-menu",
+    "preview-3d",
+    "three-viewport"
+   ]
+  }
+ ],
+ "f1_clicRealDiagnostico": {
+  "eventos": [
+   "pointerdown:three-overlay",
+   "click:three-overlay"
+  ],
+  "seccionAntes": "creases",
+  "seccionDespues": "creases",
+  "menuAbierto": false
+ },
+ "f1_clickProgramatico": "la misma opción con .click() sí navega: por eso las pruebas anteriores pasaban",
+ "exp_sinPunterosEnCapa": [
+  {
+   "opcion": "menu-export",
+   "y": 71,
+   "recibe": "menu-export",
+   "pila": [
+    "menu-export",
+    "app-menu",
+    "step-nav",
+    "tesseract-app",
+    "BODY"
+   ]
+  },
+  {
+   "opcion": "menu-diagnostics",
+   "y": 108,
+   "recibe": "menu-diagnostics",
+   "pila": [
+    "menu-diagnostics",
+    "app-menu",
+    "preview-3d",
+    "three-viewport",
+    "workspace-screen"
+   ]
+  },
+  {
+   "opcion": "test-btn",
+   "y": 145,
+   "recibe": "test-btn",
+   "pila": [
+    "test-btn",
+    "app-menu",
+    "preview-3d",
+    "three-viewport",
+    "workspace-screen"
+   ]
+  },
+  {
+   "opcion": "maker-link",
+   "y": 187,
+   "recibe": "maker-link",
+   "pila": [
+    "maker-link",
+    "app-menu",
+    "preview-3d",
+    "three-viewport",
+    "workspace-screen"
+   ]
+  }
+ ],
+ "exp_visorAislado": [
+  {
+   "opcion": "menu-export",
+   "y": 71,
+   "recibe": "menu-export",
+   "pila": [
+    "menu-export",
+    "app-menu",
+    "step-nav",
+    "tesseract-app",
+    "BODY"
+   ]
+  },
+  {
+   "opcion": "menu-diagnostics",
+   "y": 108,
+   "recibe": "menu-diagnostics",
+   "pila": [
+    "menu-diagnostics",
+    "app-menu",
+    "three-overlay",
+    "preview-3d",
+    "three-viewport"
+   ]
+  },
+  {
+   "opcion": "test-btn",
+   "y": 145,
+   "recibe": "test-btn",
+   "pila": [
+    "test-btn",
+    "app-menu",
+    "three-overlay",
+    "preview-3d",
+    "three-viewport"
+   ]
+  },
+  {
+   "opcion": "maker-link",
+   "y": 187,
+   "recibe": "maker-link",
+   "pila": [
+    "maker-link",
+    "app-menu",
+    "three-overlay",
+    "preview-3d",
+    "three-viewport"
+   ]
+  }
+ ],
+ "f2_conMensaje": [
+  {
+   "opcion": "menu-export",
+   "y": 71,
+   "recibe": "menu-export",
+   "pila": [
+    "menu-export",
+    "app-menu",
+    "step-nav",
+    "tesseract-app",
+    "BODY"
+   ]
+  },
+  {
+   "opcion": "menu-diagnostics",
+   "y": 108,
+   "recibe": "global-message",
+   "pila": [
+    "global-message",
+    "three-overlay",
+    "menu-diagnostics",
+    "app-menu",
+    "preview-3d"
+   ]
+  },
+  {
+   "opcion": "test-btn",
+   "y": 145,
+   "recibe": "three-overlay",
+   "pila": [
+    "three-overlay",
+    "test-btn",
+    "app-menu",
+    "preview-3d",
+    "three-viewport"
+   ]
+  },
+  {
+   "opcion": "maker-link",
+   "y": 187,
+   "recibe": "three-overlay",
+   "pila": [
+    "three-overlay",
+    "maker-link",
+    "app-menu",
+    "preview-3d",
+    "three-viewport"
+   ]
+  }
+ ],
+ "f2_rects": {
+  "mensaje": [
+   13,
+   104,
+   588,
+   145
+  ],
+  "menu": [
+   346,
+   46,
+   586,
+   213
+  ],
+  "zMensaje": "30",
+  "zEncabezado": "5"
+ },
+ "f2_cerrarMensaje": {
+  "eventos": [
+   "pointerdown:global-message-close",
+   "click:global-message-close"
+  ],
+  "mensajeVisible": false,
+  "menuAbierto": false
+ }
+}
