@@ -8,7 +8,12 @@ const SUAVIZADO = 0.35;        // fracción del camino recorrida por fotograma e
 const ETIQUETA_MS = 2000;      // tiempo que se muestra la etiqueta de la base recién elegida
 const SUELO_BAJO_MM = 0.3;     // el suelo queda justo por debajo del punto más bajo del modelo
 const REJILLA_LADOS = 8;       // extensión de la rejilla, en múltiplos de la mayor dimensión del modelo
-export const LUCES = { AmbientLight: 0.18, HemisphereLight: 0.34, DirectionalLight: 0.5 };
+export const LUCES = { AmbientLight: 0.21, HemisphereLight: 0.39, DirectionalLight: 0.58 }; // calibración dev.4: +15 % sin llegar al blanco puro
+// Color de luz por material (solo presentación; los colores exportados no cambian). El kraft recibe una luz principal algo cálida que lo aleja del oliva.
+const LUZ_COLOR = { kraft: { principal: '#ffe6c7', cielo: '#fff8f0' } }, LUZ_NEUTRA = { principal: '#ffffff', cielo: '#ffffff' };
+// Etiquetas de tamaño constante en pantalla: cuerpo de letra de ETIQUETA_CUERPO_PX px CSS a cualquier distancia (12,5 px físicos a escala 1,25).
+// El lienzo de la etiqueta mide 96 px de alto y el texto se dibuja a 30 px (shell.js); la pastilla visible solo ocupa el ancho del texto.
+export const ETIQUETA_CUERPO_PX = 10; const ETIQUETA_LIENZO = { alto: 96, ancho: 256, cuerpo: 30 };
 const LUZ_PRINCIPAL = [300, 800, 500]; // alta y del lado de la cámara inicial: las caras horizontales se leen claras y las verticales, en gradación
 
 export function instalarVisor(S, { token, reservaSuperiorPx = () => 0 }) {
@@ -19,9 +24,13 @@ export function instalarVisor(S, { token, reservaSuperiorPx = () => 0 }) {
     if (E.luces || !S.scene3d) return; E.luces = true;
     S.scene3d.children.forEach((o) => { if (o.isLight && LUCES[o.type] !== undefined) o.intensity = LUCES[o.type]; if (o.isHemisphereLight) o.groundColor.set(token('--color-ebony')); if (o.isDirectionalLight) { o.position.set(...LUZ_PRINCIPAL); o.updateMatrixWorld(); } });
   }
+  function colorDeLuz() {
+    const m = S.currentMaterialPreset, c = LUZ_COLOR[m] || LUZ_NEUTRA; if (E.luzMaterial === m) return; E.luzMaterial = m;
+    S.scene3d.children.forEach((o) => { if (o.isDirectionalLight) o.color.set(c.principal); if (o.isHemisphereLight) o.color.set(c.cielo); });
+  }
   function prepararRejilla() {
     if (E.rejilla || !S.scene3d) return; const g = S.scene3d.children.find((o) => o.type === 'GridHelper'); if (!g) return;
-    E.rejilla = g; g.material.color.set(token('--border-strong')); g.material.opacity = 0.55; g.material.transparent = true; g.material.fog = true; g.material.depthWrite = false; g.material.needsUpdate = true;
+    E.rejilla = g; g.material.color.set(token('--border-strong')); g.material.opacity = 0.38; g.material.transparent = true; g.material.fog = true; g.material.depthWrite = false; g.material.needsUpdate = true;
     S.scene3d.fog = new THREE.Fog(token('--surface-viewer'), 1e6, 2e6);
   }
 
@@ -58,12 +67,16 @@ export function instalarVisor(S, { token, reservaSuperiorPx = () => 0 }) {
   function suelo(b) {
     const g = E.rejilla; if (!g) return; const tam = b.getSize(new THREE.Vector3()), dim = Math.max(tam.x, tam.y, tam.z, 1), c = b.getCenter(new THREE.Vector3());
     g.position.set(c.x, b.min.y - SUELO_BAJO_MM, c.z); g.scale.setScalar(dim * REJILLA_LADOS / 1200); g.updateMatrixWorld();
-    const radio = tam.length() / 2, dCam = S.camera3d.position.distanceTo(c); S.scene3d.fog.near = dCam + radio; S.scene3d.fog.far = dCam + radio + dim * 2.5; // la niebla empieza detrás del punto más lejano del modelo
+    const radio = tam.length() / 2, dCam = S.camera3d.position.distanceTo(c); S.scene3d.fog.near = dCam + radio; S.scene3d.fog.far = dCam + radio + dim * 1.6; // la niebla empieza detrás del punto más lejano del modelo
   }
 
   function etiquetas() {
     const ahora = performance.now(); if (E.base !== null && S.currentBasePanelIndex !== E.base) E.etiquetaHasta = ahora + ETIQUETA_MS; E.base = S.currentBasePanelIndex;
-    (S.panelLabelSprites || []).forEach((sp, i) => { if (sp) sp.visible = E.todas || (i === S.currentBasePanelIndex && ahora < E.etiquetaHasta); });
+    // Con sizeAttenuation desactivado, la altura en pantalla es escala·P[1][1]·H/2 (px CSS), independiente de la distancia.
+    const H = (S.renderer3d && S.renderer3d.domElement.clientHeight) || 1, p11 = S.camera3d ? S.camera3d.projectionMatrix.elements[5] : 1;
+    const alto = 2 * (ETIQUETA_CUERPO_PX * ETIQUETA_LIENZO.alto / ETIQUETA_LIENZO.cuerpo) / (H * p11), ancho = alto * ETIQUETA_LIENZO.ancho / ETIQUETA_LIENZO.alto;
+    (S.panelLabelSprites || []).forEach((sp, i) => { if (!sp) return; sp.visible = E.todas || (i === S.currentBasePanelIndex && ahora < E.etiquetaHasta);
+      if (sp.material && sp.material.sizeAttenuation !== false) { sp.material.sizeAttenuation = false; sp.material.needsUpdate = true; } if (sp.scale.y !== alto) sp.scale.set(ancho, alto, 1); });
   }
 
   // Firma barata del modelo: solo cuando cambia se recorren los vértices (no en cada fotograma).
@@ -71,7 +84,7 @@ export function instalarVisor(S, { token, reservaSuperiorPx = () => 0 }) {
 
   // Un fotograma: el renderizador ya actualizó las matrices de la escena; lo que se mueve aquí actualiza las suyas.
   function cadaFotograma() {
-    if (!S.scene3d || !S.camera3d || !S.orbitState) return; prepararLuces(); prepararRejilla(); etiquetas(); if (!S.panelMeshes.length) return;
+    if (!S.scene3d || !S.camera3d || !S.orbitState) return; prepararLuces(); colorDeLuz(); prepararRejilla(); etiquetas(); if (!S.panelMeshes.length) return;
     const s = S.orbitState.spherical;
     if (S.orbitState !== E.orbita) { // el motor reencuadró (construcción, base, material o espesor): conserva la orientación elegida y vuelve al automático
       E.orbita = S.orbitState; if (E.orientacion) { s.theta = E.orientacion[0]; s.phi = E.orientacion[1]; } E.escrito = null; E.firma = ''; encuadrar(true);

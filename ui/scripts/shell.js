@@ -111,11 +111,14 @@ export function instalarCarcasa(S, deps) {
 
   /* ── escena real: fondo sólido del visor y marcas con la paleta aprobada. Nada de esto se exporta al GLB (solo mallas). ── */
   const token = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // Etiquetas P0…Pn: pastilla ajustada al texto, peso medio y borde fino; la base (selección activa) en crimson. Solo se redibuja el lienzo del motor.
   function etiquetaEbony(sprite, indice, esBase, hechas) {
     const mat = sprite.material, mapa = mat && mat.map, c = mapa && mapa.image; if (!c || hechas.has(mat)) return; hechas.add(mat);
-    const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.fillStyle = esBase ? token('--color-crimson') : token('--surface-app'); x.strokeStyle = token('--border-strong'); x.lineWidth = 2;
-    x.beginPath(); x.moveTo(24, 10); x.arcTo(c.width - 4, 10, c.width - 4, c.height - 10, 20); x.arcTo(c.width - 4, c.height - 10, 4, c.height - 10, 20); x.arcTo(4, c.height - 10, 4, 10, 20); x.arcTo(4, 10, c.width - 4, 10, 20); x.closePath(); x.fill(); x.stroke();
-    x.fillStyle = esBase ? token('--color-ebony') : token('--color-gray'); x.font = '700 38px -apple-system,BlinkMacSystemFont,Segoe UI,Tahoma,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P' + indice, c.width / 2, c.height / 2 + 2); mapa.needsUpdate = true;
+    const x = c.getContext('2d'), texto = 'P' + indice; x.clearRect(0, 0, c.width, c.height); x.font = (esBase ? '700' : '600') + ' 30px -apple-system,BlinkMacSystemFont,Segoe UI,Tahoma,sans-serif';
+    const w = Math.min(c.width - 4, x.measureText(texto).width + 30), h = 44, l = (c.width - w) / 2, t = (c.height - h) / 2, r = h / 2;
+    x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+    x.globalAlpha = esBase ? 1 : 0.82; x.fillStyle = esBase ? token('--color-crimson') : token('--color-ebony'); x.fill(); x.globalAlpha = 1; if (!esBase) { x.strokeStyle = token('--border-strong'); x.lineWidth = 1.5; x.stroke(); }
+    x.fillStyle = esBase ? token('--color-ebony') : token('--text-secondary'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(texto, c.width / 2, c.height / 2 + 1); mapa.needsUpdate = true;
   }
   let visor = null;
   function prepararEscena() {
