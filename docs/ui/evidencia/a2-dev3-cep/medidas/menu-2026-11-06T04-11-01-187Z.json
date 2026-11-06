@@ -1,0 +1,162 @@
+{
+ "fecha": "2026-11-06T04:10:39.255Z",
+ "pasos": {
+  "opciones3D": {
+   "recibe": [
+    {
+     "opcion": "menu-export",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "menu-diagnostics",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "test-btn",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "maker-link",
+     "recibe": "propio"
+    }
+   ],
+   "captura": "tests/results/ebony-cep/capturas/menu-01-3d.png"
+  },
+  "diagnostico": {
+   "seccion": "debug",
+   "menuAbierto": false,
+   "imagenIgual": true,
+   "eventos": [
+    "pointerdown:app-menu-trigger",
+    "click:app-menu-trigger",
+    "pointerdown:app-menu-trigger",
+    "click:app-menu-trigger",
+    "pointerdown:app-menu-trigger",
+    "click:app-menu-trigger",
+    "pointerdown:menu-diagnostics",
+    "click:menu-diagnostics"
+   ],
+   "captura": "tests/results/ebony-cep/capturas/menu-02-diagnostico.png"
+  },
+  "conexion": {
+   "mensaje": {
+    "visible": true,
+    "texto": "Conexión con Illustrator correcta.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "estado": "OK_FROM_ILLUSTRATOR",
+   "menuAbierto": false,
+   "eventos": [
+    "pointerdown:tab-btn-creases",
+    "click:tab-btn-creases",
+    "pointerdown:app-menu-trigger",
+    "click:app-menu-trigger",
+    "pointerdown:test-btn",
+    "click:test-btn"
+   ]
+  },
+  "mensajeConMenu": {
+   "solapan": false,
+   "recibe": [
+    {
+     "opcion": "menu-export",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "menu-diagnostics",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "test-btn",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "maker-link",
+     "recibe": "propio"
+    }
+   ],
+   "captura": "tests/results/ebony-cep/capturas/menu-03-con-mensaje.png",
+   "alCerrar": {
+    "mensajeVisible": false,
+    "menuAbierto": true,
+    "eventos": [
+     "pointerdown:global-message-close",
+     "click:global-message-close"
+    ],
+    "poseIgual": true,
+    "captura": "tests/results/ebony-cep/capturas/menu-04-mensaje-cerrado.png"
+   }
+  },
+  "exportacion": {
+   "abierta": true,
+   "menuAbierto": false,
+   "captura": "tests/results/ebony-cep/capturas/menu-05-exportacion.png",
+   "cierraConBoton": true,
+   "cierraConFondo": true,
+   "poseIgual": true
+  },
+  "cerrarMenu": {
+   "boton": {
+    "cerrado": true,
+    "poseIgual": true
+   },
+   "visor": {
+    "cerrado": true,
+    "poseIgual": true
+   },
+   "encabezado": {
+    "cerrado": true,
+    "poseIgual": true
+   }
+  },
+  "casoLimite": {
+   "expiroDuranteElClic": true,
+   "menuAbierto": false,
+   "eventos": [
+    "pointerdown:global-message-close",
+    "click:tesseract-app"
+   ],
+   "poseIgual": true,
+   "captura": "tests/results/ebony-cep/capturas/menu-06-caso-limite.png"
+  },
+  "camaraTrasMenu": {
+   "orbita": true,
+   "zoom": true,
+   "encuadre": true
+  },
+  "seleccionTrasMenu": {
+   "base": {
+    "id": "6",
+    "estado": "Base set to P6",
+    "punto": [
+     328,
+     217
+    ]
+   },
+   "pliegue": {
+    "id": "1",
+    "estado": "Crease C1",
+    "punto": [
+     219,
+     217
+    ]
+   },
+   "seccion": "creases",
+   "captura": "tests/results/ebony-cep/capturas/menu-07-seleccion.png"
+  },
+  "credito": {
+   "llamadas": [
+    [
+     "cep.util",
+     "https://www.linkedin.com/in/gerardocalambasp/"
+    ]
+   ],
+   "menuAbierto": false,
+   "poseIgual": true
+  }
+ },
+ "pickErrors": 0,
+ "erroresConsola": []
+}

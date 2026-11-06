@@ -1,0 +1,29 @@
+fecha 2026-11-05 23:08:37 -05
+--- procesos
+ 4244 08:15:38 /Applications/Adobe Illustrator 2026/Adobe Illustrator.app/Contents/MacOS/IllustratorDiagnosys.app/Contents/MacOS/I
+Illustrator principal: 0
+puerto 8089 en escucha: 0
+--- slot
+TesserArt_Validator tesseract-v3-experimental 
+OK    slot_arbol ecf2b3d4bff45429
+OK    slot_modo drwx------
+OK    slot_main b36f3d8998555391
+OK    slot_manifest c760989a746f171a
+OK    slot_debug 9cb0070556b3f6c9
+OK    original_arbol 2fc430e9360ec6b3
+OK    validador_arbol 2bae95d0b60667f3
+OK    SHA256SUMS interno del slot
+--- respaldo del 2026-11-03
+OK    copia_arbol ecf2b3d4bff45429
+OK    rc_tar 672577da2a2c91a7
+OK    slot = copia (diff -r)
+--- snapshot
+OK    snapshot = estado tras restaurar el 2026-11-03
+      CSXS.12 PlayerDebugMode=1
+      CSXS.11 PlayerDebugMode=1
+--- repositorio
+1aa4136 docs(ui): hoja de revision visual de A2 y procedimiento CEP de
+cambios: 0
+dist-experimental main.js a870d208e43750f2 (3.0.1-dev.3)
+OK    cep-rollback-dev3 libre
+integridad: SIN DIFERENCIAS

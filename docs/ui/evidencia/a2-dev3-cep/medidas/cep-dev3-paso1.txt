@@ -1,0 +1,17 @@
+Illustrator cerrado: OK
+código de producto limpio en 1aa4136
+dist-experimental = dev.3
+copia nueva = slot = copia del 2026-11-03
+snapshot igual al del 2026-11-03
+--- retirar RC
+  OK   borrado ~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental
+DESINSTALACIÓN CORRECTA
+--- instalar dev.3
+INSTALACIÓN CORRECTA. Registro: ~/Documents/Antigravity/Tesseract/Tesseract v3/tests/results/f2a3-cep/install-record.json.
+main.js en disco a870d208: OK
+plugin original idéntico
+validador idéntico
+12c12
+< tesseract-v3-experimental	com.tato.tesseract.v3.experimental	archivos=16	tree=493e5fc07c8c3d25
+---
+> tesseract-v3-experimental	com.tato.tesseract.v3.experimental	archivos=14	tree=24896188dee1f523
