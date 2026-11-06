@@ -21,12 +21,12 @@ test('D-0 · el manifiesto de diferencias describe la fuente actual: funciones n
   for (const m of D0_MODULOS_NUEVOS) { assert.ok(fs.existsSync(path.join(ROOT, 'src', m)), m); assert.equal(existe(`${HIST_COMMIT}:src/${m}`), false, `${m} es nuevo`); }
   for (const [f, imps] of Object.entries(D0_IMPORTS_NUEVOS)) for (const i of imps) assert.match(fs.readFileSync(path.join(ROOT, 'src', f), 'utf8'), new RegExp(`from '${i.replace(/\./g, '\\.')}';`), `${f} → ${i}`);
 });
-test('D-0 · identidad de la línea de producto: 3.0.1-dev.3 (manifiesto 3.0.1), misma extensión CEP aislada; el RC 3.0.0-rc.1 sigue cerrado en 7258524', () => {
+test('D-0 · identidad de la línea de producto: 3.0.1-dev.4 (manifiesto 3.0.1), misma extensión CEP aislada; el RC 3.0.0-rc.1 sigue cerrado en 7258524', () => {
   assert.equal(VERSION_BUILD, VERSION_PRODUCTO); assert.equal(EXP_IDS.version, '3.0.1'); assert.equal(EXP_IDS.extensionId, 'com.tato.tesseract.v3.experimental.panel');
   assert.match(git('show', '7258524:tools/build/build-experimental.mjs'), /version: '3\.0\.0'/); assert.match(git('show', '7258524:tools/build/build-rc.mjs'), /VERSION_RC = '3\.0\.0-rc\.1'/);
 });
-test('D-0 · huella NUEVA del bundle de producto 3.0.1-dev.3: una construcción limpia reproduce tests/golden/producto-3.0.1-dev.3.SHA256SUMS', async () => {
+test('D-0 · huella NUEVA del bundle de producto 3.0.1-dev.4: una construcción limpia reproduce tests/golden/producto-3.0.1-dev.4.SHA256SUMS', async () => {
   const os = await import('node:os'); const { construirExperimental } = await import('../../tools/build/build-experimental.mjs');
-  const t = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-producto-pin-')); try { const r = await construirExperimental({ out: path.join(t, 'p') }); assert.equal(r.sums, fs.readFileSync(path.join(ROOT, 'tests/golden/producto-3.0.1-dev.3.SHA256SUMS'), 'utf8'), 'si el cambio es intencional y aprobado, registra una huella NUEVA con otra versión');
+  const t = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-producto-pin-')); try { const r = await construirExperimental({ out: path.join(t, 'p') }); assert.equal(r.sums, fs.readFileSync(path.join(ROOT, 'tests/golden/producto-3.0.1-dev.4.SHA256SUMS'), 'utf8'), 'si el cambio es intencional y aprobado, registra una huella NUEVA con otra versión');
     assert.equal(JSON.parse(fs.readFileSync(path.join(t, 'p', 'BUILD_INFO.json'), 'utf8')).version, VERSION_PRODUCTO); } finally { fs.rmSync(t, { recursive: true, force: true }); }
 });

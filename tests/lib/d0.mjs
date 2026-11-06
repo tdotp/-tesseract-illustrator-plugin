@@ -4,7 +4,7 @@
 // una diferencia declarada que no aparezca también falla (las listas se comparan exactas, no como filtros).
 // La comprobación ORIGINAL de F1 («src = referencia», sin excepciones) sigue ejecutándose sin cambios sobre la fuente congelada: tests/run-historico.sh.
 export const HIST_COMMIT = '43125543b4ed54f0eca1d4764e112c6e6baa6666'; // último commit de la línea histórica (fuente congelada de dist-a9)
-export const VERSION_PRODUCTO = '3.0.1-dev.3'; // Ebony A2 con menú y mensaje corregidos; dev.1 y dev.2 (validada en CEP real) conservan su huella como referencia
+export const VERSION_PRODUCTO = '3.0.1-dev.4'; // Ebony A2: composición del visor e inspector; dev.1, dev.2 y dev.3 (validadas en CEP real) conservan su huella como referencia
 
 // Funciones de F1 cuyo texto cambia en la línea de producto, con su motivo.
 export const D0_FUNCIONES_CAMBIADAS = {

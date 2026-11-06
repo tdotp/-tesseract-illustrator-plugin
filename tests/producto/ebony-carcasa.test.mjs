@@ -43,7 +43,7 @@ test('build: panel/ no cambia, el bundle normal no lleva ui/ y el de producto la
   const html = fs.readFileSync(path.join(X.out, 'index.html'), 'utf8'), css = fs.readFileSync(path.join(X.out, 'tokens.css'), 'utf8') + fs.readFileSync(path.join(X.out, 'app.css'), 'utf8'), js = fs.readFileSync(path.join(X.out, 'main.js'), 'utf8');
   for (const t of ['hero-', 'viewer-placeholder', 'DEMO_HOST', '__tesseractUiDemo', 'de ejemplo', 'Prototipo', 'prototipo', 'no interactiva']) { assert.ok(!html.includes(t), `html sin «${t}»`); assert.ok(!js.includes(t), `js sin «${t}»`); }
   assert.deepEqual(CSS_POST99.filter(([re]) => re.test(css)).map((h) => h[1]), []); for (const [tok, d] of JS_POST99) assert.ok(!js.includes(tok), d);
-  assert.doesNotMatch(css, /gradient\((?!to right,var\(--color-crimson\))/, 'sin degradados decorativos (solo el relleno del deslizador)');
+  assert.doesNotMatch(css, /gradient\((?!to right,var\(--slider-fill\),var\(--slider-fill\)\))/, 'sin degradados decorativos: solo el relleno plano del deslizador (dev.4: parte de 0°)');
   for (const [t, v] of [['--color-ebony', '#131210'], ['--color-gray', '#E9DFDD'], ['--color-crimson', '#FF1627'], ['--surface-viewer', '#151414']]) assert.ok(css.includes(`${t}: ${v}`), t);
   assert.deepEqual(css.match(/font-size:\s*(?:[0-9]|1[01])px/g)?.filter((x) => !/font-size:0/.test(x)) ?? [], [], 'texto de 12 px como mínimo');
 });
