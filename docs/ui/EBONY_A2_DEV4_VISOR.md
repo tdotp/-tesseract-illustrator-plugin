@@ -102,7 +102,8 @@ Los 4 fallos distintos son los de aislamiento que exigen el slot vacío (E1); so
 
 ## Observaciones
 
-- **El aviso global tapa la fila de herramientas del visor** («Ayuda», «Etiquetas», «Encuadrar») mientras se ve, unos 5 s, por ejemplo tras Shift+clic. Ya ocurría en `dev.2` y `dev.3`; no lo cambié.
+- **El aviso global tapa la fila de herramientas del visor** («Ayuda», «Etiquetas», «Encuadrar») mientras se ve, unos 5 s, por ejemplo tras Shift+clic. Ya ocurría en `dev.2` y `dev.3`. Registrado como pendiente de UX (**KI-39**), sin cambios por ahora.
+- **Etiquetas con el interruptor encendido:** se ven más grandes que en `dev.3` y se solapan, porque miden 34 × 12,75 mm en la escena y la cámara ahora está más cerca. Su generación queda sin cambios por decisión del 2026-11-06.
 - **La etiqueta de la base** aparece 2 s también cuando la base cambia desde el selector, no solo con Shift+clic. Es el mismo criterio: la base acaba de elegirse.
 - **Huecos del modelo (KI-05, KI-06):** sin cambios, fuera de alcance.
 
@@ -121,3 +122,16 @@ Sin push. El RC instalado, el plugin original y `TesserArt_Validator` no se toca
 - Validación de `dev.4` en Illustrator real, con nueva autorización.
 - Tu revisión visual de la composición.
 - Decidir si se autoriza tocar `src/` para las etiquetas y la convención de signo.
+
+## Capturas de revisión
+
+Están en `docs/ui/evidencia/a2-dev4-visor/materiales/`. Son **de banco**, a la escala de CEP (1,25), en 501×701 y 601×799, con resolución original de 626×876 y 751×999 px.
+
+| Archivo | Contenido |
+|---|---|
+| `*-white-60`, `*-kraft-60`, `*-gray-60` | Tres materiales con el plegado general a 60°, en la pestaña Materiales |
+| `*-white-90`, `*-kraft-90`, `*-gray-90` | Lo mismo a 90° |
+| `*-white-60-etiquetas` | Blanco a 60° con todas las etiquetas visibles, en la pestaña Plegado |
+
+Se generan con `tests/tools/ebony-capturas-materiales.mjs`.
+
