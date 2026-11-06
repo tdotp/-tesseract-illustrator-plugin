@@ -129,14 +129,15 @@ Están en `docs/ui/evidencia/a2-menu/`, a 501×700 y 601×799. Son de Chrome hea
 | `*-1-menu-importacion.png` | Menú en Importación, con «Exportar» deshabilitado sin modelo |
 | `*-2-menu-3d.png` | Menú sobre el visor |
 | `*-3-menu-con-mensaje.png` | Menú y mensaje a la vez |
-| `*-4-mensaje-cerrado-menu-abierto.png` | Mensaje cerrado, menú abierto |
 | `*-5-diagnostico-desde-menu.png` | Diagnóstico abierto desde el menú |
 | `*-6-menu-con-error.png` | Menú y error de varias líneas |
+
+No se guarda captura del menú abierto tras cerrar el mensaje: es idéntica, píxel a píxel, a la captura 2.
 
 ## Límites
 
 - **Sin CEP real:** el orden de capas y el hit-test son del motor de Chromium, y el banco reproducía el fallo real, pero la corrección no se ha ejecutado en CEP 12 con Chromium 99. `isolation` existe mucho antes de Chromium 99.
-- **Riesgo aceptado:** el mensaje breve puede expirar justo entre pulsar y soltar su botón de cerrar. En ese caso el clic no cuenta como dentro del mensaje y cerraría el menú. No lo reproduje; lo dejo anotado.
+- **Riesgo aceptado:** si el mensaje breve expira entre pulsar y soltar su botón de cerrar, el clic recae en `tesseract-app` y cierra el menú, sin cambiar pose, cámara ni sección. Reproducido después en banco, de forma forzada (`EBONY_A2_DEV3_PROCEDIMIENTO_CEP.md`). Sin corregir.
 - **Efecto visible:** con el menú abierto, el mensaje tapa parte del visor algo más abajo que antes. No lo considero un rediseño del visor, pero entra en tu revisión visual.
 
 ## Pendiente

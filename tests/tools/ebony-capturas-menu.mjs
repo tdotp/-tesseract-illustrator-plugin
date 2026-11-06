@@ -10,7 +10,8 @@ for (const [w, h] of [[501, 700], [601, 799]]) {
   await K.abrir(); await K.clic('#app-menu-trigger'); await foto(`${t}-1-menu-importacion`);
   await K.abrir(); await K.construir(); await K.clic('#global-message-close'); await K.clic('#app-menu-trigger'); await foto(`${t}-2-menu-3d`); await K.clic('#app-menu-trigger');
   await B.eval(`T.$('status-area').textContent = 'OK_FROM_ILLUSTRATOR'; T.sleep(60)`); await K.clic('#app-menu-trigger'); await foto(`${t}-3-menu-con-mensaje`);
-  await K.clic('#global-message-close'); await foto(`${t}-4-mensaje-cerrado-menu-abierto`); await K.clic('#menu-diagnostics'); await foto(`${t}-5-diagnostico-desde-menu`);
+  await K.clic('#global-message-close'); // sin captura: el menú abierto tras cerrar el mensaje es idéntico, píxel a píxel, a la captura 2
+  await K.clic('#menu-diagnostics'); await foto(`${t}-5-diagnostico-desde-menu`);
   await B.eval(`window.__arteFalla = true; T.$('refresh-art-btn').click(); T.sleep(150)`); await K.clic('#app-menu-trigger'); await foto(`${t}-6-menu-con-error`);
 }
 if (B.errors.length) console.error('Errores de página:', B.errors); await K.cerrar(); console.log(`Capturas en ${path.relative(process.cwd(), OUT)}: ${fs.readdirSync(OUT).length} archivos`); process.exit(0);
