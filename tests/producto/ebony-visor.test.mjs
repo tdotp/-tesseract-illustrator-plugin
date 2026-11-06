@@ -1,7 +1,7 @@
 // Ebony dev.4 — Visor e inspector en BANCO (Chrome headless + puente CEP simulado + troquel real de N0-A), con ratón real. No es CEP 12 ni Chromium 99.
 // Encuadre adaptativo, iluminación, suelo, etiquetas, cámara del usuario, jerarquía del plegado y GLB sin cambios.
 import test, { before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { ROOT } from '../lib/fixtures.mjs'; import { abrirBanco } from '../lib/raton-real.mjs'; import { MEDIR } from '../lib/visor-medidas.mjs';
+import { ROOT } from '../lib/fixtures.mjs'; import { abrirBanco } from '../lib/raton-real.mjs'; import { MEDIR } from '../lib/visor-medidas.mjs'; import { ETIQUETAS } from '../lib/visor-etiquetas.mjs';
 
 const TAMANOS = [[501, 701], [601, 799]], BASES = [0, 4, 8], ANGULOS = [0, 30, 60, 90, 120, 180, -90];
 let K, B;
@@ -93,3 +93,31 @@ test('inspector: crimson solo en el plegado general; pliegue individual neutro c
   }
   assert.deepEqual(B.errors, []);
 });
+
+test('dev.5 · materiales: Blanco, Kraft y Gris dentro de los criterios; luz cálida solo con Kraft; sin blanco puro', async () => {
+  for (const [w, h] of TAMANOS) { await en3D(w, h);
+    for (const m of ['white', 'kraft', 'gray', 'white']) { await K.clic('#tab-btn-material'); await K.clic(`[data-material=${m}]`); await K.pausa(700); await sinMensaje();
+      const luz = await B.eval(`(() => { const d = __dbg.scene.children.find((o) => o.isDirectionalLight), hh = __dbg.scene.children.find((o) => o.isHemisphereLight); return ['#' + d.color.getHexString(), '#' + hh.color.getHexString()]; })()`);
+      assert.deepEqual(luz, m === 'kraft' ? ['#ffe6c7', '#fff8f0'] : ['#ffffff', '#ffffff'], `${w}x${h} ${m}: color de luz`);
+      for (const g of [60, 90]) { await plegar(g); await K.pausa(800); const x = await medir(), c = `${w}x${h} ${m} ${g}°`; enRango(x, c); assert.ok(x.luz.blancoPuroPct < 10, `${c}: blanco puro ${x.luz.blancoPuroPct}`); } }
+  }
+  assert.equal(await B.eval('__dbg.preset'), 'white'); assert.deepEqual(B.errors, []);
+});
+
+test('dev.5 · etiquetas legibles sin ampliar: cuerpo de 10 px CSS a cualquier distancia en 501×701 y 601×799 a escala 1,25; la base sigue diferenciada', async () => {
+  for (const [w, h] of TAMANOS) { await K.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1.25, mobile: false }); await K.pausa(150); await K.abrir(); await K.construir(); await sinMensaje(); await K.pausa(400); await K.clic('#labels-toggle');
+    for (const g of [0, 60, 90, -90]) { await plegar(g); await K.pausa(800); const r = await B.eval(ETIQUETAS); assert.equal(r.n, 11, `${w}x${h} ${g}°: 11 etiquetas`); assert.ok(r.minimo.cuerpoCss >= 9.5 && r.todas.every((e) => e.cuerpoCss <= 10.5), `${w}x${h} ${g}°: cuerpo ${r.minimo.cuerpoCss}–${r.todas[r.n - 1].cuerpoCss} px`); assert.ok(r.minimo.cuerpoFisico >= 11.5, 'físico'); }
+    const base = await B.eval(`(() => { const s = __dbg.scene, b = __dbg.baseIndex; let o = null; s.traverse((x) => { if (x.isSprite && x.userData && x.userData.panelIndex === b) o = x; }); const c = o.material.map.image.getContext('2d').getImageData(o.material.map.image.width / 2 - 20, o.material.map.image.height / 2 - 18, 1, 1).data; return [c[0], c[1], c[2]]; })()`);
+    assert.ok(base[0] > 200 && base[1] < 80, `la etiqueta de la base es crimson (${base})`); await K.clic('#labels-toggle'); assert.equal(await visibles(), 0); }
+  await K.tamano(601, 799);
+});
+
+test('dev.5 · sin recursos duplicados: tras reconstruir dos veces hay 3 luces, 1 rejilla, 1 niebla y un solo oyente por control del visor', async () => {
+  await en3D(601, 799); const contar = () => B.eval(`(() => { let luces = 0, rejillas = 0; __dbg.scene.traverse((o) => { if (o.isLight) luces++; if (o.type === 'GridHelper') rejillas++; }); return { luces, rejillas, niebla: !!__dbg.scene.fog, intensidades: __dbg.scene.children.filter((o) => o.isLight).map((o) => +o.intensity.toFixed(3)).sort() }; })()`);
+  const antes = await contar(); for (let i = 0; i < 2; i++) { await K.clic('#back-btn'); await K.pausa(200); await K.clic('#continue-3d-btn'); await K.pausa(900); await sinMensaje(); }
+  const despues = await contar(); assert.deepEqual(despues, antes, 'mismas luces, rejilla, niebla e intensidades'); assert.deepEqual([despues.luces, despues.rejillas, despues.niebla], [3, 1, true]);
+  for (const id of ['labels-toggle', 'fit-view', 'app-menu-trigger', 'global-message-close']) { const o = await K.send('Runtime.evaluate', { expression: `document.getElementById('${id}')` }); const l = await K.send('DOMDebugger.getEventListeners', { objectId: o.result.result.objectId }); assert.equal(l.result.listeners.filter((x) => x.type === 'click').length, 1, `${id}: un solo oyente de clic`); }
+  await K.clic('#labels-toggle'); assert.equal(await B.eval(`T.$('labels-toggle').getAttribute('aria-pressed')`), 'true', 'el interruptor cambia una sola vez'); await K.clic('#labels-toggle');
+  assert.deepEqual(B.errors, []);
+});
+
