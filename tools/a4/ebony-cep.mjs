@@ -8,6 +8,7 @@
 //   node tools/a4/ebony-cep.mjs tamanos --etiqueta=flotante       observa el panel: en cada tamaño estable mide y captura las cuatro secciones; termina con el archivo <salida>/STOP
 //   node tools/a4/ebony-cep.mjs menu                              N0-A abierto: dev.3, opciones del menú, mensaje, caso límite, cámara y selección tras cerrarlo; abre el navegador una vez (crédito)
 //   node tools/a4/ebony-cep.mjs menu-error                        N0-B abierto: dev.3, error global real con el menú abierto; la carpeta de arte se restaura siempre
+//   node tools/a4/ebony-cep.mjs visor                             N0-A abierto: dev.5, visor real (Blanco/Kraft/Gris a 60° y 90° con el plegado general por clic real, etiquetas, cámara, Encuadrar)
 // Entrada de confianza: CDP Input.* con coordenadas × devicePixelRatio (necesario en CEP, medido en A9). Salida: tests/results/ebony-cep/ (ignorada por git). No instala nada.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { listTargets, pickTarget, connect } from './cdp-run.mjs'; import { validarGLB } from '../../tests/lib/glb-conformidad.mjs';
@@ -145,6 +146,26 @@ async function menuError() { // N0-B abierto: error global real por carpeta de a
   R.erroresConsola = errores(c); await c.close(); guardar('menu-error', R); console.log(JSON.stringify({ errores: R.erroresConsola, pasos: P }, (k2, v) => (k2 === 'captura' ? undefined : v))); return R;
 }
 
+// Métricas del lienzo real (sin acceso a la escena): píxeles del modelo (brillo ≥ 96), blanco puro, caja del modelo (brillo ≥ 70: la rejilla calibrada no pasa de ~60) y luminancia.
+const PIXELES = `(() => { const c = EB.$('preview-3d'), x = document.createElement('canvas'); x.width = c.width; x.height = c.height; const g = x.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, x.width, x.height).data, W = x.width, H = x.height;
+  let n = 0, sat = 0, nx = W, Nx = -1, ny = H, Ny = -1; const L = []; for (let y = 0; y < H; y++) for (let i = y * W * 4, xx = 0; xx < W; xx++, i += 4) { const br = Math.max(d[i], d[i + 1], d[i + 2]); if (br >= 70) { nx = Math.min(nx, xx); Nx = Math.max(Nx, xx); ny = Math.min(ny, y); Ny = Math.max(Ny, y); }
+    if (Math.max(d[i], d[i + 1], d[i + 2]) < 96) continue; n++; if (d[i] >= 250 && d[i + 1] >= 250 && d[i + 2] >= 250) sat++; if ((xx + y) % 7 === 0) L.push(Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])); }
+  L.sort((a, b) => a - b); const q = (f) => L.length ? L[Math.floor(f * (L.length - 1))] : null; return { pixelesModelo: n, blancoPuroPct: n ? +(100 * sat / n).toFixed(1) : null, ocupacion: Nx < 0 ? null : { ancho: +((Nx - nx + 1) / W).toFixed(3), alto: +((Ny - ny + 1) / H).toFixed(3), tocaBorde: nx <= 1 || ny <= 1 || Nx >= W - 2 || Ny >= H - 2 }, luminancia: { p10: q(0.1), p50: q(0.5), p90: q(0.9) } }; })()`;
+
+async function visor() { // N0-A abierto. Solo clics reales en los controles; las métricas se leen del lienzo.
+  const c = await modeloReal(); const R = { fecha: new Date().toISOString(), pasos: {} }; const P = R.pasos; await sinMensaje(c); const k = await dpr(c);
+  const plegarConClic = async (g) => { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await raton(c, r.l + 8 + (r.w - 16) * (g + 180) / 360, r.t + r.h / 2); await sleep(1100); return c.eval(`EB.$('fold-all').value`); };
+  P.materiales = {}; for (const m of ['white', 'kraft', 'gray']) { await seccion(c, 'material'); await clicEn(c, `[data-material=${m}]`); await sleep(900); await sinMensaje(c);
+    for (const g of [60, 90]) { const v = await plegarConClic(g); P.materiales[`${m}-${g}`] = { valor: v, ...(await c.eval(PIXELES)), captura: await foto(c, `visor-${m}-${g}`) }; } }
+  await clicEn(c, '[data-material=white]'); await sleep(900); await sinMensaje(c); await seccion(c, 'creases'); await plegarConClic(60);
+  await clicEn(c, '#labels-toggle'); await sleep(250); P.etiquetas = { pulsado: await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`), captura: await foto(c, 'visor-etiquetas-60') }; await clicEn(c, '#labels-toggle'); await sleep(250); P.etiquetas.apagado = await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`); P.etiquetas.capturaApagado = await foto(c, 'visor-sin-etiquetas-60');
+  const [L, T, W, H] = await c.eval(`(() => { const x = EB.$('three-viewport').getBoundingClientRect(); return [x.left, x.top, x.width, x.height]; })()`); const h0 = await c.eval('EB.hash()');
+  await arrastre(c, L + W * 0.5, T + H * 0.55, L + W * 0.66, T + H * 0.6); const hO = await c.eval('EB.hash()'); await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: (L + W / 2) * k, y: (T + H / 2) * k, deltaX: 0, deltaY: 160, modifiers: 0 }); await sleep(300); const hZ = await c.eval('EB.hash()');
+  P.camara = { orbita: hO !== h0, zoom: hZ !== hO, capturaManual: await foto(c, 'visor-camara-manual') }; await clicEn(c, '#fit-view'); await sleep(400); P.camara.encuadrar = { ...(await c.eval(PIXELES)), captura: await foto(c, 'visor-encuadrar') };
+  const shift = await barrer(c, 8, /Base set to P(\d+)/), alt = await barrer(c, 1, /Crease C(\d+)/); P.seleccion = { base: shift, pliegue: alt };
+  R.pickErrors = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); R.erroresConsola = errores(c); await c.close(); guardar('visor', R); console.log(JSON.stringify({ errores: R.erroresConsola, pickErrors: R.pickErrors, pasos: P }, (k2, v) => (/^captura/.test(k2) ? undefined : v))); return R;
+}
+
 async function preparar() { { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } const c = await abrir(); await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await sleep(400); const e = await construirReal(c); await c.eval(`EB.waitFor(() => !/Scanning/.test(EB.$('art-source-pill').textContent), 60000, 'arte')`); await sleep(500); console.log(e, await c.eval(`EB.$('fold-meta').textContent`), await c.eval(`EB.$('art-source-pill').textContent`)); const g = arg('plegado'); if (g) { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await c.eval(`(() => { const b = EB.$('fold-all'); b.value = '${g}'; b.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(300); console.log('plegado', await c.eval(`EB.todas().value`)); } await c.close(); return e; }
 
 async function glb() {
@@ -169,4 +190,4 @@ async function tamanos() {
   R.erroresConsola = errores(c); await c.close(); fs.writeFileSync(path.join(OUT, `tamanos-${etiqueta}.json`), JSON.stringify(R, null, 1) + '\n'); fs.rmSync(stop, { force: true }); console.log(`fin ${etiqueta}: ${[...hechos].join(', ')}`); return R;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }

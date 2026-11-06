@@ -1,0 +1,14 @@
+501x701    0 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701   30 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701   60 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701   90 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701  120 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701  180 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+501x701  -90 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799    0 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799   30 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799   60 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799   90 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799  120 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799  180 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
+601x799  -90 n 11 min cuerpo css 10 (P0) fisico 12.5 mediana 10
