@@ -3,6 +3,7 @@
 import { MATERIAL_PRESETS } from '../../src/config/look.js';
 import { pathToFileURL } from '../../src/bridge/cep.js';
 import { traducirEstado, traducirArte, traducirValidacion, traducirProblema, traducirPliegue } from './mensajes.js';
+import { instalarVisor } from './visor.js';
 
 const ICONOS = { info: '#i-info', success: '#i-check', warning: '#i-warning', error: '#i-warning' };
 const NOMBRE_MATERIAL = { white: 'Blanco', kraft: 'Kraft', gray: 'Gris' };
@@ -39,7 +40,7 @@ export function instalarCarcasa(S, deps) {
   function contexto() { const preset = MATERIAL_PRESETS[S.currentMaterialPreset]; return { paneles: S.panelMeshes.length, pliegues: S.foldTree.length, espesor: S.currentThicknessMm, material: preset ? NOMBRE_MATERIAL[preset.key] : '' }; }
   function reflejarModelo() {
     const hay = hayModelo();
-    $('fold-bar').hidden = !hay; $('fold-reset').disabled = !hay; $('open-export').disabled = !hay; $('menu-export').disabled = !hay; $('fit-view').disabled = !hay; $('viewer-empty').hidden = hay; $('fold-empty').hidden = hay;
+    $('fold-bar').hidden = !hay; $('fold-reset').disabled = !hay; $('open-export').disabled = !hay; $('menu-export').disabled = !hay; $('fit-view').disabled = !hay; $('labels-toggle').disabled = !hay; $('viewer-empty').hidden = hay; $('fold-empty').hidden = hay;
     const paso = $('step-workspace'); paso.disabled = !hay; if (hay) paso.removeAttribute('title'); else paso.title = 'Extrae el troquel y construye el 3D primero';
     $('fold-meta').textContent = hay ? `${S.panelMeshes.length} paneles · ${S.foldTree.length} pliegues · base P${S.currentBasePanelIndex}` : '';
   }
@@ -83,7 +84,8 @@ export function instalarCarcasa(S, deps) {
 
   /* ── deslizadores: relleno y barra de plegado sobre el único estado real ── */
   const realTodas = () => document.querySelector('#fold-panel details.all-creases input[type=range]');
-  const fijarRelleno = (r) => r.style.setProperty('--fill', ((Number(r.value) - Number(r.min)) / (Number(r.max) - Number(r.min)) * 100) + '%');
+  // Relleno real: en los deslizadores con signo parte de 0°, así que a 0° no hay relleno.
+  const fijarRelleno = (r) => { const lo = Number(r.min), hi = Number(r.max), pos = (x) => (x - lo) / (hi - lo) * 100, v = Number(r.value), cero = lo < 0 && hi > 0 ? pos(0) : 0, p = pos(v); r.style.setProperty('--fill-start', Math.min(cero, p) + '%'); r.style.setProperty('--fill-size', Math.abs(p - cero) + '%'); };
   const rellenos = () => document.querySelectorAll('#three-view input[type=range]').forEach(fijarRelleno);
   function sincronizarBarra() { const r = realTodas(), b = $('fold-all'); if (!r) return; if (b.value !== r.value) { b.value = r.value; fijarRelleno(b); } const t = (Number(r.value) > 0 ? '+' : '') + r.value + '°'; if ($('fold-all-value').textContent !== t) $('fold-all-value').textContent = t; }
   $('fold-all').addEventListener('input', () => { const r = realTodas(); if (!r) return; r.value = $('fold-all').value; r.dispatchEvent(new Event('input', { bubbles: true })); sincronizarBarra(); });
@@ -97,7 +99,7 @@ export function instalarCarcasa(S, deps) {
     const panel = $('fold-panel'); reflejarModelo(); if (observadorPliegue) { observadorPliegue.disconnect(); observadorPliegue = null; } if (!panel) return;
     const fila = panel.children[2]; const real = fila && fila.firstElementChild;
     if (real && !fila.classList.contains('fold-row-selected')) {
-      fila.classList.add('fold-row-selected'); real.classList.add('fold-selected-real'); const visible = document.createElement('div'); visible.className = 'fold-selected-label'; fila.insertBefore(visible, real);
+      fila.classList.add('fold-row-selected'); real.classList.add('fold-selected-real'); const rotulo = document.createElement('div'); rotulo.className = 'fold-selected-caption'; rotulo.textContent = 'Pliegue seleccionado'; panel.insertBefore(rotulo, fila); const visible = document.createElement('div'); visible.className = 'fold-selected-label'; fila.insertBefore(visible, real);
       const copiar = () => { visible.textContent = traducirPliegue(real.textContent); }; copiar(); observadorPliegue = observar(real, copiar);
       const [deslizador, numero] = fila.querySelectorAll('input'); if (deslizador) deslizador.setAttribute('aria-label', 'Ángulo del pliegue seleccionado'); if (numero) numero.setAttribute('aria-label', 'Ángulo del pliegue seleccionado, en grados');
     }
@@ -115,15 +117,16 @@ export function instalarCarcasa(S, deps) {
     x.beginPath(); x.moveTo(24, 10); x.arcTo(c.width - 4, 10, c.width - 4, c.height - 10, 20); x.arcTo(c.width - 4, c.height - 10, 4, c.height - 10, 20); x.arcTo(4, c.height - 10, 4, 10, 20); x.arcTo(4, 10, c.width - 4, 10, 20); x.closePath(); x.fill(); x.stroke();
     x.fillStyle = esBase ? token('--color-ebony') : token('--color-gray'); x.font = '700 38px -apple-system,BlinkMacSystemFont,Segoe UI,Tahoma,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('P' + indice, c.width / 2, c.height / 2 + 2); mapa.needsUpdate = true;
   }
+  let visor = null;
   function prepararEscena() {
     const r = S.renderer3d; if (!r || !S.scene3d) return; r.setClearColor(token('--surface-viewer'), 1);
-    S.scene3d.children.forEach((o) => { if (o.type === 'GridHelper') o.material.opacity = 0.14; if (o.type === 'AxesHelper') o.visible = false; });
+    S.scene3d.children.forEach((o) => { if (o.type === 'AxesHelper') o.visible = false; }); if (!visor) visor = instalarVisor(S, { token, reservaSuperiorPx: () => { const v = $('three-viewport').getBoundingClientRect(), t = document.querySelector('.viewer-tools').getBoundingClientRect(); return Math.max(0, t.bottom - v.top); } }); visor.etiquetas($('labels-toggle').getAttribute('aria-pressed') === 'true');
     const hechas = new WeakSet();
     const linea = token('--fold-line-model'), seleccion = token('--fold-selected');
     S.scene3d.onBeforeRender = () => {
       S.creaseVisuals.forEach((e) => { if (!e.visible || !e.visible.material) return; const c = e.edgeIdx === S.selectedFoldEdgeIdx ? seleccion : linea; if ('#' + e.visible.material.color.getHexString() !== c.toLowerCase()) e.visible.material.color.set(c); });
       S.panelLabelSprites.forEach((sp, i) => { if (sp) etiquetaEbony(sp, i, i === S.currentBasePanelIndex, hechas); });
-      sincronizarBarra();
+      sincronizarBarra(); visor.cadaFotograma();
     };
   }
 
@@ -141,7 +144,8 @@ export function instalarCarcasa(S, deps) {
   $('menu-export').addEventListener('click', abrirExportacion); $('open-export').addEventListener('click', abrirExportacion); $('close-export').addEventListener('click', cerrarExportacion);
   $('export-glb-btn').addEventListener('click', cerrarExportacion); $('export-overlay').addEventListener('click', (e) => { if (e.target === $('export-overlay')) cerrarExportacion(); });
   $('step-workspace').addEventListener('click', () => { if (hayModelo()) show3D(); }); // volver al modelo ya construido, sin reconstruir
-  $('fit-view').addEventListener('click', () => fitCamera3D());
+  $('fit-view').addEventListener('click', () => (visor ? visor.encuadrar() : fitCamera3D()));
+  $('labels-toggle').addEventListener('click', () => { const on = $('labels-toggle').getAttribute('aria-pressed') !== 'true'; $('labels-toggle').setAttribute('aria-pressed', String(on)); $('labels-toggle').setAttribute('aria-label', on ? 'Ocultar etiquetas de paneles' : 'Mostrar etiquetas de paneles'); $('labels-toggle').title = on ? 'Ocultar etiquetas' : 'Mostrar etiquetas'; if (visor) visor.etiquetas(on); });
   $('gesture-help-trigger').addEventListener('click', () => { const abrir = $('gesture-help').hidden; $('gesture-help').hidden = !abrir; $('gesture-help-trigger').setAttribute('aria-expanded', String(abrir)); });
   document.querySelector('.tab-nav').addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const tabs = [...document.querySelectorAll('.tab-nav [role=tab]')]; const n = tabs.indexOf(e.target); if (n < 0) return;

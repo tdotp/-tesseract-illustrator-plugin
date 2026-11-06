@@ -16,7 +16,7 @@ import { TARGET, DEFAULT_ENTRY, DEFAULT_ASSETS, verifyDir } from './build.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 // D-0 (2026-11-01): este bundle es la LÍNEA DE PRODUCTO de Tesseract V3 (el RC 3.0.0-rc.1 queda cerrado como referencia en el commit 7258524).
 // Versión de desarrollo posterior al RC; no es un RC aprobado. El manifiesto CEP solo admite x.y.z: 3.0.1; la etiqueta completa va en BUILD_INFO.
-export const VERSION_PRODUCTO = '3.0.1-dev.3';
+export const VERSION_PRODUCTO = '3.0.1-dev.4';
 export const EXP_IDS = { bundleId: 'com.tato.tesseract.v3.experimental', extensionId: 'com.tato.tesseract.v3.experimental.panel', version: '3.0.1', name: 'Tesseract V3 (experimental)', menu: 'Tesseract V3 (experimental)' };
 export const MODULO_SUSTITUIDO = './core/engine.js';
 export const ENTRADA_EXPERIMENTAL = path.join(ROOT, 'experimental', 'integracion', 'entrada-cep.js');

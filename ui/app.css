@@ -66,9 +66,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .section-heading{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:6px;gap:10px}
 .section-meta{font-size:12px;color:var(--text-secondary);font-weight:400;text-align:right}
 .panel-note{margin:6px 0;font-size:12px;color:var(--text-secondary);line-height:1.4}
-input[type=range]{width:100%;height:24px;margin:0;flex:1;min-width:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;--fill:50%}
+input[type=range]{width:100%;height:24px;margin:0;flex:1;min-width:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;--fill-start:0%;--fill-size:0%;--slider-fill:var(--text-secondary)}
+#fold-all{--slider-fill:var(--color-crimson)}
 input[type=range]:disabled{opacity:.4;cursor:not-allowed}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--color-crimson) var(--fill),var(--surface-neutral) var(--fill))}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--slider-fill),var(--slider-fill)) no-repeat var(--fill-start) 0/var(--fill-size) 100%,var(--surface-neutral)}
 input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--color-gray);border:2px solid var(--surface-app);border-radius:50%;width:17px;height:17px;margin-top:-7px;box-shadow:0 0 0 1px var(--border-subtle)}
 .slider-output{display:flex;justify-content:center;align-items:center;background:var(--surface-input);border-radius:5px;min-width:55px;height:28px;font-size:12px}
 select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;background:var(--surface-input);color:var(--text-primary);font-size:12px;padding:0 8px}
@@ -94,7 +95,7 @@ select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;backg
 .diag-detail summary::-webkit-details-marker{display:none}
 .diag-detail summary .icon{width:14px;height:14px}.diag-detail summary .trailing{margin-left:auto;color:var(--text-secondary);transition:transform .15s ease}
 .diag-detail[open] summary .trailing{transform:rotate(90deg)}
-.log{margin:0 0 8px;padding:8px;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:var(--surface-input);border-radius:6px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-secondary)}
+.log{margin:0 0 8px;padding:8px;max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-word;background:var(--surface-input);border-radius:6px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text-secondary)}
 .diag-toggle{display:flex;align-items:center;gap:8px;padding:8px 2px;font-size:12px;color:var(--text-primary);cursor:pointer}
 .diag-toggle input{accent-color:var(--color-crimson);margin:0}
 .json{display:block;width:100%;min-height:90px;resize:vertical;background:var(--surface-input);color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:6px;padding:8px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -123,6 +124,7 @@ select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;backg
 #fold-panel .fold-row-selected{flex-wrap:nowrap!important}
 #fold-panel .fold-selected-real{display:none!important}
 #fold-panel .fold-selected-label{flex:0 1 44%;min-width:0;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+#fold-panel .fold-selected-caption{margin:2px 0 2px!important;font-size:12px;color:var(--text-muted);letter-spacing:.2px}
 #fold-panel input[type=range]{min-width:60px!important}
 #fold-panel input[type=number]{flex:0 0 auto;width:62px!important;height:28px;background:var(--surface-input)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important;border-radius:6px!important;padding:0 6px!important;font-size:12px!important}
 #fold-panel select{height:30px;min-width:0;background:var(--surface-input)!important;color:var(--text-primary)!important;border:1px solid var(--border-subtle)!important;border-radius:6px!important;padding:0 8px!important;font-size:12px!important}
@@ -134,7 +136,7 @@ select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;backg
 #fold-panel details.all-creases[open]>summary::after{content:"Ocultar"}
 #fold-panel details.all-creases>div:first-of-type{display:none!important}
 #fold-panel details.all-creases>div:last-child{margin-top:6px}
-#fold-panel details.all-creases>div:last-child>div[style*="255, 209, 102"]{background:var(--surface-raised)!important;box-shadow:inset 2px 0 0 var(--color-crimson)}
+#fold-panel details.all-creases>div:last-child>div[style*="255, 209, 102"]{background:var(--surface-raised)!important;box-shadow:inset 2px 0 0 var(--text-secondary)}
 
 /* Barra de motor real (experimental/integracion/interfaz-cep.js), con la paleta Ebony; sus estilos en línea se retiran en la etapa F. */
 #tess-exp-motor{margin:0 0 6px!important;background:var(--surface-raised)!important;border-color:var(--border-subtle)!important;color:var(--text-primary)!important;font-size:12px!important}

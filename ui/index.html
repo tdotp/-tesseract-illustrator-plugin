@@ -23,6 +23,7 @@
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
     <symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5m0 3v1"/></symbol>
   </svg>
 
@@ -79,6 +80,7 @@
             <span class="viewer-title">Vista 3D</span>
             <div class="viewer-tools">
               <button id="gesture-help-trigger" type="button" class="icon-button viewer-tool" aria-label="Ayuda de gestos" aria-expanded="false" aria-controls="gesture-help"><svg class="icon"><use href="#i-info"></use></svg></button>
+              <button id="labels-toggle" type="button" class="icon-button viewer-tool" title="Mostrar etiquetas" aria-label="Mostrar etiquetas de paneles" aria-pressed="false" disabled><svg class="icon"><use href="#i-tag"></use></svg></button>
               <button id="fit-view" type="button" class="icon-button viewer-tool" title="Encuadrar" aria-label="Encuadrar modelo" disabled><svg class="icon"><use href="#i-expand"></use></svg></button>
             </div>
           </div>
@@ -94,7 +96,7 @@
 
         <!-- Plegado general: control visible de un único estado, el deslizador ALL real de #fold-panel. -->
         <div id="fold-bar" class="fold-bar" hidden>
-          <label for="fold-all">Plegado</label>
+          <label for="fold-all">Plegado general</label>
           <input type="range" id="fold-all" min="-180" max="180" step="1" value="0" />
           <output id="fold-all-value" for="fold-all" class="slider-output">0°</output>
         </div>
