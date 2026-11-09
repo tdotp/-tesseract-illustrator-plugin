@@ -1,0 +1,487 @@
+{
+ "fecha": "2026-11-09T13:30:45.583Z",
+ "pasos": {
+  "materiales": {
+   "white-60": {
+    "valor": "60",
+    "pixelesModelo": 39252,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.43,
+     "alto": 0.715,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 114,
+     "p50": 129,
+     "p90": 248
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-white-60.png"
+   },
+   "white-90": {
+    "valor": "90",
+    "pixelesModelo": 55369,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.332,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 127,
+     "p50": 127,
+     "p90": 168
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-white-90.png"
+   },
+   "kraft-60": {
+    "valor": "60",
+    "pixelesModelo": 38940,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.43,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 89,
+     "p50": 101,
+     "p90": 190
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-kraft-60.png"
+   },
+   "kraft-90": {
+    "valor": "90",
+    "pixelesModelo": 55168,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.332,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 98,
+     "p50": 98,
+     "p90": 124
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-kraft-90.png"
+   },
+   "gray-60": {
+    "valor": "60",
+    "pixelesModelo": 24405,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.43,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 101,
+     "p50": 194,
+     "p90": 203
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-gray-60.png"
+   },
+   "gray-90": {
+    "valor": "90",
+    "pixelesModelo": 54665,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.332,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 99,
+     "p50": 99,
+     "p90": 122
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-gray-90.png"
+   }
+  },
+  "encuadre": {
+   "0": {
+    "valor": "0",
+    "pixelesModelo": 98407,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.751,
+     "alto": 0.695,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 228,
+     "p50": 228,
+     "p90": 248
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-blanco-0.png"
+   },
+   "60": {
+    "valor": "60",
+    "pixelesModelo": 39252,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.43,
+     "alto": 0.715,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 114,
+     "p50": 129,
+     "p90": 248
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-blanco-60.png"
+   },
+   "90": {
+    "valor": "90",
+    "pixelesModelo": 55369,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.332,
+     "alto": 0.713,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 127,
+     "p50": 127,
+     "p90": 168
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-blanco-90.png"
+   },
+   "-90": {
+    "valor": "-90",
+    "pixelesModelo": 54955,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.317,
+     "alto": 0.715,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 127,
+     "p50": 127,
+     "p90": 228
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-blanco--90.png"
+   }
+  },
+  "inspector": {
+   "creases": {
+    "medida": {
+     "ventana": [
+      601,
+      701
+     ],
+     "dpr": 1.25,
+     "vista": "workspace",
+     "seccion": "creases",
+     "visor": {
+      "t": 89,
+      "b": 444,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 355
+     },
+     "visorPct": 50.6,
+     "visorDentro": true,
+     "barra": {
+      "t": 444,
+      "b": 478,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 34
+     },
+     "barraVisible": true,
+     "pieVisible": true,
+     "pestanasVisibles": true,
+     "inspector": {
+      "t": 522,
+      "b": 652,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 130
+     },
+     "inspectorScroll": [
+      164,
+      130
+     ],
+     "desbordeX": [],
+     "documentoX": false,
+     "estado": "Material preset applied: White board",
+     "mensaje": {
+      "visible": false,
+      "texto": "Material aplicado: Blanco.",
+      "severidad": "success",
+      "rol": "status",
+      "accion": null
+     }
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-inspector-creases.png"
+   },
+   "material": {
+    "medida": {
+     "ventana": [
+      601,
+      701
+     ],
+     "dpr": 1.25,
+     "vista": "workspace",
+     "seccion": "material",
+     "visor": {
+      "t": 89,
+      "b": 444,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 355
+     },
+     "visorPct": 50.6,
+     "visorDentro": true,
+     "barra": {
+      "t": 444,
+      "b": 478,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 34
+     },
+     "barraVisible": true,
+     "pieVisible": true,
+     "pestanasVisibles": true,
+     "inspector": {
+      "t": 522,
+      "b": 652,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 130
+     },
+     "inspectorScroll": [
+      130,
+      130
+     ],
+     "desbordeX": [],
+     "documentoX": false,
+     "estado": "Material preset applied: White board",
+     "mensaje": {
+      "visible": false,
+      "texto": "Material aplicado: Blanco.",
+      "severidad": "success",
+      "rol": "status",
+      "accion": null
+     }
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-inspector-material.png"
+   },
+   "artwork": {
+    "medida": {
+     "ventana": [
+      601,
+      701
+     ],
+     "dpr": 1.25,
+     "vista": "workspace",
+     "seccion": "artwork",
+     "visor": {
+      "t": 89,
+      "b": 444,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 355
+     },
+     "visorPct": 50.6,
+     "visorDentro": true,
+     "barra": {
+      "t": 444,
+      "b": 478,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 34
+     },
+     "barraVisible": true,
+     "pieVisible": true,
+     "pestanasVisibles": true,
+     "inspector": {
+      "t": 522,
+      "b": 652,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 130
+     },
+     "inspectorScroll": [
+      196,
+      130
+     ],
+     "desbordeX": [],
+     "documentoX": false,
+     "estado": "Material preset applied: White board",
+     "mensaje": {
+      "visible": false,
+      "texto": "Material aplicado: Blanco.",
+      "severidad": "success",
+      "rol": "status",
+      "accion": null
+     }
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-inspector-artwork.png"
+   },
+   "debug": {
+    "medida": {
+     "ventana": [
+      601,
+      701
+     ],
+     "dpr": 1.25,
+     "vista": "workspace",
+     "seccion": "debug",
+     "visor": {
+      "t": 89,
+      "b": 444,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 355
+     },
+     "visorPct": 50.6,
+     "visorDentro": true,
+     "barra": {
+      "t": 444,
+      "b": 478,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 34
+     },
+     "barraVisible": true,
+     "pieVisible": true,
+     "pestanasVisibles": true,
+     "inspector": {
+      "t": 522,
+      "b": 652,
+      "l": 1,
+      "r": 600,
+      "w": 599,
+      "h": 130
+     },
+     "inspectorScroll": [
+      234,
+      130
+     ],
+     "desbordeX": [],
+     "documentoX": false,
+     "estado": "Material preset applied: White board",
+     "mensaje": {
+      "visible": false,
+      "texto": "Material aplicado: Blanco.",
+      "severidad": "success",
+      "rol": "status",
+      "accion": null
+     }
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-inspector-debug.png"
+   }
+  },
+  "recursos": {
+   "antes": {
+    "oyentes": {
+     "labels-toggle": 1,
+     "fit-view": 1,
+     "app-menu-trigger": 1,
+     "global-message-close": 1,
+     "open-export": 1,
+     "tab-btn-material": 2
+    },
+    "lienzo": {
+     "pixelesModelo": 39252,
+     "blancoPuroPct": 0,
+     "ocupacion": {
+      "ancho": 0.43,
+      "alto": 0.715,
+      "tocaBorde": false
+     },
+     "luminancia": {
+      "p10": 114,
+      "p50": 129,
+      "p90": 248
+     }
+    }
+   },
+   "despues": {
+    "oyentes": {
+     "labels-toggle": 1,
+     "fit-view": 1,
+     "app-menu-trigger": 1,
+     "global-message-close": 1,
+     "open-export": 1,
+     "tab-btn-material": 2
+    },
+    "lienzo": {
+     "pixelesModelo": 39252,
+     "blancoPuroPct": 0,
+     "ocupacion": {
+      "ancho": 0.43,
+      "alto": 0.715,
+      "tocaBorde": false
+     },
+     "luminancia": {
+      "p10": 114,
+      "p50": 129,
+      "p90": 248
+     }
+    }
+   }
+  },
+  "etiquetas": {
+   "pulsado": "true",
+   "captura": "tests/results/ebony-cep/capturas/visor-etiquetas-60.png",
+   "apagado": "false",
+   "capturaApagado": "tests/results/ebony-cep/capturas/visor-sin-etiquetas-60.png"
+  },
+  "camara": {
+   "orbita": true,
+   "zoom": true,
+   "capturaManual": "tests/results/ebony-cep/capturas/visor-camara-manual.png",
+   "encuadrar": {
+    "pixelesModelo": 76539,
+    "blancoPuroPct": 0,
+    "ocupacion": {
+     "ancho": 0.795,
+     "alto": 0.717,
+     "tocaBorde": false
+    },
+    "luminancia": {
+     "p10": 114,
+     "p50": 224,
+     "p90": 253
+    },
+    "captura": "tests/results/ebony-cep/capturas/visor-encuadrar.png"
+   }
+  },
+  "seleccion": {
+   "base": {
+    "id": "2",
+    "estado": "Base set to P2",
+    "punto": [
+     219,
+     188
+    ]
+   },
+   "pliegue": {
+    "id": "5",
+    "estado": "Crease C5",
+    "punto": [
+     164,
+     188
+    ]
+   }
+  }
+ },
+ "pickErrors": 0,
+ "erroresConsola": []
+}
