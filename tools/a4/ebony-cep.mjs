@@ -8,7 +8,8 @@
 //   node tools/a4/ebony-cep.mjs tamanos --etiqueta=flotante       observa el panel: en cada tamaño estable mide y captura las cuatro secciones; termina con el archivo <salida>/STOP
 //   node tools/a4/ebony-cep.mjs menu                              N0-A abierto: dev.3, opciones del menú, mensaje, caso límite, cámara y selección tras cerrarlo; abre el navegador una vez (crédito)
 //   node tools/a4/ebony-cep.mjs menu-error                        N0-B abierto: dev.3, error global real con el menú abierto; la carpeta de arte se restaura siempre
-//   node tools/a4/ebony-cep.mjs visor                             N0-A abierto: dev.5, visor real (Blanco/Kraft/Gris a 60° y 90° con el plegado general por clic real, etiquetas, cámara, Encuadrar)
+//   node tools/a4/ebony-cep.mjs visor                             N0-A abierto: dev.5, visor real (Blanco/Kraft/Gris a 60° y 90°, encuadre a 0°/±90°, inspector, recursos únicos, etiquetas, cámara, Encuadrar, selección)
+//   node tools/a4/ebony-cep.mjs etiquetas --etiqueta=x           panel en cualquier tamaño: etiquetas encendidas y apagadas por clic real, con captura
 // Entrada de confianza: CDP Input.* con coordenadas × devicePixelRatio (necesario en CEP, medido en A9). Salida: tests/results/ebony-cep/ (ignorada por git). No instala nada.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { listTargets, pickTarget, connect } from './cdp-run.mjs'; import { validarGLB } from '../../tests/lib/glb-conformidad.mjs';
@@ -157,7 +158,14 @@ async function visor() { // N0-A abierto. Solo clics reales en los controles; la
   const plegarConClic = async (g) => { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await raton(c, r.l + 8 + (r.w - 16) * (g + 180) / 360, r.t + r.h / 2); await sleep(1100); return c.eval(`EB.$('fold-all').value`); };
   P.materiales = {}; for (const m of ['white', 'kraft', 'gray']) { await seccion(c, 'material'); await clicEn(c, `[data-material=${m}]`); await sleep(900); await sinMensaje(c);
     for (const g of [60, 90]) { const v = await plegarConClic(g); P.materiales[`${m}-${g}`] = { valor: v, ...(await c.eval(PIXELES)), captura: await foto(c, `visor-${m}-${g}`) }; } }
-  await clicEn(c, '[data-material=white]'); await sleep(900); await sinMensaje(c); await seccion(c, 'creases'); await plegarConClic(60);
+  await clicEn(c, '[data-material=white]'); await sleep(900); await sinMensaje(c); await seccion(c, 'creases');
+  P.encuadre = {}; for (const g of [0, 60, 90, -90]) { const v = await plegarConClic(g); P.encuadre[g] = { valor: v, ...(await c.eval(PIXELES)), captura: await foto(c, `visor-blanco-${g}`) }; }
+  P.inspector = {}; for (const t of TABS) { await seccion(c, t); P.inspector[t] = { medida: await c.eval('EB.medir()'), captura: await foto(c, `visor-inspector-${t}`) }; } await seccion(c, 'creases');
+  // Recursos únicos: tras reconstruir dos veces por la interfaz, un solo oyente de clic por control y el mismo render en la misma pose.
+  const oyentes = async () => { const r = {}; for (const id of ['labels-toggle', 'fit-view', 'app-menu-trigger', 'global-message-close', 'open-export', 'tab-btn-material']) { const o = await c.send('Runtime.evaluate', { expression: `document.getElementById('${id}')` }); const l = await c.send('DOMDebugger.getEventListeners', { objectId: o.result.objectId }); r[id] = l.listeners.filter((x) => x.type === 'click').length; } return r; };
+  await plegarConClic(60); const antes = { oyentes: await oyentes(), lienzo: await c.eval(PIXELES) };
+  for (let i = 0; i < 2; i++) { await clicEn(c, '#back-btn'); await sleep(300); await construirReal(c); await sleep(900); await sinMensaje(c); }
+  await plegarConClic(60); P.recursos = { antes, despues: { oyentes: await oyentes(), lienzo: await c.eval(PIXELES) } };
   await clicEn(c, '#labels-toggle'); await sleep(250); P.etiquetas = { pulsado: await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`), captura: await foto(c, 'visor-etiquetas-60') }; await clicEn(c, '#labels-toggle'); await sleep(250); P.etiquetas.apagado = await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`); P.etiquetas.capturaApagado = await foto(c, 'visor-sin-etiquetas-60');
   const [L, T, W, H] = await c.eval(`(() => { const x = EB.$('three-viewport').getBoundingClientRect(); return [x.left, x.top, x.width, x.height]; })()`); const h0 = await c.eval('EB.hash()');
   await arrastre(c, L + W * 0.5, T + H * 0.55, L + W * 0.66, T + H * 0.6); const hO = await c.eval('EB.hash()'); await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: (L + W / 2) * k, y: (T + H / 2) * k, deltaX: 0, deltaY: 160, modifiers: 0 }); await sleep(300); const hZ = await c.eval('EB.hash()');
@@ -190,4 +198,12 @@ async function tamanos() {
   R.erroresConsola = errores(c); await c.close(); fs.writeFileSync(path.join(OUT, `tamanos-${etiqueta}.json`), JSON.stringify(R, null, 1) + '\n'); fs.rmSync(stop, { force: true }); console.log(`fin ${etiqueta}: ${[...hechos].join(', ')}`); return R;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
+async function etiquetas() { // Panel en el tamaño que tenga: etiquetas encendidas y apagadas por clic real; nombre de captura con el tamaño de ventana.
+  const c = await abrir(); await sinMensaje(c); const [w, h] = await c.eval('[innerWidth, innerHeight]'); const n = `${arg('etiqueta', 'etiquetas')}-${w}x${h}`;
+  const R = { fecha: new Date().toISOString(), ventana: [w, h], dpr: await c.eval('devicePixelRatio') };
+  if (await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed') === 'true'`)) await clicEn(c, '#labels-toggle');
+  await clicEn(c, '#labels-toggle'); await sleep(300); R.encendidas = { pulsado: await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`), medidas: await c.eval('EB.medir()'), captura: await foto(c, n + '-etiquetas') };
+  await clicEn(c, '#labels-toggle'); await sleep(300); R.apagadas = { pulsado: await c.eval(`EB.$('labels-toggle').getAttribute('aria-pressed')`), captura: await foto(c, n + '-sin-etiquetas') };
+  R.erroresConsola = errores(c); guardar('etiquetas-' + n, R); console.log(JSON.stringify({ ventana: R.ventana, on: R.encendidas.pulsado, off: R.apagadas.pulsado, errores: R.erroresConsola.length })); }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor, etiquetas }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor|etiquetas'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
