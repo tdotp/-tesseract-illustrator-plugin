@@ -1,0 +1,89 @@
+{
+ "fecha": "2026-11-10T19:29:36.632Z",
+ "medidas": [
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "vista": "3d",
+   "material": "white",
+   "visible": true,
+   "texto": "Material aplicado: Blanco.",
+   "mensaje": {
+    "t": 141,
+    "b": 182,
+    "l": 13,
+    "r": 588
+   },
+   "herramientas": {
+    "t": 104,
+    "b": 132,
+    "l": 471,
+    "r": 576
+   },
+   "debajo": true,
+   "recibe": [
+    "fit-view:propio",
+    "labels-toggle:propio",
+    "gesture-help-trigger:propio"
+   ],
+   "estable": true,
+   "captura": "tests/results/ebony-cep/capturas/mensaje-dev6-601x799.png",
+   "aprueba": true
+  },
+  {
+   "ventana": [
+    501,
+    701
+   ],
+   "vista": "3d",
+   "material": "white",
+   "visible": false,
+   "texto": "Material aplicado: Blanco.",
+   "mensaje": null,
+   "herramientas": {
+    "t": 104,
+    "b": 132,
+    "l": 371,
+    "r": 476
+   },
+   "debajo": false,
+   "recibe": [
+    "fit-view:propio",
+    "labels-toggle:propio",
+    "gesture-help-trigger:propio"
+   ],
+   "estable": true,
+   "captura": "tests/results/ebony-cep/capturas/mensaje-dev6-501x701.png",
+   "aprueba": false
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "vista": "3d",
+   "material": "white",
+   "visible": false,
+   "texto": "Material aplicado: Blanco.",
+   "mensaje": null,
+   "herramientas": {
+    "t": 104,
+    "b": 132,
+    "l": 471,
+    "r": 576
+   },
+   "debajo": false,
+   "recibe": [
+    "fit-view:propio",
+    "labels-toggle:propio",
+    "gesture-help-trigger:propio"
+   ],
+   "estable": true,
+   "captura": "tests/results/ebony-cep/capturas/mensaje-dev6-601x701.png",
+   "aprueba": false
+  }
+ ],
+ "erroresConsola": 0
+}

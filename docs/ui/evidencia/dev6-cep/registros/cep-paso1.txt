@@ -1,0 +1,77 @@
+== cep-dev6-paso1 · modo=real · autorización 2026-11-10 · 2026-11-10T19:11:46Z · repo b3fce4f43d46b9a7293cd9f923f024b1f33344c3
+OK    Illustrator cerrado (inicio); 1 auxiliares del paquete siguen vivos
+OK    puerto 8089 libre
+OK    código de producto y goldens sin cambios
+OK    construcción limpia = golden producto-3.0.1-dev.6 (SHA256SUMS completo)
+OK    dist-experimental = golden y sus archivos = SHA256SUMS
+OK    dist-experimental main.js
+OK    dist-experimental sin .debug
+OK    slot árbol
+OK    slot main.js
+OK    slot manifest
+OK    slot .debug
+OK    slot permisos
+OK    slot SHA256SUMS interno
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+OK    respaldo cep-rollback árbol
+OK    respaldo cep-rollback main.js
+OK    respaldo cep-rollback manifest
+OK    respaldo cep-rollback .debug
+OK    respaldo cep-rollback permisos
+OK    respaldo cep-rollback SHA256SUMS interno
+OK    respaldo cep-rollback rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback idéntico a extensions/tesseract-v3-experimental
+OK    respaldo cep-rollback-dev3 árbol
+OK    respaldo cep-rollback-dev3 main.js
+OK    respaldo cep-rollback-dev3 manifest
+OK    respaldo cep-rollback-dev3 .debug
+OK    respaldo cep-rollback-dev3 permisos
+OK    respaldo cep-rollback-dev3 SHA256SUMS interno
+OK    respaldo cep-rollback-dev3 rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback-dev3 idéntico a extensions/tesseract-v3-experimental
+OK    respaldo cep-rollback-dev5 árbol
+OK    respaldo cep-rollback-dev5 main.js
+OK    respaldo cep-rollback-dev5 manifest
+OK    respaldo cep-rollback-dev5 .debug
+OK    respaldo cep-rollback-dev5 permisos
+OK    respaldo cep-rollback-dev5 SHA256SUMS interno
+OK    respaldo cep-rollback-dev5 rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback-dev5 idéntico a extensions/tesseract-v3-experimental
+OK    CSXS.12 PlayerDebugMode
+OK    destino del respaldo libre: ~/Documents/Antigravity/Tesseract/Tesseract v3/.scratch/ebony/cep-rollback-dev6
+OK    instalador presente
+OK    respaldo nuevo árbol
+OK    respaldo nuevo main.js
+OK    respaldo nuevo manifest
+OK    respaldo nuevo .debug
+OK    respaldo nuevo permisos
+OK    respaldo nuevo SHA256SUMS interno
+OK    respaldo nuevo idéntico al slot (diff -r)
+OK    respaldo nuevo = cep-rollback
+OK    respaldo nuevo = cep-rollback-dev3
+OK    respaldo nuevo = cep-rollback-dev5
+OK    rc.tar y rc.tar.sha256 escritos
+OK    snapshot inicial = el del 2026-11-09
+OK    Illustrator cerrado (antes de retirar el RC); 1 auxiliares del paquete siguen vivos
+--- retirar RC
+  OK   borrado ~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental
+DESINSTALACIÓN CORRECTA
+OK    slot vacío (salida del instalador 0)
+OK    Illustrator cerrado (antes de instalar dev.6); 1 auxiliares del paquete siguen vivos
+--- instalar dev.6
+INSTALACIÓN CORRECTA. Registro: ~/Documents/Antigravity/Tesseract/Tesseract v3/tests/results/f2a3-cep/install-record.json.
+OK    instalador: salida 0
+OK    slot main.js (dev.6)
+OK    slot manifest (dev.6)
+OK    slot SHA256SUMS interno
+OK    slot = golden dev.6 salvo .debug
+OK    .debug con el puerto 8089
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+12c12
+< tesseract-v3-experimental	com.tato.tesseract.v3.experimental	archivos=16	tree=493e5fc07c8c3d25
+---
+> tesseract-v3-experimental	com.tato.tesseract.v3.experimental	archivos=14	tree=9966abf180812dec
+PASO 1 CORRECTO: dev.6 (main.js d8bcceb9e781d6d25f2b42b4b3ba510c58de7b0bd18c3ee46ee50d701b18cc1a) instalada en ~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental; respaldo verificado en ~/Documents/Antigravity/Tesseract/Tesseract v3/.scratch/ebony/cep-rollback-dev6.
+Siguiente: el usuario abre Illustrator SIN documentos y el panel; después: node tools/a4/ebony-cep.mjs identidad --esperado=d8bcceb9e781d6d25f2b42b4b3ba510c58de7b0bd18c3ee46ee50d701b18cc1a

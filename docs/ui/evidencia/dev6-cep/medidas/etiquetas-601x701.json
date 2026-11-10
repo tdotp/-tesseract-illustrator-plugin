@@ -1,0 +1,69 @@
+{
+ "fecha": "2026-11-10T19:17:07.439Z",
+ "ventana": [
+  601,
+  701
+ ],
+ "dpr": 1.25,
+ "encendidas": {
+  "pulsado": "true",
+  "medidas": {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   }
+  },
+  "captura": "tests/results/ebony-cep/capturas/dev6-601x701-601x701-etiquetas.png"
+ },
+ "apagadas": {
+  "pulsado": "false",
+  "captura": "tests/results/ebony-cep/capturas/dev6-601x701-601x701-sin-etiquetas.png"
+ },
+ "erroresConsola": []
+}

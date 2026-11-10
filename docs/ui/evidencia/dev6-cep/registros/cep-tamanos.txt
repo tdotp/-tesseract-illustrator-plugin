@@ -1,0 +1,5 @@
+tests/results/ebony-cep/tamanos-inicio-dev6-flotante-2026-11-10T19-17-16-174Z.json
+dev6-flotante 601x701: capturado
+dev6-flotante 601x799: capturado
+dev6-flotante 501x701: capturado
+fin dev6-flotante: 601x701, 601x799, 501x701

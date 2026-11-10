@@ -1,0 +1,4 @@
+501x799 APRUEBA {"texto":"Material aplicado: Blanco.","mensaje":{"t":141,"b":182,"l":13,"r":488},"herramientas":{"t":104,"b":132,"l":371,"r":476},"recibe":["fit-view:propio","labels-toggle:propio","gesture-help-trigger:propio"]}
+601x701 APRUEBA {"texto":"Material aplicado: Blanco.","mensaje":{"t":141,"b":182,"l":13,"r":588},"herramientas":{"t":104,"b":132,"l":471,"r":576},"recibe":["fit-view:propio","labels-toggle:propio","gesture-help-trigger:propio"]}
+501x701 APRUEBA {"texto":"Material aplicado: Blanco.","mensaje":{"t":141,"b":182,"l":13,"r":488},"herramientas":{"t":104,"b":132,"l":371,"r":476},"recibe":["fit-view:propio","labels-toggle:propio","gesture-help-trigger:propio"]}
+fin 501x799, 601x701, 501x701 errores 0
