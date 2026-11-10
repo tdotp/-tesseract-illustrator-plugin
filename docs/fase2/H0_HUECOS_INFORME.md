@@ -73,14 +73,16 @@ Construcción **aislada** a partir del modelo experimental, con los anillos inte
 
 | Comprobación | Cómo | Resultado, 12 casos |
 |---|---|---|
-| Área neta | Suma de los triángulos de la cara superior y de la inferior frente a `areaNeta` | Igual; la mayor diferencia es 6,6e-5 mm², por la precisión float32 en coordenadas reales |
-| Paredes | Área de los triángulos verticales frente a (perímetro exterior + perímetros de los huecos) × espesor | Iguales |
+| Área neta | Suma de los triángulos de la cara superior y de la inferior frente a `areaNeta` | Igual dentro de la precisión float32 en coordenadas reales; la mayor diferencia es **3,9e-4 mm²** (3,88e-4, panel 1 de N0-B y de `ill-real-compuesto`) ¹ |
+| Paredes | Área de los triángulos verticales frente a (perímetro exterior + perímetros de los huecos) × espesor | Iguales (diferencia ≤ 3e-6 mm², también float32) |
 | Triangulación | Triángulos degenerados (área < 1e-10) | 0 |
 | Integridad de la malla | Cada arista dirigida tiene su opuesta y no se repite: variedad cerrada y orientada | Cerrada en todos los paneles |
 | Topología | χ = V − A + C frente a 2 − 2h (h = huecos del panel) | Coincide; por ejemplo, χ = −4 con 3 huecos |
 | Normales | Un punto desplazado según la normal queda fuera del sólido y el opuesto dentro, en cada triángulo | 0 mal orientadas, incluidas las paredes de los huecos |
-| Superficie de arte | Área, UV con la fórmula de `applyArtUVs` (`u = (x − left)/ancho`, `v = (top − y)/alto`) y cobertura en una rejilla de 1600 muestras desplazada | Área neta exacta; 0 UV incoherentes; **0 muestras del hueco cubiertas** y 0 de material sin cubrir |
+| Superficie de arte | Área, UV con la fórmula de `applyArtUVs` (`u = (x − left)/ancho`, `v = (top − y)/alto`) y cobertura en una rejilla de 1600 muestras desplazada | Área neta con la misma diferencia máxima, 3,9e-4 mm² ¹; 0 UV incoherentes; **0 muestras del hueco cubiertas** y 0 de material sin cubrir |
 | GLB | Exportador vigente de `src/export` sobre la escena del prototipo y comprobador independiente (`tests/lib/glb-conformidad.mjs`) | 0 errores y 0 degenerados. Con huecos el GLB crece, por ejemplo de 24 a 54 triángulos en un hueco rectangular. Sin anillos interiores, el GLB tiene el mismo tamaño y los mismos triángulos que la referencia (caso del pliegue cruzado; no se comparó byte a byte) |
+
+¹ *Corrección del 2026-11-10 (auditoría de preparación CEP de `dev.6`): la primera versión de esta tabla decía «la mayor diferencia es 6,6e-5 mm²» y «área neta exacta». Ese valor es el del panel 0 de N0-B; el máximo de `evidencia/h0/h0-huecos.json` sobre los 12 casos es 3,88e-4 mm² (`errorArea` del panel 1 de `real-caja-simple (N0-B)` y de `real-compuesto`, en el sólido y en el arte). Sigue siendo error de redondeo float32 y no cambia ninguna conclusión. La evidencia, el prototipo y sus pruebas no se modificaron.*
 
 **Límites del prototipo:**
 - Solo se probó three.js r132 en Node, no CEP ni Chromium 99.
