@@ -18,7 +18,7 @@ export function instalarCarcasa(S, deps) {
   const persistentes = []; let breve = null, temporizador = 0;
   function pintarMensaje() {
     const m = breve && (!persistentes.length || breve.severidad === 'error') ? breve : persistentes[persistentes.length - 1];
-    const caja = $('global-message'); caja.hidden = !m; if (!m) return;
+    const caja = $('global-message'); caja.hidden = !m; if (!m) return; colocarMensaje();
     caja.dataset.severity = m.severidad; caja.setAttribute('role', m.severidad === 'error' ? 'alert' : 'status'); caja.setAttribute('aria-live', m.severidad === 'error' ? 'assertive' : 'polite');
     $('global-message-icon').setAttribute('href', ICONOS[m.severidad] || ICONOS.info); $('global-message-text').textContent = m.texto;
     const a = $('global-message-action'); a.hidden = !m.accion; a.textContent = m.accion ? m.accion.etiqueta : ''; a.onclick = m.accion ? () => { cerrarMenu(); if (m.accion.vista !== 'import') { show3D(); setActiveTab(m.accion.destino); } } : null;
@@ -34,6 +34,13 @@ export function instalarCarcasa(S, deps) {
     pintarMensaje();
   }
   $('global-message-close').addEventListener('click', () => { if (breve) breve = null; else persistentes.pop(); clearTimeout(temporizador); pintarMensaje(); });
+  // KI-39 (dev.6): en la vista 3D el mensaje se coloca debajo de la fila de herramientas del visor (y de la ayuda de gestos si está abierta), así nunca
+  // tapa Encuadrar, Etiquetas ni Ayuda; el plegado y la navegación quedan fuera de su zona. Sigue siendo operable y los errores siguen a la vista.
+  function colocarMensaje() {
+    const app = $('tesseract-app'), herramientas = document.querySelector('.viewer-tools'), ayuda = $('gesture-help'); if (!app || !herramientas) return;
+    const base = app.getBoundingClientRect().top; let fondo = herramientas.getBoundingClientRect().bottom; if (ayuda && !ayuda.hidden) fondo = Math.max(fondo, ayuda.getBoundingClientRect().bottom);
+    const v = Math.ceil(fondo - base + 8) + 'px'; if (app.style.getPropertyValue('--mensaje-3d') !== v) app.style.setProperty('--mensaje-3d', v);
+  }
 
   /* ── estado real → interfaz ── */
   const hayModelo = () => S.panelMeshes.length > 0 && !!$('fold-panel');
@@ -45,7 +52,7 @@ export function instalarCarcasa(S, deps) {
     $('fold-meta').textContent = hay ? `${S.panelMeshes.length} paneles · ${S.foldTree.length} pliegues · base P${S.currentBasePanelIndex}` : '';
   }
   function reflejarFase() {
-    const en3d = $('three-view').style.display !== 'none'; $('tesseract-app').dataset.phase = en3d ? 'workspace' : 'import';
+    const en3d = $('three-view').style.display !== 'none'; $('tesseract-app').dataset.phase = en3d ? 'workspace' : 'import'; colocarMensaje();
     [['back-btn', !en3d], ['step-workspace', en3d]].forEach(([id, activo]) => { const b = $(id); b.classList.toggle('active', activo); if (activo) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   }
 
@@ -87,7 +94,15 @@ export function instalarCarcasa(S, deps) {
   // Relleno real: en los deslizadores con signo parte de 0°, así que a 0° no hay relleno.
   const fijarRelleno = (r) => { const lo = Number(r.min), hi = Number(r.max), pos = (x) => (x - lo) / (hi - lo) * 100, v = Number(r.value), cero = lo < 0 && hi > 0 ? pos(0) : 0, p = pos(v); r.style.setProperty('--fill-start', Math.min(cero, p) + '%'); r.style.setProperty('--fill-size', Math.abs(p - cero) + '%'); };
   const rellenos = () => document.querySelectorAll('#three-view input[type=range]').forEach(fijarRelleno);
-  function sincronizarBarra() { const r = realTodas(), b = $('fold-all'); if (!r) return; if (b.value !== r.value) { b.value = r.value; fijarRelleno(b); } const t = (Number(r.value) > 0 ? '+' : '') + r.value + '°'; if ($('fold-all-value').textContent !== t) $('fold-all-value').textContent = t; }
+  // dev.6: la barra refleja el estado real. Si todos los pliegues comparten ángulo, muestra ese ángulo (y el ALL real lo adopta); si difieren, «Mixto».
+  // Solo se lee y se escribe el ángulo interno del motor: no se invierte ningún signo para que coincida con el ángulo local del pliegue seleccionado.
+  function sincronizarBarra() {
+    const r = realTodas(), b = $('fold-all'); if (!r) return; const a = S.foldAngles || [], uniforme = a.every((x) => x === a[0]);
+    if (a.length && uniforme && Number(r.value) !== Math.round(a[0])) { r.value = String(Math.round(a[0])); if (r.nextElementSibling) r.nextElementSibling.textContent = (Number(r.value) > 0 ? '+' : '') + r.value + '°'; }
+    if (b.value !== r.value) { b.value = r.value; fijarRelleno(b); }
+    const t = uniforme ? (Number(r.value) > 0 ? '+' : '') + r.value + '°' : 'Mixto', aria = uniforme ? t : 'Mixto: los pliegues tienen ángulos distintos';
+    if ($('fold-all-value').textContent !== t) $('fold-all-value').textContent = t; if (b.getAttribute('aria-valuetext') !== aria) b.setAttribute('aria-valuetext', aria);
+  }
   $('fold-all').addEventListener('input', () => { const r = realTodas(); if (!r) return; r.value = $('fold-all').value; r.dispatchEvent(new Event('input', { bubbles: true })); sincronizarBarra(); });
   $('fold-reset').addEventListener('click', () => { const b = document.querySelector('#fold-panel > button'); if (b) b.click(); requestAnimationFrame(() => { sincronizarBarra(); rellenos(); }); });
   document.addEventListener('input', (e) => { if (e.target.matches && e.target.matches('input[type=range]')) requestAnimationFrame(rellenos); });
@@ -149,7 +164,7 @@ export function instalarCarcasa(S, deps) {
   $('step-workspace').addEventListener('click', () => { if (hayModelo()) show3D(); }); // volver al modelo ya construido, sin reconstruir
   $('fit-view').addEventListener('click', () => (visor ? visor.encuadrar() : fitCamera3D()));
   $('labels-toggle').addEventListener('click', () => { const on = $('labels-toggle').getAttribute('aria-pressed') !== 'true'; $('labels-toggle').setAttribute('aria-pressed', String(on)); $('labels-toggle').setAttribute('aria-label', on ? 'Ocultar etiquetas de paneles' : 'Mostrar etiquetas de paneles'); $('labels-toggle').title = on ? 'Ocultar etiquetas' : 'Mostrar etiquetas'; if (visor) visor.etiquetas(on); });
-  $('gesture-help-trigger').addEventListener('click', () => { const abrir = $('gesture-help').hidden; $('gesture-help').hidden = !abrir; $('gesture-help-trigger').setAttribute('aria-expanded', String(abrir)); });
+  $('gesture-help-trigger').addEventListener('click', () => { const abrir = $('gesture-help').hidden; $('gesture-help').hidden = !abrir; $('gesture-help-trigger').setAttribute('aria-expanded', String(abrir)); colocarMensaje(); });
   document.querySelector('.tab-nav').addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const tabs = [...document.querySelectorAll('.tab-nav [role=tab]')]; const n = tabs.indexOf(e.target); if (n < 0) return;
     const sig = tabs[(n + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; sig.focus(); sig.click(); e.preventDefault();
@@ -177,6 +192,7 @@ export function instalarCarcasa(S, deps) {
     if (c.width === w && c.height === h) return; c.width = w; c.height = h; if ($('import-screen').dataset.state === 'ready' || $('import-screen').dataset.state === 'warning') $('preview-btn').click();
   }
   new ResizeObserver(ajustarLienzo2D).observe($('dieline-preview'));
+  new ResizeObserver(colocarMensaje).observe($('three-viewport'));
 
   /* ── observadores: los nodos reales son la única fuente de verdad ── */
   observar($('status-area'), reflejarEstado); observar($('validation-status'), reflejarValidacion); observar($('problems-list'), reflejarValidacion);

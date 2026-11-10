@@ -6,6 +6,7 @@
 // 3.0.1-dev (D-0): KI-24 corregido (buildChildrenOfMap llega de fold/folding.js; sin escena no hay pliegues que rehacer). H-05: la extracción guarda la
 // identidad del documento (host/doc-identity.js) y «Continue to 3D» la comprueba con una lectura puntual antes de construir; si cambió, invalida
 // la extracción y pide extraer de nuevo.
+// 3.0.1-dev.6: el preset de material se aplica sin reconstruir (C1) y el espesor reconstruye restaurando el plegado del mismo modelo (C2); ninguno reencuadra la cámara.
 import { MATERIAL_PRESETS } from '../config/look.js';
 import { EXTRACT_SCRIPT } from '../host/extract.js';
 import { TEST_CONNECTION_SCRIPT } from '../host/test-connection.js';
@@ -13,7 +14,7 @@ import { evalScript } from '../bridge/cep.js';
 import { withDocIdentity, DOC_IDENTITY_SCRIPT, unwrapDocIdentity, sameDocument } from '../host/doc-identity.js';
 
 export function createController(S, deps){
-  var { threeView, testBtn, extractBtn, previewBtn, continueBtn, debugToggle, outputArea, validationStatus, problemsList, canvas2d, ctx2d, backBtn, export3dBtn, exportGlbBtn, debugDetails, thicknessInput, applyThicknessBtn, materialPresetSelect, refreshArtBtn, modeFoldBtn, modeBaseBtn, tabButtons, setStatus, log, clearLog, geometryEngine, getMaterialPreset, refreshPanelMaterials, init3D, fitCamera3D, applyArtworkToScene, rebuildCreaseVisuals, buildChildrenOfMap, build3DFromPanels, syncMaterialPresetUI, setInteractionMode, showImport, show3D, setDebugVisible, setActiveTab, syncMaterialInputs, buildFoldUI, refreshArtwork, exportPNG, exportGLB } = deps;
+  var { threeView, testBtn, extractBtn, previewBtn, continueBtn, debugToggle, outputArea, validationStatus, problemsList, canvas2d, ctx2d, backBtn, export3dBtn, exportGlbBtn, debugDetails, thicknessInput, applyThicknessBtn, materialPresetSelect, refreshArtBtn, modeFoldBtn, modeBaseBtn, tabButtons, setStatus, log, clearLog, geometryEngine, getMaterialPreset, refreshPanelMaterials, init3D, fitCamera3D, applyArtworkToScene, rebuildCreaseVisuals, buildChildrenOfMap, build3DFromPanels, syncMaterialPresetUI, setInteractionMode, showImport, show3D, setDebugVisible, setActiveTab, syncMaterialInputs, buildFoldUI, refreshArtwork, exportPNG, exportGLB, captureFoldView, restoreFoldView } = deps;
   var lastData   = null;
   var lastDocIdentity = null; /* identidad del documento de lastData (host/doc-identity.js); vale solo junto a lastData */
   var problems   = [];
@@ -24,12 +25,11 @@ export function createController(S, deps){
     syncMaterialPresetUI();
     if(rebuild && S.currentPanelData){
       try{
-        var built = build3DFromPanels(S.currentPanelData, lastData);
-        if(built){
-          buildFoldUI(S.currentPanelData);
-          fitCamera3D();
-          setStatus('Material preset applied: '+getMaterialPreset().label);
-        }
+        /* 3.0.1-dev.6 (C1): el preset solo cambia colores; se aplican en las mallas existentes, sin reconstruir el modelo ni mover la cámara:
+           pose, base, árbol, pliegue seleccionado y encuadre quedan como estaban. */
+        refreshPanelMaterials();
+        if(S.scene3d && S.foldTree.length) rebuildCreaseVisuals(buildChildrenOfMap());
+        setStatus('Material preset applied: '+getMaterialPreset().label);
       }catch(err){
         log('Material preset rebuild error: '+err.message);
         setStatus('Material preset error: '+err.message);
@@ -236,13 +236,15 @@ export function createController(S, deps){
         return;
       }
       try{
+        /* 3.0.1-dev.6 (C2): el espesor sí exige reconstruir la geometría; el estado de plegado del mismo modelo se restaura después y la cámara no se toca. */
+        var foldView = captureFoldView();
         var built = build3DFromPanels(S.currentPanelData, lastData);
         if(!built){
           setStatus('3D rebuild failed');
           return;
         }
         buildFoldUI(S.currentPanelData);
-        fitCamera3D();
+        restoreFoldView(foldView);
         setStatus('Thickness applied: '+S.currentThicknessMm.toFixed(1)+'mm');
         applyArtworkToScene();
       }catch(err){

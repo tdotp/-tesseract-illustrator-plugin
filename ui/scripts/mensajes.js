@@ -30,9 +30,10 @@ const REGLAS = [
   [/^3D rebuild failed$/, () => ({ severidad: 'error', clave: 'construccion', texto: 'No se pudo reconstruir el modelo.', accion: VER_DIAGNOSTICO })],
   [/^(3D error|Rebuild error|Material preset error): /, () => ({ severidad: 'error', clave: 'construccion', texto: 'No se pudo construir el modelo.', accion: VER_DIAGNOSTICO })],
   [/^3D model ready/, () => null], // lo sustituye de inmediato «3D ready»
-  [/^3D ready · base=/, () => null], // lo sustituye de inmediato el aviso de cambio de base
+  // dev.6: cambiar la base reinicia el plegado; se avisa igual desde la lista y desde Shift+clic (aviso breve en el canal único, sin bloquear nada).
+  [/^3D ready · base=P(\d+)/, (m) => ({ severidad: 'info', texto: `Base cambiada a P${m[1]}. El plegado se reinició.` })],
   [/^3D ready/, (m, c) => ({ severidad: 'success', texto: c.paneles ? `Modelo listo: ${c.paneles} paneles, ${c.pliegues} pliegues.` : 'Modelo listo.', resuelve: ['construccion', 'visor'] })],
-  [/^Base set to P(\d+)/, (m) => ({ severidad: 'info', texto: `Base cambiada a P${m[1]}.` })],
+  [/^Base set to P(\d+)/, (m) => ({ severidad: 'info', texto: `Base cambiada a P${m[1]}. El plegado se reinició.` })],
   [/^Base change failed · base=P(\d+)/, (m) => ({ severidad: 'error', clave: 'base', texto: `No se pudo cambiar la base; se conserva P${m[1]}.` })],
   [/^Crease C(\d+)/, (m) => ({ severidad: 'info', texto: `Pliegue C${m[1]} seleccionado.` })],
   [/^(Base|Crease) selection mode enabled$/, () => null], // modo sin efecto visible: no hay controles de modo en la interfaz

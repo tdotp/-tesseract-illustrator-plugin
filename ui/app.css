@@ -112,6 +112,9 @@ select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;backg
 .sheet-action span{display:flex;flex-direction:column;gap:2px;flex:1}.sheet-action strong{font-size:12px;font-weight:500}.sheet-action small{font-size:12px;color:var(--text-secondary)}.sheet-action .trailing{width:15px;color:var(--text-muted)}
 .global-message{position:absolute;z-index:30;top:103px;left:12px;right:12px;display:flex;align-items:center;gap:8px;border:1px solid var(--border-strong);border-radius:7px;background:var(--surface-raised);padding:8px 10px;font-size:12px;box-shadow:0 7px 28px #0009}
 .app[data-menu="abierto"] .global-message{top:calc(var(--menu-fondo) + 8px)}
+/* KI-39 (dev.6): en la vista 3D, bajo la fila de herramientas del visor; con el menú abierto, bajo lo que quede más abajo. */
+.app[data-phase="workspace"] .global-message{top:var(--mensaje-3d,103px)}
+.app[data-phase="workspace"][data-menu="abierto"] .global-message{top:max(calc(var(--menu-fondo) + 8px),var(--mensaje-3d,103px))}
 .global-message[data-severity="error"],.global-message[data-severity="warning"]{border-color:var(--color-crimson)}
 .global-message>.icon{width:17px}.global-message[data-severity="error"]>.icon,.global-message[data-severity="warning"]>.icon{color:var(--color-crimson)}
 .global-message>span{flex:1;min-width:0;overflow-wrap:anywhere}.global-message .icon-button{margin-left:auto;min-width:23px;min-height:23px}

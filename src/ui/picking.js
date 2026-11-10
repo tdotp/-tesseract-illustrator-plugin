@@ -2,6 +2,7 @@
 // Texto idéntico al de src/main.js de 3ea0d8a salvo la sangría, incluida la línea mal sangrada de pickPanelFromEvent (rareza preservada, D-A9-10).
 // createViewport las recibe por dos envoltorios de enlace tardío en la raíz de composición (D-A9-3/4): el visor las captura al crearse y esta fábrica se crea
 // después; los envoltorios devuelven el resultado de la función (el visor lo usa para cortar onUp). Sin THREE, window ni document; sin efectos al crearse.
+// 3.0.1-dev.6 (B1): Shift+clic cambia la base sin llevar al usuario a la pestaña Material; se conserva la pestaña activa.
 
 export function createPicking(S, deps){
   var { canvas3d, setBasePanel, selectFoldEdge, setActiveTab, setInteractionMode, setStatus } = deps;
@@ -18,7 +19,6 @@ export function createPicking(S, deps){
     var panelIdx = hits[0].object && hits[0].object.userData ? hits[0].object.userData.panelIndex : null;
     if(panelIdx===null || panelIdx===undefined) return false;
     setBasePanel(panelIdx, true, true);
-    setActiveTab('material');
   setInteractionMode('fold', false);
     setStatus('Base set to P'+panelIdx+' · Shift + click another panel to change it');
     return true;

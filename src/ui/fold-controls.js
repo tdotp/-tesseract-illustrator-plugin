@@ -94,6 +94,40 @@ export function createFoldControls(S, deps){
     setStatus('3D ready · base=P'+S.currentBasePanelIndex+' · thickness='+S.currentThicknessMm.toFixed(1)+'mm');
   }
 
+  // 3.0.1-dev.6 (C2): estado de plegado que sobrevive a reconstruir la geometría del MISMO modelo (cambio de espesor). Se comprueba el documento,
+  // el modelo (mismo panelData), la base y el árbol; si algo difiere no se restaura ningún índice y el plegado queda como lo dejó la reconstrucción.
+  function foldTreeKey(tree){
+    return (tree||[]).map(function(edge){ return edge.parent+'>'+edge.child+':'+(edge.sign||1); }).join(',');
+  }
+
+  function captureFoldView(){
+    var panel = byId('fold-panel'), all = panel ? panel.querySelector('details.all-creases input[type=range]') : null;
+    var rows = currentCreaseSliders.map(function(cs){ return { label:cs.label ? cs.label.textContent : null, val:cs.val.textContent, value:cs.slider.value }; });
+    return { panelData:S.currentPanelData, docIdentity:S.currentDocIdentity, base:S.currentBasePanelIndex, baseConfirmed:S.baseSelectionConfirmed, tree:foldTreeKey(S.foldTree), angles:(S.foldAngles||[]).slice(), selected:S.selectedFoldEdgeIdx, all:all ? all.value : null, allText:all && all.nextElementSibling ? all.nextElementSibling.textContent : null, rows:rows };
+  }
+
+  function restoreFoldView(view){
+    if(!view || !S.currentPanelData || S.currentPanelData!==view.panelData || S.currentDocIdentity!==view.docIdentity || S.currentBasePanelIndex!==view.base) return false;
+    if(foldTreeKey(S.foldTree)!==view.tree || !S.foldAngles || S.foldAngles.length!==view.angles.length) return false;
+    S.foldAngles = view.angles.slice();
+    S.selectedFoldEdgeIdx = view.selected<S.foldTree.length ? view.selected : (S.foldTree.length ? 0 : -1);
+    S.baseSelectionConfirmed = view.baseConfirmed;
+    var panel = byId('fold-panel'), all = panel ? panel.querySelector('details.all-creases input[type=range]') : null;
+    if(all && view.all!==null){
+      all.value = view.all;
+      if(all.nextElementSibling && view.allText!==null) all.nextElementSibling.textContent = view.allText;
+    }
+    /* Las filas vuelven EXACTAMENTE como estaban (valor, texto y rótulo): no se recalculan, para no cambiar nada que el usuario no tocó. */
+    if(view.rows && view.rows.length===currentCreaseSliders.length){
+      currentCreaseSliders.forEach(function(cs, i){ var r = view.rows[i]; cs.slider.value = r.value; cs.val.textContent = r.val; if(cs.label && r.label!==null) cs.label.textContent = r.label; });
+    } else {
+      for(var i=0;i<S.foldTree.length;i++) updatePerCreaseRow(i);
+    }
+    syncSelectedCreaseUI();
+    applyFolding();
+    return true;
+  }
+
   function buildFoldUI(panelData){
     S.currentPanelData = panelData;
     S.currentAdjEdges = geometryEngine.buildAdjacency(panelData.panels,panelData.creaseEdges);
@@ -278,5 +312,5 @@ export function createFoldControls(S, deps){
     setStatus(S.currentAdjEdges.length ? ('3D model ready - '+nPanels+' panels, '+S.currentAdjEdges.length+' fold edges') : ('3D model ready - '+nPanels+' panels, no fold edges detected'));
   }
 
-  return { updatePerCreaseRow, updateSelectedCreaseVisuals, syncSelectedCreaseUI, selectFoldEdge, applySelectedCreaseAngle, setBasePanel, buildFoldUI };
+  return { updatePerCreaseRow, updateSelectedCreaseVisuals, syncSelectedCreaseUI, selectFoldEdge, applySelectedCreaseAngle, setBasePanel, buildFoldUI, captureFoldView, restoreFoldView };
 }
