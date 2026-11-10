@@ -468,3 +468,15 @@ La auditoría de solo lectura de una sesión nueva confirmó el estado del hando
 - **H0:** corregido el error de área máximo (3,9e-4 mm², no 6,6e-5) en un commit documental aparte.
 
 **Siguiente:** la validación CEP real de dev.6, que requiere la autorización con fecha del usuario y seguir el procedimiento desde su paso 1.
+
+## 37. Validación CEP real de dev.6 (2026-11-10)
+
+Informe: `docs/ui/EBONY_DEV6_VALIDACION_CEP.md`; evidencia CEP real en `docs/ui/evidencia/dev6-cep/`.
+
+- **Ejecución:** autorizada el 2026-11-10, tras la confirmación del usuario de documentos guardados e Illustrator cerrado. Procedimiento de la revisión 2.
+- **Código en memoria:** dev.6 (`d8bcceb9…`).
+- **Resultado:** los 11 puntos aprueban en Illustrator 30.8.2 / CEP 12.1.1, ninguno como no concluyente. Los dos GLB (control y R4 tras Blanco → Kraft → Blanco sin reconstruir) dan `cd799b59…` byte a byte, con 0 errores.
+- **Baterías con el slot vacío:** ESTADO GLOBAL CORRECTO (Node 663 + 1 omitida, navegador 148, producto 153, experimental 465/465, histórica en verde).
+- **Estado final:** RC restaurado y confirmado en memoria (`b36f3d89…`); original y validador intactos; respaldo en `.scratch/ebony/cep-rollback-dev6`.
+- **Veredicto: APROBADA CON RESERVAS de evidencia.** En CEP no se pudieron medir los recursos GPU ni el GLB a 1,50 mm (evidencia de banco), y N0-A no tiene artwork. Incidencias de herramienta, sin efecto en el producto, en §9 del informe.
+- **Siguiente:** el usuario decide el cierre oficial de dev.6. dev.7, B4–B6 y D–G siguen sin autorizar.

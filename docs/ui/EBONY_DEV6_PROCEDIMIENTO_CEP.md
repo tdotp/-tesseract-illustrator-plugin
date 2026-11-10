@@ -1,6 +1,6 @@
 # Ebony dev.6: procedimiento de validación en CEP
 
-**Estado:** revisión 2 (2026-11-10), **lista para ejecutar y sin ejecutar**. El RC sigue instalado (`b36f3d89…`).
+**Estado:** revisión 2 (2026-11-10), **ejecutada el 2026-11-10**: resultado en `EBONY_DEV6_VALIDACION_CEP.md`. El RC está restaurado (`b36f3d89…`).
 **Revisión 2:** resuelve las reservas R1–R6 de la auditoría de preparación del 2026-11-10 (veredicto previo: APTO CON RESERVAS). No cambia el producto, la versión, el bundle, los motores, la interfaz ni los goldens.
 
 **Condiciones para empezar:**
