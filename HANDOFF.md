@@ -1,4 +1,4 @@
-# HANDOFF — Tesseract V3 (actualizado: **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado; sin push** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
+# HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
 > **PUNTO DE RECUPERACIÓN DE LA INTERFAZ (2026-11-09): leer `docs/ui/EBONY_A2_CIERRE.md` (baseline `3.0.1-dev.5` congelado, reservas abiertas e instalación) y el estado en §33. Las etapas B y C y la línea KI-05/KI-06 tienen plan preparado, sin implementar ni autorizar.**
 >
@@ -410,3 +410,32 @@ Todo cambio posterior en `ui/` o en el bundle de producto exige una versión nue
 **Reservas que se trasladan:** KI-38, KI-39, el caso límite del mensaje breve y los puntos de B a G. La lista completa está en `docs/ui/EBONY_A2_CIERRE.md` §3.
 
 **Siguiente:** el diagnóstico de KI-05/KI-06 (huecos y ventanas) y el plan de las etapas B y C están preparados, sin implementar. Nada de eso se inicia sin autorización expresa.
+
+## 34. 3.0.1-dev.6 y H0 (2026-11-10, en banco; sin instalar)
+
+Autorización del 2026-11-09, registrada en `docs/ui/PLAN_KI05_KI06_ETAPAS_B_C.md` §7.
+
+**`dev.6` corrige, con cambios mínimos en `src/ui` y `ui/` registrados en `tests/lib/d0.mjs`:**
+- Shift+clic ya no salta a Material.
+- El material se aplica sin reconstruir.
+- El espesor reconstruye y restaura el plegado del mismo modelo.
+- Ninguno de los dos reencuadra la cámara.
+- KI-39: el mensaje va bajo las herramientas del visor.
+- Hay aviso de cambio de base.
+- El plegado general muestra «Mixto» cuando los pliegues difieren.
+
+**Documentos:**
+- Informe: `docs/ui/EBONY_DEV6_INFORME.md`
+- Procedimiento CEP (sin ejecutar): `docs/ui/EBONY_DEV6_PROCEDIMIENTO_CEP.md`
+- Comparativa antes y después: `docs/ui/evidencia/dev6-comparativa/`
+
+**Huellas nuevas:** `producto-3.0.1-dev.6` y `dist-3.0.1-dev.6`. Las de `dev.5` y `dist-3.0.1-dev.1` se conservan.
+
+**H0 (huecos y ventanas), en lectura y con un prototipo aislado:**
+- Informe: `docs/fase2/H0_HUECOS_INFORME.md`; herramienta `tests/h0/h0-huecos.mjs`.
+- Resultado: three.js r132 construye bien la geometría, el arte y el GLB perforados.
+- Interpretación: `hueco` vacío = perforación; `crease` y `mixto` = región de otro panel.
+
+**Propuesta de `dev.7`:** `docs/fase2/DEV7_PROPUESTA_HUECOS.md`, con las decisiones D7-1…D7-5 pendientes.
+
+**Reservado, sin autorizar:** contrato v1, motor predeterminado, política de base, KI-05 y KI-06 en el producto, `dev.7`, B4, B5, B6 e instalación.

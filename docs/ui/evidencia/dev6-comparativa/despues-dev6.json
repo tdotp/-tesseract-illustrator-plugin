@@ -1,0 +1,300 @@
+{
+ "version": "3.0.1-dev.6",
+ "escenarios": {
+  "shiftClic": {
+   "cambioBase": true,
+   "pestanaAntes": "creases",
+   "pestanaDespues": "creases",
+   "mensaje": "Base cambiada a P5. El plegado se reinició."
+  },
+  "material": {
+   "antes": {
+    "angulos": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "base": 0,
+    "seleccion": 3,
+    "material": "white",
+    "espesor": 0.25,
+    "arbol": "0>1,0>7,7>9,7>3,9>8,9>10,3>4,3>2,4>5,4>6",
+    "orbita": [
+     247.5089017073683,
+     0.35411813410057313,
+     0.9232975878176914,
+     -21.36974865685118,
+     -57.99889239355795,
+     50.09973425660335
+    ],
+    "camara": [
+     47.0854535166493,
+     91.29681913370052,
+     235.2627225651271
+    ],
+    "zoom": 1,
+    "pestana": "creases",
+    "general": "60",
+    "generalTexto": "+60°",
+    "seleccionado": "-60",
+    "mensaje": null
+   },
+   "despues": {
+    "angulos": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "base": 0,
+    "seleccion": 3,
+    "material": "kraft",
+    "espesor": 0.25,
+    "arbol": "0>1,0>7,7>9,7>3,9>8,9>10,3>4,3>2,4>5,4>6",
+    "orbita": [
+     247.5089017073683,
+     0.35411813410057313,
+     0.9232975878176914,
+     -21.36974865685118,
+     -57.99889239355795,
+     50.09973425660335
+    ],
+    "camara": [
+     47.0854535166493,
+     91.29681913370052,
+     235.2627225651271
+    ],
+    "zoom": 1,
+    "pestana": "material",
+    "general": "60",
+    "generalTexto": "+60°",
+    "seleccionado": "-60",
+    "mensaje": "Material aplicado: Kraft."
+   }
+  },
+  "espesor": {
+   "antes": {
+    "angulos": [
+     -20,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45
+    ],
+    "base": 4,
+    "seleccion": 0,
+    "material": "white",
+    "espesor": 0.25,
+    "arbol": "4>5,4>6,4>3,3>7,3>2,7>9,7>0,9>8,9>10,0>1",
+    "orbita": [
+     319.4462189563147,
+     0.35411813410057313,
+     0.9232975878176914,
+     -17.165951767256303,
+     -23.214451413879427,
+     1.2232934332934138
+    ],
+    "camara": [
+     71.1854382286851,
+     169.47336799296343,
+     240.20304768772127
+    ],
+    "zoom": 1,
+    "pestana": "creases",
+    "general": "45",
+    "generalTexto": "Mixto",
+    "seleccionado": "20",
+    "mensaje": null
+   },
+   "despues": {
+    "angulos": [
+     -20,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45
+    ],
+    "base": 4,
+    "seleccion": 0,
+    "material": "white",
+    "espesor": 1.5,
+    "arbol": "4>5,4>6,4>3,3>7,3>2,7>9,7>0,9>8,9>10,0>1",
+    "orbita": [
+     319.4462189563147,
+     0.35411813410057313,
+     0.9232975878176914,
+     -17.165951767256303,
+     -23.214451413879427,
+     1.2232934332934138
+    ],
+    "camara": [
+     71.1854382286851,
+     169.47336799296343,
+     240.20304768772127
+    ],
+    "zoom": 1,
+    "pestana": "material",
+    "general": "45",
+    "generalTexto": "Mixto",
+    "seleccionado": "20",
+    "mensaje": "Espesor aplicado: 1,50 mm."
+   }
+  },
+  "sincronia": {
+   "general60": {
+    "angulos": [
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "base": 0,
+    "seleccion": 0,
+    "material": "white",
+    "espesor": 0.25,
+    "arbol": "0>1,0>7,7>9,7>3,9>8,9>10,3>4,3>2,4>5,4>6",
+    "orbita": [
+     229.17490898830397,
+     0.7853981633974483,
+     1.0471975511965976,
+     -21.36974865685118,
+     -57.99889239355795,
+     50.09973425660335
+    ],
+    "camara": [
+     118.97064856067854,
+     56.58856210059406,
+     190.4401314741331
+    ],
+    "zoom": 1,
+    "pestana": "creases",
+    "general": "60",
+    "generalTexto": "+60°",
+    "seleccionado": "-60",
+    "mensaje": null
+   },
+   "individual10": {
+    "angulos": [
+     -10,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60,
+     60
+    ],
+    "base": 0,
+    "seleccion": 0,
+    "material": "white",
+    "espesor": 0.25,
+    "arbol": "0>1,0>7,7>9,7>3,9>8,9>10,3>4,3>2,4>5,4>6",
+    "orbita": [
+     227.54337509368483,
+     0.7853981633974483,
+     1.0471975511965976,
+     -20.363714526080116,
+     -57.176233180244566,
+     51.10067744264219
+    ],
+    "camara": [
+     118.97757630648144,
+     56.59545436659788,
+     190.44196827520378
+    ],
+    "zoom": 1,
+    "pestana": "creases",
+    "general": "60",
+    "generalTexto": "Mixto",
+    "seleccionado": "10",
+    "mensaje": null
+   },
+   "general30": {
+    "angulos": [
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30,
+     30
+    ],
+    "base": 0,
+    "seleccion": 0,
+    "material": "white",
+    "espesor": 0.25,
+    "arbol": "0>1,0>7,7>9,7>3,9>8,9>10,3>4,3>2,4>5,4>6",
+    "orbita": [
+     193.4562479006865,
+     0.7853981633974483,
+     1.0471975511965976,
+     -12.182723225302706,
+     -41.52030301108579,
+     12.811321145429883
+    ],
+    "camara": [
+     106.28455050221011,
+     55.20782093925749,
+     131.2785948729427
+    ],
+    "zoom": 1,
+    "pestana": "creases",
+    "general": "30",
+    "generalTexto": "+30°",
+    "seleccionado": "-30",
+    "mensaje": null
+   }
+  },
+  "base": {
+   "mensaje": "Base cambiada a P2. El plegado se reinició.",
+   "herramientas": {
+    "fit-view": "propio",
+    "labels-toggle": "propio",
+    "gesture-help-trigger": "propio"
+   }
+  },
+  "mensajeMaterial": {
+   "mensaje": "Material aplicado: Gris.",
+   "herramientas": {
+    "fit-view": "propio",
+    "labels-toggle": "propio",
+    "gesture-help-trigger": "propio"
+   }
+  }
+ },
+ "erroresConsola": []
+}
