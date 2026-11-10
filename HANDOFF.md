@@ -456,3 +456,15 @@ Documento autocontenido: `docs/HANDOFF_DEV6_H0_DEV7.md`.
 **Corrección:** el legacy difiere del experimental en **11 de los 12** casos de H0, no en 7.
 
 **Siguiente tarea recomendada:** la validación CEP de dev.6, previa autorización con fecha.
+
+## 36. Preparación CEP de dev.6: reservas R1–R6 resueltas (2026-11-10)
+
+La auditoría de solo lectura de una sesión nueva confirmó el estado del handoff (HEAD `11e799d`, bundle `d8bcceb9…` = golden, RC, original, validador y tres respaldos intactos) con veredicto **APTO CON RESERVAS**. Las reservas se resolvieron sin tocar el producto, la versión, el bundle, los motores, la interfaz ni los goldens, y sin instalar nada.
+
+- **Procedimiento definitivo:** `docs/ui/EBONY_DEV6_PROCEDIMIENTO_CEP.md`, revisión 2, con las huellas de los scripts locales, las diferencias con dev.5 y los ensayos.
+- **Scripts locales nuevos** (`.scratch/ebony/`, no versionados): `cep-dev6-comun.sh`, `cep-dev6-paso1.sh`, `cep-dev6-retirar.sh`, `restaurar-rc-dev6.sh` y `baterias-vacio-dev6.sh`. `restaurar-rc.sh` y `tools/a4/a4-experimental.sh` no cambian; invocar el instalador directamente no está autorizado en esta validación.
+- **Conductor** (`tools/a4/ebony-cep.mjs`): `estado` con cambio de base real (R5), medida de cámara con controles de sensibilidad y veredicto NO CONCLUYENTE (R6), y comando nuevo `material` para el GLB tras Kraft → Blanco sin reconstruir (R4). `glb` se niega si el destino existe.
+- **Hallazgos:** `baterias-vacio.sh` (dev.5) informaba siempre `salida=0`; `tests/run-all.sh`, línea 8, no propaga el fallo del dry-run (lo cubre la prueba Node); la silueta por brillo cambia 1 px entre Kraft y Blanco sin mover la cámara, así que la cámara se compara con el mismo material.
+- **H0:** corregido el error de área máximo (3,9e-4 mm², no 6,6e-5) en un commit documental aparte.
+
+**Siguiente:** la validación CEP real de dev.6, que requiere la autorización con fecha del usuario y seguir el procedimiento desde su paso 1.
