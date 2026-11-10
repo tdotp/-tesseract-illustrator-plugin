@@ -1,5 +1,7 @@
-# HANDOFF — Tesseract V3 (actualizado: **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
+# HANDOFF — Tesseract V3 (actualizado: **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado; sin push** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
+> **PUNTO DE RECUPERACIÓN DE LA INTERFAZ (2026-11-09): leer `docs/ui/EBONY_A2_CIERRE.md` (baseline `3.0.1-dev.5` congelado, reservas abiertas e instalación) y el estado en §33. Las etapas B y C y la línea KI-05/KI-06 tienen plan preparado, sin implementar ni autorizar.**
+>
 > **PUNTO PRINCIPAL DE RECUPERACIÓN (2026-11-01): leer primero `docs/release/TESSERACT_V3_MADURACION_ROBUSTEZ.md` (decisión D-0, defectos corregidos, baterías de producto, experimental e histórica, GLB y unidades, validación real, riesgos y rollback) y el estado exacto en §30; después `docs/release/TESSERACT_V3_HANDOFF_AUDITORIA.md` (contexto completo del RC).**
 >
 > **(anterior)** **PUNTO PRINCIPAL DE RECUPERACIÓN (2026-10-28): leer primero `docs/release/TESSERACT_V3_HANDOFF_AUDITORIA.md`: documento autocontenido para retomar en un chat nuevo y para la auditoría integral de GPT-6 (arquitectura, módulos, contratos, estado por fases, RC 3.0.0-rc.1, pruebas y evidencias reales, problemas por severidad, riesgos, pendientes, restricciones, commits, procedimiento para retomar e inventario de auditoría con rutas). Después, el informe del RC y §28.**
@@ -390,3 +392,21 @@ Capa `ui/` superpuesta en el bundle de producto (`3.0.1-dev.2`), sin cambios en 
 ## 32. Ebony A2: validación CEP y corrección del menú (punto de parada)
 
 Validación real de `3.0.1-dev.2` hecha y revertida: resultados funcionales aprobados; A2 **sin aprobación visual** (`docs/ui/EBONY_A2_VALIDACION_CEP.md`). F-1 y F-2 corregidos en `3.0.1-dev.3` y probados con ratón real en Chrome headless, **sin validar en CEP real** (`docs/ui/EBONY_A2_CORRECCION_MENU.md`). Escape registrado como KI-38. RC instalado. Sin push. B-G no autorizadas.
+
+## 33. Ebony A2: COMPLETADA (2026-11-09)
+
+La validación de `3.0.1-dev.5` en CEP real quedó aprobada dentro del alcance probado (`docs/ui/EBONY_A2_DEV5_VALIDACION_CEP.md`), y el usuario cerró A2.
+
+**Baseline de interfaz congelado:**
+- versión `3.0.1-dev.5`, código `046e082`
+- `main.js` `15b3606c…`, huella `tests/golden/producto-3.0.1-dev.5.SHA256SUMS`
+- GLB de control `cd799b59…`
+- evidencias en `docs/ui/evidencia/a2-dev5/` (banco) y `a2-dev5-cep/` (CEP real)
+
+Todo cambio posterior en `ui/` o en el bundle de producto exige una versión nueva con su propia huella.
+
+**Instalación:** el RC `b36f3d89…` está restaurado y confirmado en memoria; `dev.5` no está instalada. El plugin original y `TesserArt_Validator` no cambiaron. No hubo push.
+
+**Reservas que se trasladan:** KI-38, KI-39, el caso límite del mensaje breve y los puntos de B a G. La lista completa está en `docs/ui/EBONY_A2_CIERRE.md` §3.
+
+**Siguiente:** el diagnóstico de KI-05/KI-06 (huecos y ventanas) y el plan de las etapas B y C están preparados, sin implementar. Nada de eso se inicia sin autorización expresa.

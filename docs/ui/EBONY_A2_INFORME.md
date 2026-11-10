@@ -1,6 +1,8 @@
 # Ebony UI: entrega A0-A2
 
-**Estado:** carcasa integrada en commits locales, detenida para validación visual. B-G no iniciadas. Sin push ni instalación.
+**Estado:** **A2 COMPLETADA el 2026-11-09** (`EBONY_A2_CIERRE.md`); baseline congelado en `3.0.1-dev.5`. B-G no iniciadas. Sin push.
+
+**Estado original de esta entrega:** carcasa integrada en commits locales, detenida para validación visual. B-G no iniciadas. Sin push ni instalación.
 **Base:** `e246cee`. **Versión de producto:** `3.0.1-dev.2`. **Etiqueta visual:** Ebony UI Integration Kit.
 
 ## Qué cambió

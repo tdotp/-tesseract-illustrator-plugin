@@ -26,7 +26,7 @@ Evolucionar el plugin de Illustrator Tesseract (panel CEP + three.js) hacia una 
 | **4** | Acabados especiales: UVI, emboss/deboss, foil, mate/brillo (capas con sufijos → máscaras); ExtendScript a `.jsx` | Acabados especiales | 3 | Pendiente |
 | **5** | Exportadores: GLB (unidades, **12 errores del validador**, extensiones solo si Dimension las lee), OBJ, captura PNG | Exportación GLB y OBJ; PNG básico | 3–4; calibración de unidades en Dimension | Pendiente |
 | **6** | Integraciones: **PNG → Photoshop**, **GLB → Dimension** | Abrir en Photoshop / Dimension | 5 (GLB válido y escala calibrada) | Pendiente |
-| **7** | Rediseño UX/UI del panel (layout, visor grande, reestructura del DOM) | Rediseño UX/UI | 1 (capa `ui`) | Pendiente |
+| **7** | Rediseño UX/UI del panel (layout, visor grande, reestructura del DOM) | Rediseño UX/UI | 1 (capa `ui`) | **En curso:** Ebony A0–A2 completadas (2026-11-09; baseline `3.0.1-dev.5`, `docs/ui/EBONY_A2_CIERRE.md`); etapas B–G sin autorizar |
 
 **Compuertas entre fases** (no se pasa a la siguiente sin cumplirlas y sin la aprobación de Tato):
 - **1→2:** G1 (panel mínimo carga en CEP; requiere autorización de instalación), G2 (paridad de `core/legacy` con los golden masters), G3 (validación de paridad en Illustrator).
