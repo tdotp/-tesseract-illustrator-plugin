@@ -3,7 +3,7 @@
 // cada mensaje de estado en orden (se intercepta textContent, no solo el último valor), scripts enviados (tipo, longitud, SHA-256), descargas, escrituras de cep.fs, DOM y excepciones.
 // Las tres versiones deben ser idénticas; además se fijan explícitamente los comportamientos documentados (incluidos los defectos).
 import test, { before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
-import crypto from 'node:crypto'; import { TARGETS, extractScripts } from '../lib/legacy.mjs'; import { arteD0 } from '../lib/d0.mjs';
+import crypto from 'node:crypto'; import { TARGETS, extractScripts } from '../lib/legacy.mjs'; import { arteD0, puenteProductoDev6 } from '../lib/d0.mjs';
 const firma = (k, t) => k + ':' + t.length + ':' + crypto.createHash('sha256').update(t).digest('hex').slice(0, 16);
 const ARTE_BASE_TXT = extractScripts(TARGETS.baseline).art; const ARTE_F1 = firma('arte', ARTE_BASE_TXT), ARTE_D0 = firma('arte', arteD0(ARTE_BASE_TXT));
 import { prepare, PAGE_HELPERS } from './harness.mjs'; import { ROOT } from '../lib/fixtures.mjs';
@@ -101,7 +101,8 @@ for (const t of ['fix', 'dist']) test(`Puente CEP · ${names[t]} idéntico al ba
       if (name === 'arte-textura-inexistente') { // KI-37: ya no «Artwork load failed: undefined»; mensaje con contexto y una línea más de registro. Solo cambian esos campos
         const MSG = 'No se pudo cargar como textura el PNG del artwork frontal. Vuelva a actualizar el artwork.'; assert.deepEqual(x.arte, [MSG, 'Art error']); assert.ok(x.historialArte.includes(MSG)); assert.match(x.log, /Artwork texture load failed \(front\): \/nonexistent\/tesseract_a5\.png/); assert.doesNotMatch(x.arte[0] + x.log, /undefined/);
         assert.deepEqual(b.arte, ['Artwork load failed: undefined', 'Art error']); for (const k of ['arte', 'historialArte', 'log']) delete x[k], delete b[k]; }
-      if (name === 'ki24-stock-antes-de-3d') { assert.match(String(b.excepciones), /buildChildrenOfMap is not defined/); b.excepciones = []; } }
+      if (name === 'ki24-stock-antes-de-3d') { assert.match(String(b.excepciones), /buildChildrenOfMap is not defined/); b.excepciones = []; }
+      Object.assign(b, puenteProductoDev6(name, b)); } // dev.6 (C1): el preset tras el 3D no reconstruye
     assert.deepEqual(x, b, names[t] + ' · ' + name); }
 });
 test('Puente CEP · comportamientos documentados del baseline (se preservan, incluidos los defectos)', () => {

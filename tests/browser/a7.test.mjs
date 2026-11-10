@@ -4,7 +4,7 @@
 // El golden (tests/golden/scene-inventory.golden.json) se genera SOLO desde el baseline (UPDATE_GOLDEN_A7=1) y lo fija tests/golden/a7.pins.json.
 // LÍMITE: Chrome headless, no CEP; el puente CEP está simulado.
 import test, { before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { prepare, textOf, PAGE_HELPERS } from './harness.mjs'; import { ROOT } from '../lib/fixtures.mjs';
+import { prepare, textOf, PAGE_HELPERS } from './harness.mjs'; import { ROOT } from '../lib/fixtures.mjs'; import { inventarioProductoDev6 } from '../lib/d0.mjs';
 
 const OUT = path.join(ROOT, 'tests/results/latest'); fs.mkdirSync(OUT, { recursive: true });
 const save = (name, data) => fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(data, null, 1));
@@ -66,7 +66,8 @@ for (const fx of ['caja', 'ill']) for (const t of TG) test(`A7 · inventario de 
   assert.deepEqual(H.browser.errors, []);
 });
 for (const fx of ['caja', 'ill']) test(`A7 · inventario de escena · ${fx}: baseline, panel y bundle idénticos (orden incluido)`, () => {
-  assert.deepEqual(inv[`fix-${fx}`], inv[`base-${fx}`]); assert.deepEqual(inv[`dist-${fx}`], inv[`base-${fx}`]);
+  // dev.6 (C1): mismos nodos, recursos y userData; el preset del bundle (línea de producto) ya no pasa por «3D model ready» (tests/lib/d0.mjs, exacta).
+  assert.deepEqual(inv[`fix-${fx}`], inv[`base-${fx}`]); assert.deepEqual(inv[`dist-${fx}`], inventarioProductoDev6(inv[`base-${fx}`]));
 });
 test('A7 · inventario de escena: el baseline coincide con el golden fijado (o se regenera desde el baseline con UPDATE_GOLDEN_A7=1)', () => {
   const cur = { caja: inv['base-caja'], ill: inv['base-ill'] };

@@ -4,7 +4,7 @@
 // una diferencia declarada que no aparezca también falla (las listas se comparan exactas, no como filtros).
 // La comprobación ORIGINAL de F1 («src = referencia», sin excepciones) sigue ejecutándose sin cambios sobre la fuente congelada: tests/run-historico.sh.
 export const HIST_COMMIT = '43125543b4ed54f0eca1d4764e112c6e6baa6666'; // último commit de la línea histórica (fuente congelada de dist-a9)
-export const VERSION_PRODUCTO = '3.0.1-dev.5'; // Ebony A2: calibración final del visor (rejilla, etiquetas, luz); dev.1–dev.4 conservan su huella como referencia
+export const VERSION_PRODUCTO = '3.0.1-dev.6'; // dev.6: estado de interacción y materiales (B/C acotadas); dev.1–dev.5 conservan su huella (dev.5 = baseline de interfaz validado)
 
 // Funciones de F1 cuyo texto cambia en la línea de producto, con su motivo.
 export const D0_FUNCIONES_CAMBIADAS = {
@@ -12,21 +12,24 @@ export const D0_FUNCIONES_CAMBIADAS = {
   createFolding: 'KI-24: declara y devuelve buildChildrenOfMap',
   applyFolding: 'KI-24: usa buildChildrenOfMap',
   buildArtworkExportScript: 'H-02: try/finally en exportArtboardByIndex; KI-37: comprobación del PNG escrito',
-  applyMaterialPreset: 'KI-24: sin escena no rehace pliegues',
+  applyMaterialPreset: 'KI-24: sin escena no rehace pliegues; dev.6 (C1): el preset se aplica sin reconstruir el modelo',
   refreshArtwork: 'H-03 (generación, liberación) y H-05 (documento)',
   createGlbScene: 'H-06: escala en la fábrica',
   buildExportSceneMeshes: 'KI-02, H-06 y H-07',
   buildGLBBlobFromCurrentView: 'H-06: generador y asset.extras',
   createActions: 'H-03: funciones privadas nuevas',
-  createController: 'H-05: identidad del documento',
-  bindEvents: 'H-05: comprobación puntual antes de construir',
+  createController: 'H-05: identidad del documento; dev.6 (C2): recibe captureFoldView y restoreFoldView',
+  bindEvents: 'H-05: comprobación puntual antes de construir; dev.6 (C2): el espesor restaura el plegado y no reencuadra',
+  pickPanelFromEvent: 'dev.6 (B1): Shift+clic no cambia de pestaña',
+  createFoldControls: 'dev.6 (C2): devuelve captureFoldView y restoreFoldView',
   createGlbBuilder: 'H-06: generador y asset.extras',
 };
 // Funciones nuevas de la línea de producto (nombre → módulo).
 export const D0_FUNCIONES_NUEVAS = {
   buildChildrenOfMap: 'fold/folding.js', faceNormal: 'export/glb-scene.js', fallbackNormal: 'export/glb-scene.js',
   artFailure: 'app/actions.js', loadSideTexture: 'app/actions.js', disposeTextures: 'app/actions.js', texturesOf: 'app/actions.js', replaceArtState: 'app/actions.js', current: 'app/actions.js',
-  buildFromExtraction: 'ui/controller.js', withDocIdentity: 'host/doc-identity.js', unwrapDocIdentity: 'host/doc-identity.js', sameDocument: 'host/doc-identity.js',
+  buildFromExtraction: 'ui/controller.js',
+  foldTreeKey: 'ui/fold-controls.js', captureFoldView: 'ui/fold-controls.js', restoreFoldView: 'ui/fold-controls.js', withDocIdentity: 'host/doc-identity.js', unwrapDocIdentity: 'host/doc-identity.js', sameDocument: 'host/doc-identity.js',
 };
 export const D0_MODULOS_NUEVOS = ['host/doc-identity.js'];
 export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'] };
@@ -51,7 +54,7 @@ export const D0_ARTE_KI37 = [
 // Script de arte esperado en la línea de producto a partir del de F1. Cada sustitución debe aplicar EXACTAMENTE una vez.
 export function arteD0(baseline) { let t = baseline; for (const [a, b] of [[D0_ARTE_H02.antes, D0_ARTE_H02.despues], ...D0_ARTE_KI37]) { const n = t.split(a).length - 1; if (n !== 1) throw new Error(`D-0: se esperaba 1 aparición de «${a.slice(0, 60)}», hay ${n}`); t = t.replace(a, () => b); } return t; }
 export const cambiadasEn = (nombres) => Object.keys(D0_FUNCIONES_CAMBIADAS).filter((n) => nombres.includes(n)).sort();
-// Líneas de src/main.js que cambian en la línea de producto: [texto de F1, texto actual] (cableado de buildChildrenOfMap para KI-24 y H-03).
+// Líneas de src/main.js que cambian en la línea de producto: [texto de F1, texto actual] (cableado de buildChildrenOfMap para KI-24 y H-03; dev.6: captureFoldView y restoreFoldView).
 export const D0_MAIN_SUSTITUCIONES = [
  [
   "    var { applyFolding } = createFolding(S, { makePanelLabelSprite, refreshPanelMaterials, rebuildCreaseVisuals });",
@@ -63,12 +66,55 @@ export const D0_MAIN_SUSTITUCIONES = [
  ],
  [
   "    var { applyMaterialPreset, resetValidationUI, validateGeometry, render2D, bindEvents } = createController(S, { threeView, testBtn, extractBtn, previewBtn, continueBtn, debugToggle, outputArea, validationStatus, problemsList, canvas2d, ctx2d, backBtn, export3dBtn, exportGlbBtn, debugDetails, thicknessInput, applyThicknessBtn, materialPresetSelect, refreshArtBtn, modeFoldBtn, modeBaseBtn, tabButtons, setStatus, log, clearLog, geometryEngine, getMaterialPreset, refreshPanelMaterials, init3D, fitCamera3D, applyArtworkToScene, rebuildCreaseVisuals, build3DFromPanels, syncMaterialPresetUI, setInteractionMode, showImport, show3D, setDebugVisible, setActiveTab, syncMaterialInputs, buildFoldUI, refreshArtwork, exportPNG, exportGLB }); /* A9.5: sesión del troquel y eventos (ui/controller.js); lastData y problems son privados de la fábrica; bindEvents() se llama una vez, tras ensureCep */",
-  "    var { applyMaterialPreset, resetValidationUI, validateGeometry, render2D, bindEvents } = createController(S, { threeView, testBtn, extractBtn, previewBtn, continueBtn, debugToggle, outputArea, validationStatus, problemsList, canvas2d, ctx2d, backBtn, export3dBtn, exportGlbBtn, debugDetails, thicknessInput, applyThicknessBtn, materialPresetSelect, refreshArtBtn, modeFoldBtn, modeBaseBtn, tabButtons, setStatus, log, clearLog, geometryEngine, getMaterialPreset, refreshPanelMaterials, init3D, fitCamera3D, applyArtworkToScene, rebuildCreaseVisuals, buildChildrenOfMap, build3DFromPanels, syncMaterialPresetUI, setInteractionMode, showImport, show3D, setDebugVisible, setActiveTab, syncMaterialInputs, buildFoldUI, refreshArtwork, exportPNG, exportGLB }); /* A9.5: sesión del troquel y eventos (ui/controller.js); lastData y problems son privados de la fábrica; bindEvents() se llama una vez, tras ensureCep */"
+  "    var { applyMaterialPreset, resetValidationUI, validateGeometry, render2D, bindEvents } = createController(S, { threeView, testBtn, extractBtn, previewBtn, continueBtn, debugToggle, outputArea, validationStatus, problemsList, canvas2d, ctx2d, backBtn, export3dBtn, exportGlbBtn, debugDetails, thicknessInput, applyThicknessBtn, materialPresetSelect, refreshArtBtn, modeFoldBtn, modeBaseBtn, tabButtons, setStatus, log, clearLog, geometryEngine, getMaterialPreset, refreshPanelMaterials, init3D, fitCamera3D, applyArtworkToScene, rebuildCreaseVisuals, buildChildrenOfMap, build3DFromPanels, syncMaterialPresetUI, setInteractionMode, showImport, show3D, setDebugVisible, setActiveTab, syncMaterialInputs, buildFoldUI, refreshArtwork, exportPNG, exportGLB, captureFoldView, restoreFoldView }); /* A9.5: sesión del troquel y eventos (ui/controller.js); lastData y problems son privados de la fábrica; bindEvents() se llama una vez, tras ensureCep */"
+ ],
+ [
+  "    var { updatePerCreaseRow, updateSelectedCreaseVisuals, syncSelectedCreaseUI, selectFoldEdge, applySelectedCreaseAngle, setBasePanel, buildFoldUI } = createFoldControls(S, { threeView, byId, geometryEngine, applyFolding, fitCamera3D, refreshPanelMaterials, signedDisplayAngle, internalAngleFromDisplay, setInteractionMode, setStatus }); /* A9.3: controles de plegado (ui/fold-controls.js); los 6 widgets del panel son privados de la fábrica */",
+  "    var { updatePerCreaseRow, updateSelectedCreaseVisuals, syncSelectedCreaseUI, selectFoldEdge, applySelectedCreaseAngle, setBasePanel, buildFoldUI, captureFoldView, restoreFoldView } = createFoldControls(S, { threeView, byId, geometryEngine, applyFolding, fitCamera3D, refreshPanelMaterials, signedDisplayAngle, internalAngleFromDisplay, setInteractionMode, setStatus }); /* A9.3: controles de plegado (ui/fold-controls.js); los 6 widgets del panel son privados de la fábrica */"
  ]
 ];
 // main.js con las sustituciones de D-0 deshechas (cada una debe aparecer EXACTAMENTE una vez): las pruebas de residuo de F1 comparan esto.
 export function mainSinD0(texto) { for (const [antes, ahora] of D0_MAIN_SUSTITUCIONES) { const n = texto.split(ahora).length - 1; if (n !== 1) throw new Error(`D-0: se esperaba 1 aparición de una línea de main.js, hay ${n}`); texto = texto.replace(ahora, () => antes); } return texto; }
 // Manejadores de bindEvents (H-05): los dos que cambian (por su primera línea); los otros 13, idénticos. Ningún bloque de manejador nuevo
 // (buildFromExtraction es una función declarada, ver D0_FUNCIONES_NUEVAS; handlerBlocks no la cuenta como manejador).
-export const D0_MANEJADORES = { cambiados: ["extractBtn.addEventListener('click',function(){", "continueBtn.addEventListener('click', function(){"], nuevos: [] };
+export const D0_MANEJADORES = { cambiados: ["extractBtn.addEventListener('click',function(){", "continueBtn.addEventListener('click', function(){", "applyThicknessBtn.addEventListener('click', function(){"], nuevos: [] };
 export const primeraLinea = (t) => t.split('\n').map((l) => l.trim()).filter(Boolean)[0];
+// dev.6 (C1): el preset de material se aplica SIN reconstruir. Frente a F1, la única diferencia observable en los flujos de caracterización del navegador es
+// que el paso «preset» ya no reconstruye: faltan sus 3 líneas de registro (Built…, Adjacency edges…, Fold tree edges…) y su estado intermedio «3D model ready».
+// Estas funciones derivan, a partir del flujo del baseline, lo que debe dar EXACTAMENTE el bundle de producto; cualquier otra diferencia sigue fallando.
+const RECONSTRUCCION = /^Built \d+ panel meshes, \d+ crease edge segments\nAdjacency edges: \d+ \(strict\)\nFold tree edges: \d+ \(base=P\d+\)\n$/;
+export function logflowProductoDev6(base) {
+  const extra = base.preset.log.slice(base.espesor.log.length);
+  if (!base.preset.log.startsWith(base.espesor.log) || !RECONSTRUCCION.test(extra) || !base.plegado.log.startsWith(base.preset.log)) throw new Error('dev.6: el flujo del baseline no tiene la forma esperada');
+  return { ...base, preset: { ...base.preset, log: base.espesor.log }, plegado: { ...base.plegado, log: base.espesor.log + base.plegado.log.slice(base.preset.log.length) } };
+}
+export function inventarioProductoDev6(base) {
+  const e = base.preset.estados; if (e.length !== 2 || !/^3D model ready - /.test(e[0])) throw new Error('dev.6: estados del preset del baseline inesperados: ' + JSON.stringify(e));
+  return { ...base, preset: { ...base.preset, estados: e.slice(1) } };
+}
+// dev.6 en la caracterización A9 y en el puente CEP (bundle = línea de producto), derivado EXACTAMENTE del baseline:
+//  · H1: el preset ya no recrea #fold-panel, así que no registra sus escuchas (las del paso «preset» del baseline) en «preset», «atrás» y «reconstruir».
+//  · H1 (texto de manejadores): cambia el de «Apply thickness» (C2), además de los dos de H-05.
+//  · H2 y puente: el preset ya no pasa por «3D model ready» ni escribe las 3 líneas de reconstrucción.
+//  · H4: el espesor conserva el DOM de plegado tal cual (filas, rótulos, pliegue seleccionado) y el preset no lo toca.
+export const D0_DEV6_MANEJADORES_H1 = ['#apply-thickness-btn click '];
+export function h1ProductoDev6(base) {
+  const dR = base.preset.registros - base.espesor.registros, dF = base.preset.fueraDelDocumento - base.espesor.fueraDelDocumento; if (!(dR > 0) || dR !== dF) throw new Error('dev.6: H1 del baseline inesperado');
+  const out = structuredClone(base); for (const k of ['preset', 'atras', 'reconstruir']) { out[k].registros -= dR; out[k].fueraDelDocumento -= dF; } return out;
+}
+export function h2ProductoDev6(base) {
+  const out = structuredClone(base), p = out.normal.preset, i = p.findIndex((l) => /^#status-area 3D model ready - /.test(l)); if (i < 0 || p.filter((l) => /^#status-area 3D model ready - /.test(l)).length !== 1) throw new Error('dev.6: H2 del baseline inesperado');
+  p.splice(i, 1); return out;
+}
+export function h4ProductoDev6(base) {
+  const out = structuredClone(base); for (const fx of Object.values(out)) { if (!fx || !fx.seleccionadaNumero || !fx.espesor || !fx.filaTrasReconstruir || !fx.preset) continue;
+    const N = fx.seleccionadaNumero.fold, E = fx.espesor.fold, F = fx.filaTrasReconstruir.fold, s = F.findIndex((l) => l.includes('Selected crease:')); if (s < 0 || N.length !== E.length || E.length !== F.length) throw new Error('dev.6: H4 del baseline inesperado');
+    const bloque = new Set([s, s + 1, s + 2]); // el pliegue seleccionado sigue al clic en la fila; las filas conservan lo que tenían antes del espesor
+    fx.espesor = { ...fx.espesor, fold: N.slice() }; const fila = F.map((l, i) => (N[i] !== E[i] && !bloque.has(i) ? N[i] : l)); fx.filaTrasReconstruir = { ...fx.filaTrasReconstruir, fold: fila }; fx.preset = { ...fx.preset, fold: fila.slice() }; }
+  return out;
+}
+export function puenteProductoDev6(nombre, b) {
+  if (nombre !== 'stock-despues-de-3d') return b;
+  const h = b.historial, i = h.findIndex((l) => /^3D model ready - /.test(l)), m = /(Built \d+ panel meshes, \d+ crease edge segments\nAdjacency edges: \d+ \(strict\)\nFold tree edges: \d+ \(base=P\d+\)\n)$/.exec(b.log);
+  if (i < 0 || !m) throw new Error('dev.6: caso del puente inesperado'); return { ...b, historial: h.filter((_, j) => j !== i), log: b.log.slice(0, -m[1].length) };
+}

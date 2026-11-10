@@ -3,7 +3,7 @@
 // LÍMITE: no es Illustrator/CEP (Chromium 99); el puente CEP está simulado (shim.js). Ver docs/fase1/PROCEDIMIENTO_VALIDACION_ILLUSTRATOR.md.
 import test, { before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
 import { prepare, textOf, PAGE_HELPERS } from './harness.mjs'; import { validarGLB, equivalenciaHistorica } from '../lib/glb-conformidad.mjs'; import { ROOT } from '../lib/fixtures.mjs'; import { summarize, parseGLB } from '../lib/glb.mjs';
-import { TARGETS, loadGeometry } from '../lib/legacy.mjs';
+import { TARGETS, loadGeometry } from '../lib/legacy.mjs'; import { logflowProductoDev6 } from '../lib/d0.mjs';
 
 const OUT = path.join(ROOT, 'tests/results/latest'); fs.mkdirSync(OUT, { recursive: true });
 const save = (name, data) => fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(data, null, 1));
@@ -193,11 +193,12 @@ const LOGFLOW = `(async () => { const { sleep, raf2, $, fire, setAll } = T; cons
 const logflows = {};
 for (const fx of ['caja', 'ill']) for (const t of TG) test(`Log de depuración (A6) · ${names[t]} (${fx}): extraer, 3D, base, espesor, preset y plegado`, async () => {
   await load(`${t}-${fx}`); const r = logflows[`${t}-${fx}`] = await evalIn(LOGFLOW); save(`logflow-${names[t]}-${fx}`, r);
-  assert.match(r.construir.log, /=== buildPanels ===[\s\S]*Fold tree edges: \d+ \(base=P0\)/); assert.equal((r.preset.log.match(/^Adjacency edges: /gm) || []).length, 4, 'buildAdjacency: 3D, base, espesor y preset');
+  assert.match(r.construir.log, /=== buildPanels ===[\s\S]*Fold tree edges: \d+ \(base=P0\)/); assert.equal((r.preset.log.match(/^Adjacency edges: /gm) || []).length, t === 'dist' ? 3 : 4, t === 'dist' ? 'buildAdjacency: 3D, base y espesor (dev.6: el preset no reconstruye)' : 'buildAdjacency: 3D, base, espesor y preset');
   assert.deepEqual(H.browser.errors, []);
 });
 for (const fx of ['caja', 'ill']) test(`Log de depuración (A6) · ${fx}: baseline, panel y bundle idénticos (texto y orden)`, () => {
-  assert.deepEqual(logflows[`fix-${fx}`], logflows[`base-${fx}`]); assert.deepEqual(logflows[`dist-${fx}`], logflows[`base-${fx}`]);
+  // dev.6 (C1): el bundle es la línea de producto; su única diferencia con F1 es que el preset no reconstruye (tests/lib/d0.mjs, exacta).
+  assert.deepEqual(logflows[`fix-${fx}`], logflows[`base-${fx}`]); assert.deepEqual(logflows[`dist-${fx}`], logflowProductoDev6(logflows[`base-${fx}`]));
 });
 
 // ───────────────────────── Métricas base ─────────────────────────

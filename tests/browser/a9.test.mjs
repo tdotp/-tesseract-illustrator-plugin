@@ -7,7 +7,7 @@
 // LÍMITE: Chrome headless, no CEP (Chromium 99); el puente CEP está simulado (shim.js de setup_harness.py).
 import test, { before, after } from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process';
 import { prepare, FIXTURE_FILES } from './harness.mjs'; import { ROOT, FIXTURES } from '../lib/fixtures.mjs'; import { build } from '../../tools/build/build.mjs';
-import { A9_REF, INIT, PAGE, UI_LISTENERS } from '../lib/a9.mjs';
+import { A9_REF, INIT, PAGE, UI_LISTENERS } from '../lib/a9.mjs'; import { D0_DEV6_MANEJADORES_H1, h1ProductoDev6, h2ProductoDev6, h4ProductoDev6 } from '../lib/d0.mjs';
 
 const OUT = path.join(ROOT, 'tests/results/latest'); fs.mkdirSync(OUT, { recursive: true });
 const save = (name, data) => fs.writeFileSync(path.join(OUT, name + '.json'), JSON.stringify(data, null, 1));
@@ -43,7 +43,8 @@ for (const t of [...TG, 'ref']) test(`A9 · H1 · ${names[t]}: escuchas tras arr
   await open(t, '?mismatch=thickness-input'); r.inv.uiMismatch = await ev('A9.listeners()'); r.txt.uiMismatch = await ev('A9.handlerTexts()');
   r.inv.errores = errs(e0); R.H1[t] = r.inv; TXT[t] = r.txt; save(`a9-h1-${t}`, r.inv);
 });
-test('A9 · H1 · baseline, panel, bundle y referencia: mismo inventario (elemento, tipo, opciones, número y orden)', () => { sameAsBase('H1'); });
+// dev.6 (C1): el bundle es la línea de producto; el preset no recrea #fold-panel (diferencia exacta en tests/lib/d0.mjs). panel/ y la referencia F1, idénticos.
+test('A9 · H1 · baseline, panel, bundle y referencia: mismo inventario (elemento, tipo, opciones, número y orden)', () => { assert.ok(R.H1.base && R.H1.dist); for (const t of Object.keys(R.H1)) if (t !== 'base') assert.deepEqual(R.H1[t], t === 'dist' ? h1ProductoDev6(R.H1.base) : R.H1.base, `H1: ${names[t]} ≠ baseline`); });
 test('A9 · H1 · las 15 escuchas de main.js se registran UNA vez y en el orden de hoy; sin CEP y con «UI mismatch», ninguna', () => {
   const b = R.H1.dist; assert.ok(b, 'falta el bundle');
   for (const k of ['arranque', 'extraer', 'construir', 'baseSelect', 'baseShift', 'espesor', 'preset', 'atras', 'reconstruir']) {
@@ -54,7 +55,7 @@ test('A9 · H1 · las 15 escuchas de main.js se registran UNA vez y en el orden 
   assert.deepEqual(b.errores, []);
 });
 // D-0 (3.0.1-dev, H-05): los manejadores de «Extract Dieline» y «Continue to 3D» cambian (identidad del documento); los demás, idénticos y en el mismo orden.
-const D0_H1 = ['#extract-btn click ', '#continue-3d-btn click '];
+const D0_H1 = ['#extract-btn click ', '#continue-3d-btn click ', ...D0_DEV6_MANEJADORES_H1]; // dev.6 (C2): también «Apply thickness»
 test('A9 · H1 · texto de cada manejador: bundle actual = bundle de 3ea0d8a (mismo orden), salvo los dos de D-0 (H-05), que deben cambiar', () => {
   assert.ok(TXT.ref && TXT.dist, 'faltan referencia o bundle'); for (const k of Object.keys(TXT.ref)) { assert.equal(TXT.dist[k].length, TXT.ref[k].length, `${k}: número de manejadores`);
     TXT.ref[k].forEach((r, i) => { const d0 = D0_H1.find((p) => r.startsWith(p)); if (d0) { assert.ok(TXT.dist[k][i].startsWith(d0), `${k}: ${d0}en su lugar`); assert.notEqual(TXT.dist[k][i], r, `${k}: cambio D-0 declarado que no aparece (${d0})`); } else assert.equal(TXT.dist[k][i], r, `${k}: texto de algún manejador distinto`); }); }
@@ -87,7 +88,7 @@ for (const t of TG) test(`A9 · H2 · ${names[t]}: historial de mensajes y estad
 // D-0 (3.0.1-dev): KI-24 corregido en el bundle: el mismo historial que el baseline, sin el ReferenceError del preset antes del 3D (y nada más distinto).
 test('A9 · H2 · baseline, panel y bundle: mismo historial en todos los flujos (bundle: sin el ReferenceError de KI-24)', () => {
   assert.deepEqual(R.H2.fix, R.H2.base, 'H2: panel/ ≠ baseline'); const esperado = structuredClone(R.H2.base); assert.deepEqual(esperado['ki24-preset-antes-de-3d'].errores, ['ReferenceError: buildChildrenOfMap is not defined']);
-  esperado['ki24-preset-antes-de-3d'].errores = []; assert.deepEqual(R.H2.dist, esperado, 'H2: bundle ≠ baseline (salvo KI-24)'); });
+  esperado['ki24-preset-antes-de-3d'].errores = []; assert.deepEqual(R.H2.dist, h2ProductoDev6(esperado), 'H2: bundle ≠ baseline (salvo KI-24 y dev.6: el preset no reconstruye)'); });
 test('A9 · H2 · comportamientos documentados (incluidos los defectos que se preservan)', () => {
   const b = R.H2.base; const last = (arr, re) => arr.filter((l) => re.test(l)).at(-1);
   assert.ok(b.normal.extraer.includes('#status-area Extraction complete')); assert.deepEqual(b.normal.preview, ['#preview-canvas.display block', '#status-area 2D preview updated']);
@@ -144,7 +145,7 @@ const H4B = `(async () => { const { $, settle, ser, canvasHash } = A9; const o =
 for (const t of TG) test(`A9 · H4 · ${names[t]}: #fold-panel y #problems-list serializados tras cada acción; píxeles de la vista 2D con y sin resaltado`, async () => {
   const e0 = H.browser.errors.length; await open(t); const a = await ev(H4A); await open(t); const b = await ev(H4B); R.H4[t] = { caja: a, problemas: b, errores: errs(e0) }; save(`a9-h4-${t}`, R.H4[t]);
 });
-test('A9 · H4 · baseline, panel y bundle: mismo DOM dinámico y mismos píxeles 2D', () => { sameAsBase('H4'); });
+test('A9 · H4 · baseline, panel y bundle: mismo DOM dinámico y mismos píxeles 2D', () => { assert.ok(R.H4.base && R.H4.dist); for (const t of Object.keys(R.H4)) if (t !== 'base') assert.deepEqual(R.H4[t], t === 'dist' ? h4ProductoDev6(R.H4.base) : R.H4.base, `H4: ${names[t]} ≠ baseline`); }); // dev.6 (C1/C2): ver tests/lib/d0.mjs
 test('A9 · H4 · invariantes: un solo #fold-panel; el resaltado de un problema cambia los píxeles y Preview lo quita', () => {
   const b = R.H4.base; for (const [k, v] of Object.entries(b.caja)) if (v && v.nFold !== undefined) assert.equal(v.nFold, k === 'extraer' ? 0 : 1, k);
   assert.notEqual(b.problemas.resaltadoP2, b.problemas.sinResaltado); assert.notEqual(b.problemas.resaltadoP1, b.problemas.resaltadoP2); assert.equal(b.problemas.preview, b.problemas.sinResaltado);
