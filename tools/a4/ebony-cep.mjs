@@ -9,7 +9,9 @@
 //   node tools/a4/ebony-cep.mjs menu                              N0-A abierto: dev.3, opciones del menú, mensaje, caso límite, cámara y selección tras cerrarlo; abre el navegador una vez (crédito)
 //   node tools/a4/ebony-cep.mjs menu-error                        N0-B abierto: dev.3, error global real con el menú abierto; la carpeta de arte se restaura siempre
 //   node tools/a4/ebony-cep.mjs visor                             N0-A abierto: dev.5, visor real (Blanco/Kraft/Gris a 60° y 90°, encuadre a 0°/±90°, inspector, recursos únicos, etiquetas, cámara, Encuadrar, selección)
-//   node tools/a4/ebony-cep.mjs estado                            N0-A abierto: dev.6, Shift+clic, material y espesor con pose y cámara, mensajes y herramientas, aviso de base, sincronía
+//   node tools/a4/ebony-cep.mjs estado                            N0-A abierto: dev.6, Shift+clic, material y espesor con pose y cámara, mensajes y herramientas, aviso de base, sincronía;
+//                                                                 veredicto por punto; cámara NO CONCLUYENTE si fallan los controles de sensibilidad (R5, R6)
+//   node tools/a4/ebony-cep.mjs material [--nombre=x.glb] [--sin-glb]  tras «preparar --plegado=60» y el GLB de control: Kraft → Blanco sin reconstruir y GLB (R4)
 //   node tools/a4/ebony-cep.mjs etiquetas --etiqueta=x           panel en cualquier tamaño: etiquetas encendidas y apagadas por clic real, con captura
 // Entrada de confianza: CDP Input.* con coordenadas × devicePixelRatio (necesario en CEP, medido en A9). Salida: tests/results/ebony-cep/ (ignorada por git). No instala nada.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -177,8 +179,10 @@ async function visor() { // N0-A abierto. Solo clics reales en los controles; la
 
 async function preparar() { { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } const c = await abrir(); await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await sleep(400); const e = await construirReal(c); await c.eval(`EB.waitFor(() => !/Scanning/.test(EB.$('art-source-pill').textContent), 60000, 'arte')`); await sleep(500); console.log(e, await c.eval(`EB.$('fold-meta').textContent`), await c.eval(`EB.$('art-source-pill').textContent`)); const g = arg('plegado'); if (g) { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await c.eval(`(() => { const b = EB.$('fold-all'); b.value = '${g}'; b.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(300); console.log('plegado', await c.eval(`EB.todas().value`)); } await c.close(); return e; }
 
-async function glb() {
-  const nombre = arg('nombre', 'ebony.glb'), cancelar = !!arg('cancelar'), manual = !!arg('manual'); fs.mkdirSync(GLB_DIR, { recursive: true }); const destino = path.join(GLB_DIR, nombre); const c = await abrir(); const R = { fecha: new Date().toISOString(), nombre, cancelar, manual };
+async function glb(op = {}) {
+  const nombre = op.nombre || arg('nombre', 'ebony.glb'), cancelar = !!arg('cancelar'), manual = !!arg('manual'); fs.mkdirSync(GLB_DIR, { recursive: true }); const destino = path.join(GLB_DIR, nombre);
+  if (!cancelar && fs.existsSync(destino)) throw new Error(`ya existe ${destino}: el diálogo pediría reemplazarlo y podría leerse un GLB anterior; usa otro --nombre`); /* dev.6 (R4) */
+  const c = await abrir(); const R = { fecha: new Date().toISOString(), nombre, cancelar, manual };
   await c.eval(`(() => { window.__ebHist = []; window.__ebObs && window.__ebObs.disconnect(); window.__ebObs = new MutationObserver(() => window.__ebHist.push(EB.st())); window.__ebObs.observe(EB.$('status-area'), { childList: true, characterData: true, subtree: true }); return true; })()`);
   await clicEn(c, '#open-export'); await sleep(150); R.hoja = { captura: await foto(c, `glb-hoja-${cancelar ? 'cancelar' : 'guardar'}`), accionesVisibles: await c.eval(`[...document.querySelectorAll('#export-overlay .sheet-action')].filter((b) => !b.hidden).map((b) => b.id)`) };
   await c.eval(`(() => { setTimeout(() => EB.$('export-glb-btn').click(), 50); return true; })()`); // el diálogo modal bloquea el renderizador: el clic se lanza sin esperar
@@ -210,42 +214,112 @@ async function etiquetas() { // Panel en el tamaño que tenga: etiquetas encendi
 // dev.6 — Estado de interacción y materiales en el panel REAL, con N0-A abierto. En CEP no hay acceso al estado interno (S): los ángulos se leen de las filas
 // de pliegue (ángulo mostrado), la base de su lista, el plegado general de su valor y la cámara de la caja del modelo en el lienzo (píxeles con brillo ≥ 70):
 // con la misma pose y la misma cámara la caja no cambia; si la cámara se reencuadra, cambia. Base y ángulos se fijan por sus controles (lista y campo numérico).
-const CAJA = `(() => { const c = EB.$('preview-3d'), x = document.createElement('canvas'); x.width = c.width; x.height = c.height; const g = x.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, x.width, x.height).data, W = x.width, H = x.height; let nx = W, Nx = -1, ny = H, Ny = -1;
-  for (let y = 0; y < H; y++) for (let i = y * W * 4, xx = 0; xx < W; xx++, i += 4) if (Math.max(d[i], d[i + 1], d[i + 2]) >= 70) { nx = Math.min(nx, xx); Nx = Math.max(Nx, xx); ny = Math.min(ny, y); Ny = Math.max(Ny, y); } return [nx, ny, Nx, Ny]; })()`;
+// Medición de la cámara (R6, 2026-11-10). Lo que entra en la caja y lo que no:
+//  · silueta del modelo (paneles, bisagras, pliegue resaltado): brillo ≥ 70 sobre el fondo del visor (#151414, brillo 21);
+//  · rejilla: #55514F con opacidad 0,38 sobre ese fondo ⇒ brillo ≈ 45, por debajo del umbral; se comprueba en cada medida («maxFueraSilueta», con margen);
+//  · overlays DOM (mensaje, ayuda, menú): no están en el lienzo WebGL, así que la lectura del lienzo no los ve;
+//  · etiquetas de panel (sprites, SÍ en el lienzo): se exige «Etiquetas» apagado y se esperan 2,3 s tras cada cambio de base (la etiqueta temporal dura 2 s).
+// Controles de sensibilidad: la órbita manual y «Encuadrar» deben mover la caja. Si alguno no la mueve, la comparación de cámara es NO CONCLUYENTE, nunca APRUEBA.
+const MEDIDA = `(() => { const c = EB.$('preview-3d'), x = document.createElement('canvas'); x.width = c.width; x.height = c.height; const g = x.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, x.width, x.height).data, W = x.width, H = x.height; let nx = W, Nx = -1, ny = H, Ny = -1, n = 0, cerca = 0, fuera = 0;
+  for (let y = 0; y < H; y++) for (let i = y * W * 4, xx = 0; xx < W; xx++, i += 4) { const b = Math.max(d[i], d[i + 1], d[i + 2]); if (b >= 70) { n++; nx = Math.min(nx, xx); Nx = Math.max(Nx, xx); ny = Math.min(ny, y); Ny = Math.max(Ny, y); } if (b >= 60 && b < 80) cerca++; }
+  for (let y = 0; y < H; y++) for (let i = y * W * 4, xx = 0; xx < W; xx++, i += 4) { if (xx >= nx - 3 && xx <= Nx + 3 && y >= ny - 3 && y <= Ny + 3) continue; const b = Math.max(d[i], d[i + 1], d[i + 2]); if (b > fuera) fuera = b; }
+  return { caja: [nx, ny, Nx, Ny], lienzo: [W, H], css: [c.clientWidth, c.clientHeight], dpr: devicePixelRatio, fondo: [d[0], d[1], d[2]], pixelesSilueta: n, cercaDelUmbralPct: n ? +(100 * cerca / n).toFixed(2) : null, maxFueraSilueta: fuera,
+    tocaBorde: nx <= 1 || ny <= 1 || Nx >= W - 2 || Ny >= H - 2, etiquetas: EB.$('labels-toggle').getAttribute('aria-pressed') }; })()`;
+export const UMBRAL_SENSIBILIDAD_PX = 12, TOLERANCIA_ESPESOR_PX = 3; // la tolerancia de espesor debe quedar ≤ 1/4 del efecto de un reencuadre
+const deltaCaja = (a, b) => (a && b ? Math.max(...a.map((v, i) => Math.abs(v - b[i]))) : null);
+export const medidaValida = (m) => !!m && m.caja[2] >= 0 && !m.tocaBorde && m.maxFueraSilueta < 70 && m.etiquetas !== 'true';
+// Veredicto de una comparación de cámara: FALLA si la caja se mueve más que la tolerancia (la medida lo detectó); APRUEBA solo con controles válidos.
+export function veredictoCamara(antes, despues, controlesOk, tol = 0) { const dd = deltaCaja(antes.caja, despues.caja); if (!medidaValida(antes) || !medidaValida(despues)) return { veredicto: 'NO CONCLUYENTE', motivo: 'medida no válida (etiquetas, rejilla o borde)', deltaPx: dd };
+  if (dd > tol) return { veredicto: 'FALLA', deltaPx: dd, tol }; return controlesOk ? { veredicto: 'APRUEBA', deltaPx: dd, tol } : { veredicto: 'NO CONCLUYENTE', motivo: 'control de sensibilidad fallido', deltaPx: dd, tol }; }
 async function estado() {
-  const c = await modeloReal(); const R = { fecha: new Date().toISOString(), pasos: {} }; const P = R.pasos; await sinMensaje(c); const k = await dpr(c);
-  const leer = () => c.eval(`(() => { const filas = [...document.querySelectorAll('#fold-panel details.all-creases > div:last-child > div input[type=range]')].map((r) => r.value); return { filas, base: document.querySelector('#fold-panel select').value, general: EB.$('fold-all-value').textContent, seleccionado: (document.querySelector('#fold-panel .fold-selected-label') || {}).textContent, pestana: EB.tab(), espesor: EB.$('thickness-visible').value, mensaje: EB.msg() }; })()`);
+  const c = await modeloReal(); const R = { fecha: new Date().toISOString(), pasos: {}, veredictos: {} }; const P = R.pasos, V = R.veredictos; await sinMensaje(c); const k = await dpr(c);
+  R.lienzo = await c.eval(`(() => { const p = EB.$('preview-3d'); return { canvas: [p.width, p.height], css: [p.clientWidth, p.clientHeight], dpr: devicePixelRatio, ventana: [innerWidth, innerHeight], escalaSinCompensar: p.width / Math.max(1, p.clientWidth) }; })()`);
+  const leer = () => c.eval(`(() => { const filas = [...document.querySelectorAll('#fold-panel details.all-creases > div:last-child > div input[type=range]')].map((r) => r.value); return { filas, base: document.querySelector('#fold-panel select').value, general: EB.$('fold-all-value').textContent, seleccionado: (document.querySelector('#fold-panel .fold-selected-label') || {}).textContent, pestana: EB.tab(), espesor: EB.$('thickness-visible').value, meta: EB.$('fold-meta').textContent, mensaje: EB.msg() }; })()`);
   const plegarConClic = async (g) => { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await raton(c, r.l + 8 + (r.w - 16) * (g + 180) / 360, r.t + r.h / 2); await sleep(1100); return c.eval(`EB.$('fold-all').value`); };
   const campo = (sel, v) => c.eval(`(() => { const n = document.querySelector(${JSON.stringify(sel)}); n.value = ${JSON.stringify(String(v))}; n.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-  const camaraManual = async () => { const [L, T, W, H] = await c.eval(`(() => { const x = EB.$('three-viewport').getBoundingClientRect(); return [x.left, x.top, x.width, x.height]; })()`); await arrastre(c, L + W * 0.5, T + H * 0.55, L + W * 0.62, T + H * 0.6); await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: (L + W / 2) * k, y: (T + H / 2) * k, deltaX: 0, deltaY: 240 }); await sleep(700); };
+  let tBase = Date.now(); const medir = async () => { const r = 2300 - (Date.now() - tBase); if (r > 0) await sleep(r); return c.eval(MEDIDA); }; // espera a que caduque la etiqueta temporal de la base
+  const camaraManual = async () => { const m0 = await medir(); const [L, T, W, H] = await c.eval(`(() => { const x = EB.$('three-viewport').getBoundingClientRect(); return [x.left, x.top, x.width, x.height]; })()`); await arrastre(c, L + W * 0.5, T + H * 0.55, L + W * 0.62, T + H * 0.6); await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: (L + W / 2) * k, y: (T + H / 2) * k, deltaX: 0, deltaY: 240 }); await sleep(700); const m1 = await medir(); return { antes: m0.caja, despues: m1.caja, deltaPx: deltaCaja(m0.caja, m1.caja) }; };
   const abrirLista = async () => { if (!(await c.eval(`document.querySelector('#fold-panel details.all-creases').open`))) { await seccion(c, 'creases'); await clicEn(c, '#fold-panel details.all-creases > summary'); await sleep(200); } };
-  // 1. Shift+clic desde Plegado: cambia la base y no cambia de pestaña; aviso de base.
-  await seccion(c, 'creases'); const p0 = await leer(); const b = await barrer(c, 8, /Base set to P(\d+)/); await sleep(300); const p1 = await leer();
-  P.shiftClic = { base: b, pestanaAntes: p0.pestana, pestanaDespues: p1.pestana, mensaje: p1.mensaje.texto, captura: await foto(c, 'estado-1-shift-clic') }; await sinMensaje(c);
+  const todosCero = (p) => p.filas.length > 0 && p.filas.every((v) => Number(v) === 0);
+  P.controles = {};
+  // 1. Shift+clic desde Plegado (con el modelo plegado a 30°, para que el reinicio sea observable): la base cambia DE VERDAD, no cambia la pestaña, aviso de base.
+  await seccion(c, 'creases'); await plegarConClic(30); const p0 = await leer(); const b = await barrer(c, 8, /Base set to P(\d+)/, { distinto: p0.base }); tBase = Date.now(); await sleep(300); const p1 = await leer();
+  P.shiftClic = { baseAntes: p0.base, base: b, baseDespues: p1.base, pestanaAntes: p0.pestana, pestanaDespues: p1.pestana, mensaje: p1.mensaje.texto, metaDespues: p1.meta, plegadoAntesNoNulo: !todosCero(p0), plegadoDespuesCero: todosCero(p1), generalDespues: p1.general, captura: await foto(c, 'estado-1-shift-clic') }; await sinMensaje(c);
+  V.c1_shiftClic = b && b.id !== p0.base && p1.base === b.id && p1.pestana === p0.pestana && p1.mensaje.texto === `Base cambiada a P${b.id}. El plegado se reinició.` && p1.meta.includes(`base P${b.id}`) && P.shiftClic.plegadoAntesNoNulo && P.shiftClic.plegadoDespuesCero ? 'APRUEBA' : 'FALLA';
   // 2. Material con plegado a 60°, pliegue C3 seleccionado y cámara del usuario.
-  await plegarConClic(60); await abrirLista(); await clicEn(c, '#fold-panel details.all-creases > div:last-child > div:nth-child(4) > span'); await sleep(200); await camaraManual();
-  const a2 = { ...(await leer()), caja: await c.eval(CAJA) }; await seccion(c, 'material'); await clicEn(c, '[data-material=kraft]'); await sleep(900); const d2 = { ...(await leer()), caja: await c.eval(CAJA) };
-  P.material = { antes: a2, despues: d2, mismaPose: igual(a2.filas, d2.filas) && a2.base === d2.base && a2.seleccionado === d2.seleccionado && a2.general === d2.general, mismaCamara: igual(a2.caja, d2.caja), captura: await foto(c, 'estado-2-material-kraft') };
+  await plegarConClic(60); await abrirLista(); await clicEn(c, '#fold-panel details.all-creases > div:last-child > div:nth-child(4) > span'); await sleep(200); P.controles.orbita2 = await camaraManual();
+  const a2 = { ...(await leer()), medida: await medir() }; a2.caja = a2.medida.caja; await seccion(c, 'material'); await clicEn(c, '[data-material=kraft]'); await sleep(900); const d2 = { ...(await leer()), medida: await medir() }; d2.caja = d2.medida.caja;
+  P.material = { antes: a2, despues: d2, mismaPose: igual(a2.filas, d2.filas) && a2.base === d2.base && a2.seleccionado === d2.seleccionado && a2.general === d2.general, cajaConKraftPx: deltaCaja(a2.caja, d2.caja), captura: await foto(c, 'estado-2-material-kraft') }; // informativo: el umbral de brillo depende del color, no decide la cámara
   P.mensajeHerramientas = { mensaje: (await c.eval('EB.msg()')).texto, recibe: await c.eval(`['fit-view', 'labels-toggle', 'gesture-help-trigger'].map((id) => { const e = EB.$(id), x = e.getBoundingClientRect(), h = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); return id + ':' + (h && (h === e || e.contains(h)) ? 'propio' : (h ? (h.closest('[id]') || h).id : null)); })`) };
   await rastro(c); for (const id of ['labels-toggle', 'labels-toggle', 'gesture-help-trigger', 'gesture-help-trigger']) await clicEn(c, '#' + id);
   P.mensajeHerramientas.eventos = await rastro(c); P.mensajeHerramientas.mensajeSigue = await c.eval(`!EB.$('global-message').hidden`); P.mensajeHerramientas.captura = await foto(c, 'estado-3-mensaje-y-herramientas'); await sinMensaje(c);
-  // 3. Repetir los tres materiales: pose y cámara intactas; oyentes únicos.
-  for (let i = 0; i < 2; i++) for (const m of ['gray', 'white', 'kraft']) { await clicEn(c, `[data-material=${m}]`); await sleep(500); } await sinMensaje(c);
-  const d3 = { ...(await leer()), caja: await c.eval(CAJA) }; P.materialRepetido = { mismaPose: igual(a2.filas, d3.filas) && a2.base === d3.base, mismaCamara: igual(a2.caja, d3.caja) };
+  // R6: la cámara se compara SIEMPRE con el mismo material antes y después (Blanco → Kraft → Blanco), porque la silueta por brillo cambia con el color.
+  await clicEn(c, '[data-material=white]'); await sleep(900); await sinMensaje(c); const d2w = { ...(await leer()), medida: await medir() }; d2w.caja = d2w.medida.caja;
+  P.material.vueltaBlanco = { filas: d2w.filas, base: d2w.base, seleccionado: d2w.seleccionado, general: d2w.general, caja: d2w.caja, deltaPx: deltaCaja(a2.caja, d2w.caja) }; P.material.mismaCamara = igual(a2.caja, d2w.caja);
+  P.material.mismaPose = P.material.mismaPose && igual(a2.filas, d2w.filas) && a2.base === d2w.base && a2.seleccionado === d2w.seleccionado && a2.general === d2w.general;
+  // 3. Repetir los tres materiales (termina en Blanco, el material de a2): pose y cámara intactas; oyentes únicos.
+  for (let i = 0; i < 2; i++) for (const m of ['gray', 'kraft', 'white']) { await clicEn(c, `[data-material=${m}]`); await sleep(500); } await sinMensaje(c);
+  const d3 = { ...(await leer()), medida: await medir() }; d3.caja = d3.medida.caja; P.materialRepetido = { mismaPose: igual(a2.filas, d3.filas) && a2.base === d3.base, mismaCamara: igual(a2.caja, d3.caja) };
   P.oyentes = {}; for (const id of ['labels-toggle', 'fit-view', 'app-menu-trigger', 'global-message-close', 'apply-thickness-btn', 'material-preset']) { const o = await c.send('Runtime.evaluate', { expression: `document.getElementById('${id}')` }); const l = await c.send('DOMDebugger.getEventListeners', { objectId: o.result.objectId }); P.oyentes[id] = l.listeners.filter((x) => x.type === 'click' || x.type === 'change').length; }
   await clicEn(c, '[data-material=white]'); await sleep(700); await sinMensaje(c);
-  // 4. Espesor con base P4, plegado general 45° y el pliegue seleccionado a 20°, cámara del usuario.
-  await seccion(c, 'creases'); await campo('#fold-panel select', 4); await sleep(900); P.avisoBase = (await c.eval('EB.msg()')).texto; await sinMensaje(c);
-  await plegarConClic(45); await campo('#fold-panel .fold-row-selected input[type=number]', 20); await sleep(500); await camaraManual();
-  const a4 = { ...(await leer()), caja: await c.eval(CAJA) }; await seccion(c, 'material'); await campo('#thickness-visible', '1,5'); await sleep(1200); const d4 = { ...(await leer()), caja: await c.eval(CAJA) };
-  P.espesor = { antes: a4, despues: d4, mismaPose: igual(a4.filas, d4.filas) && a4.base === d4.base && a4.seleccionado === d4.seleccionado && a4.general === d4.general, desplazamientoCajaPx: Math.max(...a4.caja.map((v, i) => Math.abs(v - d4.caja[i]))), captura: await foto(c, 'estado-4-espesor-1-5') }; // a 1,5 mm la silueta engorda 1–2 px; un reencuadre la mueve decenas
-  await campo('#thickness-visible', '0,25'); await sleep(1200); await sinMensaje(c); { const v = { ...(await leer()), caja: await c.eval(CAJA) }; P.espesorVuelta = { mismaPose: igual(a4.filas, v.filas) && a4.base === v.base, mismaCamara: igual(a4.caja, v.caja) }; }
-  P.espesor.mismaCamara = P.espesorVuelta.mismaCamara && P.espesor.desplazamientoCajaPx <= 3;
+  // 4. Cambio REAL de base por la lista (R5): se elige una base distinta de la actual (P4 si se puede) con el modelo plegado, para que el reinicio sea observable.
+  await seccion(c, 'creases'); const b0 = await leer(); const nPaneles = await c.eval(`document.querySelector('#fold-panel select').options.length`);
+  const objetivo = String([4, 5, 3, 6, 2].find((n) => n < nPaneles && String(n) !== b0.base));
+  await campo('#fold-panel select', objetivo); tBase = Date.now(); await sleep(900); const b1 = await leer();
+  P.avisoBase = { baseAntes: b0.base, objetivo, baseDespues: b1.base, mensaje: b1.mensaje.texto, severidad: b1.mensaje.severidad, metaDespues: b1.meta, pestanaAntes: b0.pestana, pestanaDespues: b1.pestana, plegadoAntesNoNulo: !todosCero(b0), plegadoDespuesCero: todosCero(b1), generalDespues: b1.general, captura: await foto(c, 'estado-4a-aviso-base') };
+  V.c7_avisoBase = b0.base !== objetivo && b1.base === objetivo && b1.mensaje.texto === `Base cambiada a P${objetivo}. El plegado se reinició.` && b1.mensaje.severidad === 'info' && b1.meta.includes(`base P${objetivo}`) && b1.pestana === b0.pestana && P.avisoBase.plegadoAntesNoNulo && P.avisoBase.plegadoDespuesCero && b1.general === '0°' ? 'APRUEBA' : 'FALLA';
+  await sinMensaje(c);
+  // 4b. Espesor con esa base, plegado general 45° y el pliegue seleccionado a 20°, cámara del usuario.
+  await plegarConClic(45); await campo('#fold-panel .fold-row-selected input[type=number]', 20); await sleep(500); P.controles.orbita4 = await camaraManual();
+  const a4 = { ...(await leer()), medida: await medir() }; a4.caja = a4.medida.caja; await seccion(c, 'material'); await campo('#thickness-visible', '1,5'); await sleep(1200); const d4 = { ...(await leer()), medida: await medir() }; d4.caja = d4.medida.caja;
+  P.espesor = { antes: a4, despues: d4, mismaPose: igual(a4.filas, d4.filas) && a4.base === d4.base && a4.seleccionado === d4.seleccionado && a4.general === d4.general, desplazamientoCajaPx: deltaCaja(a4.caja, d4.caja), captura: await foto(c, 'estado-4-espesor-1-5') }; // a 1,5 mm la silueta engorda 1–2 px; un reencuadre la mueve decenas
+  await campo('#thickness-visible', '0,25'); await sleep(1200); await sinMensaje(c); const v4 = { ...(await leer()), medida: await medir() }; v4.caja = v4.medida.caja; P.espesorVuelta = { mismaPose: igual(a4.filas, v4.filas) && a4.base === v4.base, mismaCamara: igual(a4.caja, v4.caja), medida: v4.medida };
+  P.espesor.mismaCamara = P.espesorVuelta.mismaCamara && P.espesor.desplazamientoCajaPx <= TOLERANCIA_ESPESOR_PX;
   // 5. Sincronía: el general muestra «Mixto» con pliegues distintos y lo iguala al moverlo.
   P.sincronia = { conPliegueA20: a4.general }; await seccion(c, 'creases'); await plegarConClic(30); P.sincronia.trasGeneral30 = (await leer()).general; P.sincronia.captura = await foto(c, 'estado-5-general-30');
-  P.encuadrar = { antes: await c.eval(CAJA) }; await clicEn(c, '#fit-view'); await sleep(900); P.encuadrar.despues = await c.eval(CAJA);
-  R.erroresConsola = errores(c); R.erroresSeleccion = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); await c.close(); guardar('estado', R);
-  console.log(JSON.stringify({ shift: [P.shiftClic.pestanaAntes, P.shiftClic.pestanaDespues, P.shiftClic.mensaje], material: [P.material.mismaPose, P.material.mismaCamara], repetido: P.materialRepetido, espesor: [P.espesor.mismaPose, P.espesor.mismaCamara, P.espesor.desplazamientoCajaPx, P.espesorVuelta], herramientas: P.mensajeHerramientas.recibe, mensajeSigue: P.mensajeHerramientas.mensajeSigue, avisoBase: P.avisoBase, sincronia: P.sincronia, oyentes: P.oyentes, errores: R.erroresConsola.length, seleccion: R.erroresSeleccion }));
+  { const m0 = await medir(); await clicEn(c, '#fit-view'); await sleep(900); const m1 = await medir(); P.encuadrar = { antes: m0.caja, despues: m1.caja, deltaPx: deltaCaja(m0.caja, m1.caja), medidaDespues: m1 }; }
+  R.erroresConsola = errores(c); R.erroresSeleccion = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); await c.close();
+  // Veredictos (puntos del procedimiento). Controles de sensibilidad (R6): órbitas y «Encuadrar» deben mover la caja; la tolerancia de espesor ≤ 1/4 del efecto de «Encuadrar».
+  const ctl = { orbita2: P.controles.orbita2.deltaPx >= 2, orbita4: P.controles.orbita4.deltaPx >= 2, encuadrar: P.encuadrar.deltaPx >= UMBRAL_SENSIBILIDAD_PX, toleranciaJustificada: P.encuadrar.deltaPx >= 4 * TOLERANCIA_ESPESOR_PX };
+  P.controles.resultado = ctl; const ctlOk = ctl.orbita2 && ctl.orbita4 && ctl.encuadrar && ctl.toleranciaJustificada;
+  const pose = (x) => (x ? 'APRUEBA' : 'FALLA');
+  V.c2_materialPose = pose(P.material.mismaPose); V.c2_materialCamara = veredictoCamara(a2.medida, d2w.medida, ctlOk);
+  V.c3_repetidoPose = pose(P.materialRepetido.mismaPose && Object.values(P.oyentes).every((n) => n === 1)); V.c3_repetidoCamara = veredictoCamara(a2.medida, d3.medida, ctlOk);
+  V.c4_espesorPose = pose(P.espesor.mismaPose && P.espesorVuelta.mismaPose); V.c4_espesorCamara15 = veredictoCamara(a4.medida, d4.medida, ctlOk, TOLERANCIA_ESPESOR_PX); V.c4_espesorCamaraVuelta = veredictoCamara(a4.medida, v4.medida, ctlOk);
+  V.c5_sincronia = pose(P.sincronia.conPliegueA20 === 'Mixto' && P.sincronia.trasGeneral30 === '+30°');
+  const ev = P.mensajeHerramientas.eventos || []; V.c6_ki39 = pose(P.mensajeHerramientas.recibe.every((x) => x.endsWith(':propio')) && P.mensajeHerramientas.mensajeSigue && ['labels-toggle', 'gesture-help-trigger'].every((id) => ev.filter((e) => e === 'click:' + id).length === 2));
+  V.c8_encuadrar = ctl.encuadrar ? 'APRUEBA' : 'FALLA'; V.c9_consola = pose(R.erroresConsola.length === 0 && R.erroresSeleccion === 0);
+  const todos = Object.values(V).map((x) => (typeof x === 'string' ? x : x.veredicto)); R.veredictoGlobal = todos.includes('FALLA') ? 'FALLA' : todos.includes('NO CONCLUYENTE') ? 'NO CONCLUYENTE' : 'APRUEBA';
+  guardar('estado', R);
+  console.log(JSON.stringify({ lienzo: R.lienzo, veredictos: V, controles: ctl, global: R.veredictoGlobal, shift: [P.shiftClic.baseAntes, P.shiftClic.baseDespues, P.shiftClic.pestanaDespues, P.shiftClic.mensaje], avisoBase: [P.avisoBase.baseAntes, P.avisoBase.baseDespues, P.avisoBase.mensaje], kraftInformativoPx: P.material.cajaConKraftPx, espesorPx: P.espesor.desplazamientoCajaPx, encuadrarPx: P.encuadrar.deltaPx, rejillaMax: a2.medida.maxFueraSilueta, cercaUmbralPct: a2.medida.cercaDelUmbralPct, oyentes: P.oyentes, errores: R.erroresConsola.length, seleccion: R.erroresSeleccion }));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor, etiquetas, estado }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor|etiquetas|estado'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
+// dev.6 · R4 — GLB tras cambiar el material SIN reconstruir, en el panel REAL. Precondición: «preparar --plegado=60» y el GLB de control ya exportados en esta
+// misma sesión (sin recargar). Comprueba que el estado de referencia sigue intacto (una sola construcción desde la recarga, Blanco, ALL = 60, espesor), cambia a
+// Kraft y vuelve a Blanco con clics reales, verifica que nada exportable cambió y exporta por el diálogo nativo. No retoca el estado para forzar la coincidencia:
+// si algo difiere, se detiene SIN exportar. Debe dar el GLB de control (cd799b59…). --sin-glb: solo el ciclo (ensayo de banco).
+export const GLB_CONTROL = 'cd799b59ef81eccd9b344b795f2f14ad9b0041cbb3ff7a54bbbd3202cf019b1f';
+async function material() {
+  const nombre = arg('nombre', 'dev6-sombra-60-tras-material.glb'); const c = await abrir(); const R = { fecha: new Date().toISOString(), nombre, pasos: {} };
+  const leerE = () => c.eval(`(() => ({ vista: EB.$('three-view').style.display, filas: [...document.querySelectorAll('#fold-panel details.all-creases > div:last-child > div input[type=range]')].map((r) => r.value), base: document.querySelector('#fold-panel select').value, general: EB.$('fold-all-value').textContent, barra: EB.$('fold-all').value, todas: EB.todas() ? EB.todas().value : null,
+    espesorVisible: EB.$('thickness-visible').value, espesorReal: EB.$('thickness-input').value, material: EB.$('material-preset').value, pulsado: [...document.querySelectorAll('[data-material]')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.material),
+    arte: EB.$('art-source-pill').textContent, meta: EB.$('fold-meta').textContent, seleccionado: (document.querySelector('#fold-panel .fold-selected-label') || {}).textContent, construcciones: (EB.$('log-area').textContent.match(/^Built \\d+ panel meshes/gm) || []).length }))()`);
+  await c.eval(RASTRO); const ref = await leerE(); R.referencia = ref;
+  const pre = { modelo3d: ref.vista !== 'none', unaConstruccion: ref.construcciones === 1, blanco: ref.material === 'white' && igual(ref.pulsado, ['white']), plegado60: ref.todas === '60' && ref.barra === '60' };
+  R.precondiciones = pre; if (!Object.values(pre).every(Boolean)) { R.veredicto = 'NO EJECUTADO'; R.motivo = 'el estado no es el de «preparar --plegado=60» sin recargar; no se retoca para forzar la coincidencia'; R.erroresConsola = errores(c); await c.close(); guardar('material', R); console.log(JSON.stringify({ veredicto: R.veredicto, precondiciones: pre })); process.exitCode = 1; return R; }
+  await sinMensaje(c); await rastro(c); await seccion(c, 'material');
+  await clicEn(c, '[data-material=kraft]'); await sleep(900); const k = await leerE(); R.pasos.kraft = { estado: k, eventos: await rastro(c), captura: await foto(c, 'material-1-kraft') };
+  await clicEn(c, '[data-material=white]'); await sleep(900); const w = await leerE(); R.pasos.blanco = { estado: w, eventos: await rastro(c), captura: await foto(c, 'material-2-blanco') }; await sinMensaje(c);
+  const exportable = ['filas', 'base', 'general', 'barra', 'todas', 'espesorVisible', 'espesorReal', 'arte', 'meta', 'seleccionado', 'construcciones'];
+  const cambios = exportable.filter((p) => !igual(ref[p], w[p])).concat(exportable.filter((p) => p !== 'construcciones' && !igual(ref[p], k[p])).map((p) => 'kraft:' + p));
+  R.comprobaciones = { kraftAplicado: k.material === 'kraft' && igual(k.pulsado, ['kraft']), blancoRestaurado: w.material === 'white' && igual(w.pulsado, ['white']), sinReconstruir: k.construcciones === ref.construcciones && w.construcciones === ref.construcciones, cambiosExportables: cambios, clicsReales: [R.pasos.kraft.eventos, R.pasos.blanco.eventos].every((l) => (l || []).some((e) => e.startsWith('click:'))) };
+  R.erroresConsola = errores(c); await c.close();
+  const okCiclo = R.comprobaciones.clicsReales && R.comprobaciones.kraftAplicado && R.comprobaciones.blancoRestaurado && R.comprobaciones.sinReconstruir && cambios.length === 0 && R.erroresConsola.length === 0;
+  if (!okCiclo) { R.veredicto = 'FALLA'; R.motivo = 'el ciclo de material cambió algo exportable, reconstruyó o dio errores: no se exporta'; guardar('material', R); console.log(JSON.stringify({ veredicto: R.veredicto, comprobaciones: R.comprobaciones })); process.exitCode = 1; return R; }
+  if (arg('sin-glb')) { R.veredicto = 'CICLO CORRECTO (sin exportar)'; guardar('material', R); console.log(JSON.stringify({ veredicto: R.veredicto, comprobaciones: R.comprobaciones })); return R; }
+  const G = await glb({ nombre }); R.glb = { archivo: G.archivo, estado: G.estado, error: G.error || G.errorEspera || null, iguales: G.iguales };
+  R.veredicto = G.archivo && G.archivo.sha256 === GLB_CONTROL && G.archivo.errores === 0 ? 'APRUEBA' : 'FALLA'; guardar('material', R);
+  console.log(JSON.stringify({ veredicto: R.veredicto, sha256: G.archivo && G.archivo.sha256, esperado: GLB_CONTROL, errores: G.archivo && G.archivo.errores, comprobaciones: R.comprobaciones })); if (R.veredicto !== 'APRUEBA') process.exitCode = 1; return R;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor, etiquetas, estado, material }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor|etiquetas|estado|material'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
