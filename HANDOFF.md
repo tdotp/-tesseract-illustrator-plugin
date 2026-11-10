@@ -1,6 +1,8 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **PUNTO DE RECUPERACIÓN DE LA INTERFAZ (2026-11-09): leer `docs/ui/EBONY_A2_CIERRE.md` (baseline `3.0.1-dev.5` congelado, reservas abiertas e instalación) y el estado en §33. Las etapas B y C y la línea KI-05/KI-06 tienen plan preparado, sin implementar ni autorizar.**
+> **PUNTO DE RECUPERACIÓN PRINCIPAL (2026-11-10): leer primero `docs/HANDOFF_DEV6_H0_DEV7.md`, autocontenido para un chat nuevo (estado verificado, huellas, pruebas, H0, decisiones D1–D5 y cómo retomar la validación CEP de dev.6). dev.6 está validada SOLO en banco; dev.7 no está autorizada.**
+>
+> **(anterior) PUNTO DE RECUPERACIÓN DE LA INTERFAZ (2026-11-09): leer `docs/ui/EBONY_A2_CIERRE.md` (baseline `3.0.1-dev.5` congelado, reservas abiertas e instalación) y el estado en §33. Las etapas B y C y la línea KI-05/KI-06 tienen plan preparado, sin implementar ni autorizar.**
 >
 > **PUNTO PRINCIPAL DE RECUPERACIÓN (2026-11-01): leer primero `docs/release/TESSERACT_V3_MADURACION_ROBUSTEZ.md` (decisión D-0, defectos corregidos, baterías de producto, experimental e histórica, GLB y unidades, validación real, riesgos y rollback) y el estado exacto en §30; después `docs/release/TESSERACT_V3_HANDOFF_AUDITORIA.md` (contexto completo del RC).**
 >
@@ -439,3 +441,18 @@ Autorización del 2026-11-09, registrada en `docs/ui/PLAN_KI05_KI06_ETAPAS_B_C.m
 **Propuesta de `dev.7`:** `docs/fase2/DEV7_PROPUESTA_HUECOS.md`, con las decisiones D7-1…D7-5 pendientes.
 
 **Reservado, sin autorizar:** contrato v1, motor predeterminado, política de base, KI-05 y KI-06 en el producto, `dev.7`, B4, B5, B6 e instalación.
+
+## 35. Handoff de dev.6, H0 y dev.7 (2026-11-10)
+
+Documento autocontenido: `docs/HANDOFF_DEV6_H0_DEV7.md`.
+
+**Estado:**
+- **A2:** completada, aprobada y congelada (baseline dev.5).
+- **dev.6:** implementada y validada en banco; **pendiente de validación CEP real**.
+- **H0:** prototipo aislado completado, no integrado.
+
+**Decisiones de dirección D1–D5 para dev.7:** en `docs/fase2/DEV7_PROPUESTA_HUECOS.md` §2 bis y §2 ter. **No autorizan la implementación.**
+
+**Corrección:** el legacy difiere del experimental en **11 de los 12** casos de H0, no en 7.
+
+**Siguiente tarea recomendada:** la validación CEP de dev.6, previa autorización con fecha.

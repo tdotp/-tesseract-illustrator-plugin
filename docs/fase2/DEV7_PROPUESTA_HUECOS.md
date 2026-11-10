@@ -1,6 +1,6 @@
 # Propuesta técnica de `3.0.1-dev.7`: huecos y ventanas (KI-05 y KI-06)
 
-**Fecha:** 2026-11-09 · **Estado:** **propuesta, sin autorizar ni implementar.**
+**Fecha:** 2026-11-09 · **Estado:** **propuesta, sin autorizar ni implementar.** Las decisiones de dirección D1–D5 del 2026-11-10 están en §2 bis; no autorizan la implementación.
 **Base:** el diagnóstico H0 (`docs/fase2/H0_HUECOS_INFORME.md`) y la `dev.6` en banco.
 
 **Reservado:** todo lo que sigue requiere decisiones que el usuario se reservó el 2026-11-09:
@@ -29,6 +29,33 @@ Que el modelo 3D, el arte y el GLB muestren los huecos reales del troquel sin ca
 | D7-3 | Interpretación de cada tipo | La de H0 §3: se restan `hueco`, `crease` y `mixto` ocupados; uno incoherente no se resta y se diagnostica | **Aprobarla tal cual.** Solo `hueco` es perforación |
 | D7-4 | Etiqueta del panel con una ventana | Centroide, como hoy, o punto interior (polo de inaccesibilidad) | **Punto interior,** solo cuando el centroide cae en un hueco; los demás paneles no se mueven |
 | D7-5 | Base por defecto | Bruta, como hoy, o neta (DP-6) | **Bruta.** No cambia el árbol ni la pose de ningún modelo |
+
+## 2 bis. Decisiones de dirección técnica registradas el 2026-11-10
+
+**No son una autorización para implementar.** Orientan la arquitectura de la siguiente fase y sustituyen a las recomendaciones D7-1…D7-5 de la tabla anterior en lo que difieran. No autorizan cambios en el producto ni la creación de `dev.7`.
+
+| # | Decisión | Contenido | Lo que **no** autoriza |
+|---|---|---|---|
+| **D1** | Motor geométrico | Preferir el **experimental** para obtener y clasificar las regiones interiores. El legacy queda intacto y disponible | Promover el experimental como motor predeterminado |
+| **D2** | Contrato geométrico | Proponer un campo **opcional** `holes` por panel, compatible con `PanelModel v1`. Su especificación explícita va en §2 ter | Implementar el campo o cambiar `PanelModel v1` |
+| **D3** | Interpretación topológica | Un anillo interior puede ser **vacío físico** o una **región ocupada por otro panel**. La superficie del panel contenedor excluye la región interior y, cuando corresponda, el panel interior existe como geometría independiente. No se interpreta automáticamente todo anillo como vacío físico | Restar geometría en el producto |
+| **D4** | Posición de etiquetas | Si el centroide cae dentro de un hueco, usar un **punto interior válido sobre material sólido**, elegido de forma determinista y comprobable | Cambiar `src/scene/labels.js` |
+| **D5** | Base predeterminada | Conservar la selección por **área bruta** para proteger la compatibilidad; la selección por área neta queda como alternativa por evaluar | Cambiar la política de base |
+
+## 2 ter. Especificación propuesta del campo `holes` (D2): sin implementar
+
+| Aspecto | Propuesta |
+|---|---|
+| Ubicación | `panels[i].holes`, opcional. Si falta o está vacío, el panel es exactamente el de `PanelModel v1` |
+| Coordenadas y unidades | Las mismas que `panels[i].vertices`: milímetros del troquel, eje Y hacia arriba, sin centrar ni escalar. La escena aplica el mismo centrado que al contorno exterior |
+| Orientación | Contorno exterior **CCW**, como hoy; cada anillo de `holes` **CW**, como `f2a2.paneles[i].huecos`. Un consumidor que necesite otra orientación la invierte; el contrato no la normaliza en silencio |
+| Forma de cada anillo | `{ tipo: 'hueco' \| 'crease' \| 'mixto', ocupacion: 'vacio' \| 'panel', panelInterior?: índice v1, vertices: Point[] }`. Sin repetir el primer punto al final y con 3 puntos o más |
+| Propietario | El anillo pertenece al panel cuyo índice v1 lo contiene (`panels[i]`). Un anillo no se reparte entre paneles; un hueco cruzado por un pliegue no es un anillo, sino una muesca de los contornos exteriores (H0) |
+| Panel interior | Si `ocupacion` es `'panel'`, `panelInterior` es el índice v1 del panel que ocupa la región, que debe tener su propia malla (D3) |
+| Área bruta y neta | `panels[i].area` sigue siendo la **bruta** (compatibilidad y D5). La neta = bruta − Σ áreas de `holes` y se expone aparte (por ejemplo, `areaNeta`) solo para diagnóstico y métricas |
+| Coherencia | Solo se incluyen anillos con interpretación coherente (H0 §3). Uno incoherente no se incluye y se registra un diagnóstico |
+| Consumidores sin soporte | Ignoran `holes` y obtienen el comportamiento de hoy: malla y GLB sin perforar, idénticos byte a byte a los de v1 |
+| Pruebas mínimas | Sin `holes`, resultado idéntico byte a byte; con `holes`, área de la malla = neta, χ = 2 − 2h, normales correctas y arte sin cubrir el hueco (criterios de H0) |
 
 ## 3. Diseño
 

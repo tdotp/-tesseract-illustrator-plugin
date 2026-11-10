@@ -12,7 +12,7 @@
 
 ## 1. Resultado
 
-1. **El motor experimental ya sabe dónde está cada anillo interior.** En los 12 casos da paneles, área bruta y neta, y anillos interiores con su tipo: `hueco`, `crease` o `mixto`. El legacy falla en 7 de los 12.
+1. **El motor experimental ya sabe dónde está cada anillo interior.** En los 12 casos da paneles, área bruta y neta, y anillos interiores con su tipo: `hueco`, `crease` o `mixto`. El legacy da un resultado distinto en **11 de los 12**; solo coincide en el hueco cruzado por un pliegue, que no tiene anillo interior. *Corrección del 2026-11-10: la primera versión de este informe decía «7 de los 12»; el recuento sobre `evidencia/h0/h0-huecos.json` da 11.*
 2. **Three.js r132 construye bien la geometría perforada con su API estándar:**
    - `Shape.holes` con `ExtrudeGeometry` para el sólido, con sus paredes interiores
    - `ShapeGeometry` para la superficie de arte
