@@ -1,6 +1,6 @@
 # Propuesta técnica de `3.0.1-dev.7`: huecos y ventanas (KI-05 y KI-06)
 
-**Fecha:** 2026-11-09 · **Estado:** **propuesta, sin autorizar ni implementar.** Las decisiones de dirección D1–D5 del 2026-11-10 están en §2 bis; no autorizan la implementación.
+**Fecha:** 2026-11-09 · **Estado (2026-11-11):** **autorizada e implementada en banco** como `3.0.1-dev.7` (`DEV7_CONTRATO_HUECOS.md`, `DEV7_INFORME.md`); el contrato definitivo sustituye a §2 ter. Texto original: Las decisiones de dirección D1–D5 del 2026-11-10 están en §2 bis; no autorizan la implementación.
 **Base:** el diagnóstico H0 (`docs/fase2/H0_HUECOS_INFORME.md`) y la `dev.6` en banco.
 
 **Reservado:** todo lo que sigue requiere decisiones que el usuario se reservó el 2026-11-09:

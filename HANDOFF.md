@@ -490,3 +490,15 @@ Informe: `docs/ui/EBONY_DEV6_VALIDACION_CEP.md`; evidencia CEP real en `docs/ui/
   - R-c: material con artwork en CEP.
 - **dev.7 (geometría perforada) autorizada:** contrato `holes` (7.0), pruebas previas (7.1), mallas (7.2), artwork y GLB (7.3) y etiquetas y selección (7.4), sobre el motor experimental y solo en banco.
 - **Prohibido:** tocar `src/core/legacy/`, cambiar el motor predeterminado, tocar el RC, el original o el validador, sobrescribir goldens históricos, hacer push, merge o deploy, e instalar dev.7.
+
+## 39. 3.0.1-dev.7: geometría perforada, en banco (2026-11-11)
+
+Informe: `docs/fase2/DEV7_INFORME.md` · contrato: `docs/fase2/DEV7_CONTRATO_HUECOS.md` · procedimiento CEP (propuesto, sin ejecutar): `docs/fase2/DEV7_PROCEDIMIENTO_CEP.md`.
+
+- **Contrato `PanelModel v1.1`:** `holes` por panel, con contenido explícito y nivel (islas anidadas, regiones ocupadas por otros paneles y pinzamientos). Solo se produce con `contrato: '1.1'`: sin la opción, v1 exacta, y las pruebas de F2A-2 y F2A-3 no cambian. Solo lo pide el bundle de producto y solo en modo activo (D1).
+- **Escena:** `shapeFromVerts` con anillos, mallas y arte perforados, y etiqueta en `puntoEtiqueta` (D4), todo en `scene/three-utils.js`. El legacy (predeterminado) no cambia: KI-05 y KI-06 preservados.
+- **Commits:** `28b9ad7` (contrato), `0b53fd4` (pruebas en rojo), `9a19bcb` (adaptador), `ba30f91` y `fc9c742` (escena y corrección de arquitectura), `5ad7d29` y `1319d68` (pruebas y huellas), `36e6abf` (referencias y comparativa), `3aa2f68` (GLB sin anillos byte a byte) y la documentación.
+- **Baterías:** producto 168/168, experimental 518/519, Node 660/3/1, navegador 148, histórica sin cambios. Los únicos fallos son los 4 E1 del RC instalado, con su causa comprobada. Banco de dev.7: 7/7.
+- **Huellas nuevas:** producto `main.js` `6dfcd1a4…` y dist `a60a37d8…`. Las de dev.6 y anteriores se conservan. Hay 4 referencias GLB perforadas en `docs/fase2/evidencia/dev7/glb/`.
+- **Nuevo KI-40:** uniones en T de earcut con vértices colineales. Preexistente y sin corregir.
+- **Siguiente:** solicitar la autorización de la validación CEP de dev.7, con la preparación previa de herramientas que describe el procedimiento propuesto. No instalar; no promover el motor experimental.
