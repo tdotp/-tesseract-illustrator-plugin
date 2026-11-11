@@ -1,0 +1,152 @@
+{
+ "huecos-a-0.05-entre-si (uniones en T)": [
+  {
+   "vista": "arriba",
+   "resolucion": 1024,
+   "mmPorPixel": 0.08203,
+   "pixelesDeMaterial": 911968,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 2048,
+   "mmPorPixel": 0.04102,
+   "pixelesDeMaterial": 3669533,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 4096,
+   "mmPorPixel": 0.02051,
+   "pixelesDeMaterial": 14706901,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 1024,
+   "mmPorPixel": 0.08203,
+   "pixelesDeMaterial": 911968,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 2048,
+   "mmPorPixel": 0.04102,
+   "pixelesDeMaterial": 3669533,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 4096,
+   "mmPorPixel": 0.02051,
+   "pixelesDeMaterial": 14706901,
+   "grietas": 0,
+   "muestras": []
+  }
+ ],
+ "control: huecos desalineados (sin uniones en T)": [
+  {
+   "vista": "arriba",
+   "resolucion": 1024,
+   "mmPorPixel": 0.08203,
+   "pixelesDeMaterial": 915017,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 2048,
+   "mmPorPixel": 0.04102,
+   "pixelesDeMaterial": 3681490,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 4096,
+   "mmPorPixel": 0.02051,
+   "pixelesDeMaterial": 14754238,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 1024,
+   "mmPorPixel": 0.08203,
+   "pixelesDeMaterial": 915017,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 2048,
+   "mmPorPixel": 0.04102,
+   "pixelesDeMaterial": 3681490,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 4096,
+   "mmPorPixel": 0.02051,
+   "pixelesDeMaterial": 14754238,
+   "grietas": 0,
+   "muestras": []
+  }
+ ],
+ "caja-botanica real (Illustrator, uniones en T sin huecos)": [
+  {
+   "vista": "arriba",
+   "resolucion": 1024,
+   "mmPorPixel": 0.22217,
+   "pixelesDeMaterial": 538949,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 2048,
+   "mmPorPixel": 0.11108,
+   "pixelesDeMaterial": 2190196,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "arriba",
+   "resolucion": 4096,
+   "mmPorPixel": 0.05554,
+   "pixelesDeMaterial": 8830078,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 1024,
+   "mmPorPixel": 0.22217,
+   "pixelesDeMaterial": 538949,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 2048,
+   "mmPorPixel": 0.11108,
+   "pixelesDeMaterial": 2190196,
+   "grietas": 0,
+   "muestras": []
+  },
+  {
+   "vista": "abajo",
+   "resolucion": 4096,
+   "mmPorPixel": 0.05554,
+   "pixelesDeMaterial": 8830078,
+   "grietas": 0,
+   "muestras": []
+  }
+ ]
+}

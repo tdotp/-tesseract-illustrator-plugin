@@ -1,0 +1,1809 @@
+[
+ {
+  "caso": "rejilla 3×3",
+  "motor": "legacy",
+  "paneles": 9,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 108
+  },
+  "detalle": []
+ },
+ {
+  "caso": "rejilla 3×3",
+  "motor": "experimental-v1.1",
+  "paneles": 9,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 108
+  },
+  "detalle": []
+ },
+ {
+  "caso": "caja-botanica real (Illustrator)",
+  "motor": "legacy",
+  "paneles": 11,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 6,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 2,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 236
+  },
+  "detalle": [
+   {
+    "panel": 6,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 6,
+    "repetidasDet": [
+     {
+      "lugar": "cara-inferior",
+      "a": [
+       -44.391,
+       103.807,
+       0
+      ],
+      "b": [
+       -83.388,
+       103.803,
+       0
+      ]
+     },
+     {
+      "lugar": "cara-inferior",
+      "a": [
+       -83.388,
+       103.803,
+       0
+      ],
+      "b": [
+       -44.391,
+       103.807,
+       0
+      ]
+     },
+     {
+      "lugar": "cara-superior",
+      "a": [
+       -83.388,
+       103.803,
+       0.25
+      ],
+      "b": [
+       -44.391,
+       103.807,
+       0.25
+      ]
+     },
+     {
+      "lugar": "cara-superior",
+      "a": [
+       -44.391,
+       103.807,
+       0.25
+      ],
+      "b": [
+       -83.388,
+       103.803,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       -44.391,
+       103.807,
+       0
+      ],
+      "b": [
+       -44.391,
+       103.807,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       -44.391,
+       103.807,
+       0.25
+      ],
+      "b": [
+       -44.391,
+       103.807,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 2,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": [
+     {
+      "area": 4.87,
+      "alturaMin": 0.25,
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "centro": [
+       -70.389,
+       103.804,
+       0.083
+      ]
+     },
+     {
+      "area": 4.87,
+      "alturaMin": 0.25,
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "centro": [
+       -57.39,
+       103.805,
+       0.167
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "caja-botanica real (Illustrator)",
+  "motor": "experimental-v1.1",
+  "paneles": 13,
+  "noEstancos": 1,
+  "soloUnionesEnT": true,
+  "aristasEnT": 6,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 6,
+  "normalesMal": 0,
+  "astillas": 20,
+  "dondeT": {
+   "cara-inferior": 3,
+   "cara-superior": 3
+  },
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 310
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 0,
+    "vertices": 7,
+    "aristasEnT": 6,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 2,
+    "dondeT": {
+     "cara-inferior": 3,
+     "cara-superior": 3
+    },
+    "estanca": false,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 2,
+    "anillos": 0,
+    "vertices": 6,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 2,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 4,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 8,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 6,
+    "anillos": 0,
+    "vertices": 10,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 4,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 4,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 10,
+    "anillos": 0,
+    "vertices": 12,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 2,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 11,
+    "anillos": 0,
+    "vertices": 7,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 4,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "caja-botanica real (histórica)",
+  "motor": "legacy",
+  "paneles": 11,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 208
+  },
+  "detalle": []
+ },
+ {
+  "caso": "caja-botanica real (histórica)",
+  "motor": "experimental-v1.1",
+  "paneles": 13,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 10,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 288
+  },
+  "detalle": [
+   {
+    "panel": 1,
+    "anillos": 0,
+    "vertices": 5,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 4,
+    "normalesMalDet": []
+   },
+   {
+    "panel": 10,
+    "anillos": 0,
+    "vertices": 14,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": true,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 6,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "hueco-centrado",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 32
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-centrado",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-descentrado",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-descentrado",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "varios-huecos",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "varios-huecos",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 84
+  },
+  "detalle": []
+ },
+ {
+  "caso": "anidados",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 32
+  },
+  "detalle": []
+ },
+ {
+  "caso": "anidados",
+  "motor": "experimental-v1.1",
+  "paneles": 3,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 76
+  },
+  "detalle": []
+ },
+ {
+  "caso": "borde-0.3",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "borde-0.3",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "borde-0.6",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "borde-0.6",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "pliegue-0.3",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 48
+  },
+  "detalle": []
+ },
+ {
+  "caso": "pliegue-0.3",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "cruzado-por-pliegue",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 56
+  },
+  "detalle": []
+ },
+ {
+  "caso": "cruzado-por-pliegue",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 56
+  },
+  "detalle": []
+ },
+ {
+  "caso": "contorno-de-pliegues",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "contorno-de-pliegues",
+  "motor": "experimental-v1.1",
+  "paneles": 3,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 56
+  },
+  "detalle": []
+ },
+ {
+  "caso": "solapa-mixto",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "solapa-mixto",
+  "motor": "experimental-v1.1",
+  "paneles": 3,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 56
+  },
+  "detalle": []
+ },
+ {
+  "caso": "real-caja-simple (N0-B)",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "real-caja-simple (N0-B)",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "real-compuesto",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "real-compuesto",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "triple-anidado",
+  "motor": "legacy",
+  "paneles": 3,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 4,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 4,
+  "astillas": 2,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 60
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 0,
+    "vertices": 12,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 4,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       3.6,
+       38.095,
+       0
+      ],
+      "b": [
+       3.6,
+       38.095,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       3.6,
+       38.095,
+       0.25
+      ],
+      "b": [
+       3.6,
+       38.095,
+       0
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       3.6,
+       -38.095,
+       0
+      ],
+      "b": [
+       3.6,
+       -38.095,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       3.6,
+       -38.095,
+       0.25
+      ],
+      "b": [
+       3.6,
+       -38.095,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 4,
+    "paredesSinArista": 0,
+    "astillas": 2,
+    "normalesMalDet": [
+     {
+      "area": 0.238,
+      "alturaMin": 0.248,
+      "normal": [
+       -1,
+       0,
+       0
+      ],
+      "centro": [
+       3.6,
+       39.365,
+       0.083
+      ]
+     },
+     {
+      "area": 0.238,
+      "alturaMin": 0.248,
+      "normal": [
+       -1,
+       0,
+       0
+      ],
+      "centro": [
+       3.6,
+       38.73,
+       0.167
+      ]
+     },
+     {
+      "area": 0.238,
+      "alturaMin": 0.248,
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "centro": [
+       3.6,
+       -39.365,
+       0.083
+      ]
+     },
+     {
+      "area": 0.238,
+      "alturaMin": 0.248,
+      "normal": [
+       1,
+       0,
+       0
+      ],
+      "centro": [
+       3.6,
+       -38.73,
+       0.167
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "caso": "triple-anidado",
+  "motor": "experimental-v1.1",
+  "paneles": 4,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 88
+  },
+  "detalle": []
+ },
+ {
+  "caso": "dos-islas",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 32
+  },
+  "detalle": []
+ },
+ {
+  "caso": "dos-islas",
+  "motor": "experimental-v1.1",
+  "paneles": 4,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 68
+  },
+  "detalle": []
+ },
+ {
+  "caso": "isla-toca-hueco",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 32
+  },
+  "detalle": []
+ },
+ {
+  "caso": "isla-toca-hueco",
+  "motor": "experimental-v1.1",
+  "paneles": 3,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 64
+  },
+  "detalle": []
+ },
+ {
+  "caso": "huecos-tocan-vertice",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "huecos-tocan-vertice",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 2,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 60
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 2,
+    "vertices": 4,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 2,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       15,
+       -20,
+       0
+      ],
+      "b": [
+       15,
+       -20,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       15,
+       -20,
+       0.25
+      ],
+      "b": [
+       15,
+       -20,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "huecos-comparten-arista",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "huecos-comparten-arista",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 52
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-a-0.05",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-a-0.05",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-a-0.01",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-a-0.01",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": []
+ },
+ {
+  "caso": "huecos-a-0.05-entre-si",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 24
+  },
+  "detalle": []
+ },
+ {
+  "caso": "huecos-a-0.05-entre-si",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": true,
+  "aristasEnT": 8,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {
+   "cara-inferior": 4,
+   "cara-superior": 4
+  },
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 60
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 2,
+    "vertices": 4,
+    "aristasEnT": 8,
+    "aristasAbiertas": 0,
+    "repetidas": 0,
+    "repetidasDet": [],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {
+     "cara-inferior": 4,
+     "cara-superior": 4
+    },
+    "estanca": false,
+    "estancaSalvoT": true,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "rombo-toca-contorno",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 2,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": [
+   {
+    "panel": 1,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 2,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       27.692,
+       0,
+       0.25
+      ],
+      "b": [
+       27.692,
+       0,
+       0
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       27.692,
+       0,
+       0
+      ],
+      "b": [
+       27.692,
+       0,
+       0.25
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "rombo-toca-contorno",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 2,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 44
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 2,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       27.692,
+       0,
+       0
+      ],
+      "b": [
+       27.692,
+       0,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       27.692,
+       0,
+       0.25
+      ],
+      "b": [
+       27.692,
+       0,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "comparte-arista-con-contorno",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "comparte-arista-con-contorno",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 0,
+  "soloUnionesEnT": true,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 0,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 40
+  },
+  "detalle": []
+ },
+ {
+  "caso": "hueco-toca-pliegue-en-vertice",
+  "motor": "legacy",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 2,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 48
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 2,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       -2.857,
+       0,
+       0
+      ],
+      "b": [
+       -2.857,
+       0,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       -2.857,
+       0,
+       0.25
+      ],
+      "b": [
+       -2.857,
+       0,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ },
+ {
+  "caso": "hueco-toca-pliegue-en-vertice",
+  "motor": "experimental-v1.1",
+  "paneles": 2,
+  "noEstancos": 1,
+  "soloUnionesEnT": false,
+  "aristasEnT": 0,
+  "aristasAbiertas": 0,
+  "repetidas": 2,
+  "triangulosDuplicados": 0,
+  "degenerados": 0,
+  "normalesMal": 0,
+  "astillas": 0,
+  "dondeT": {},
+  "plegado60Rigido": true,
+  "glb": {
+   "errores": [],
+   "degenerados": 0,
+   "triangulos": 48
+  },
+  "detalle": [
+   {
+    "panel": 0,
+    "anillos": 0,
+    "vertices": 9,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "repetidas": 2,
+    "repetidasDet": [
+     {
+      "lugar": "pared",
+      "a": [
+       -2.857,
+       0,
+       0
+      ],
+      "b": [
+       -2.857,
+       0,
+       0.25
+      ]
+     },
+     {
+      "lugar": "pared",
+      "a": [
+       -2.857,
+       0,
+       0.25
+      ],
+      "b": [
+       -2.857,
+       0,
+       0
+      ]
+     }
+    ],
+    "triangulosDuplicados": 0,
+    "degenerados": 0,
+    "dondeT": {},
+    "estanca": false,
+    "estancaSalvoT": false,
+    "normalesMal": 0,
+    "paredesSinArista": 0,
+    "astillas": 0,
+    "normalesMalDet": []
+   }
+  ]
+ }
+]

@@ -165,7 +165,7 @@ Datos completos en `docs/fase2/evidencia/dev7/comparativa-h0.json`. Producto = m
 | # | Riesgo | Situación | Mitigación o siguiente paso |
 |---|---|---|---|
 | R7-1 | Solo el motor experimental produce huecos; con el legacy (predeterminado), KI-05 y KI-06 siguen | Por decisión D1 | La promoción del motor es otra decisión, no autorizada. El aviso en Diagnóstico queda pendiente |
-| R7-2 | Uniones en T de earcut con vértices colineales (KI-40) | Preexistente (legacy, caja botánica real); dev.7 lo hereda con aristas de huecos colineales | Área, normales y GLB correctos. La corrección cambiaría los GLB sin huecos: fuera de dev.7 |
+| R7-2 | Uniones en T de earcut con vértices colineales (KI-40) | Preexistente en el motor experimental (RC, caja botánica real); dev.7 lo hereda con aristas de huecos colineales. *Corrección del 2026-11-11: no está en el legacy, que tiene otro defecto, KI-41.* Caracterización: `DEV7_KI40_INFORME.md` | Sin bordes abiertos ni grietas en banco y con GLB conforme. La corrección cambiaría los GLB sin huecos: versión posterior; reserva para promover el motor |
 | R7-3 | Pinzamientos (contorno o anillos que se tocan en un vértice): arista no-variedad en la línea de pinzamiento | Geometría correcta de un contacto puntual; probado | Ninguna; declarado en las pruebas |
 | R7-4 | Sin validación CEP real ni Chromium 99 auténtico | El banco es Chrome headless | Procedimiento propuesto: `DEV7_PROCEDIMIENTO_CEP.md` |
 | R7-5 | Rendimiento con muchos huecos o con curvas (KI-07, KI-08) no medido | Fuera de alcance de dev.7 | Medir en una fase posterior |
