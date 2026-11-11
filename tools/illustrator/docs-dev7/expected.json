@@ -1,0 +1,252 @@
+{
+ "_nota": "Documentos desechables de dev.7 (generados por make-docs-dev7.mjs). Mismas convenciones que docs-prueba: 1 px = 1 pt, <g id> = capa.",
+ "docs": {
+  "N0-H": {
+   "archivo": "N0-H_ventana_centrada.svg",
+   "desc": "KI-05: troquel 80×80 mm con un pliegue en x = 60 y una ventana de 20×40 mm centrada en el panel derecho (su centroide cae dentro de la ventana). Capas Cuts y Creases; sin arte.",
+   "esLayers": [
+    "Cuts",
+    "Creases"
+   ],
+   "maxGroupDepth": {
+    "Cuts": 0,
+    "Creases": 0
+   },
+   "cutLayer": "Cuts",
+   "creaseLayer": "Creases",
+   "extractError": null,
+   "extractExpect": null,
+   "artboardMm": [
+    120,
+    120
+   ],
+   "art": null,
+   "dieline": {
+    "version": "1.0",
+    "units": "mm",
+    "thickness_mm": 0.25,
+    "outerBoundary": {
+     "closed": true,
+     "points": [
+      {
+       "anchor": {
+        "x": 20,
+        "y": 20
+       },
+       "left": {
+        "x": 20,
+        "y": 20
+       },
+       "right": {
+        "x": 20,
+        "y": 20
+       }
+      },
+      {
+       "anchor": {
+        "x": 100,
+        "y": 20
+       },
+       "left": {
+        "x": 100,
+        "y": 20
+       },
+       "right": {
+        "x": 100,
+        "y": 20
+       }
+      },
+      {
+       "anchor": {
+        "x": 100,
+        "y": 100
+       },
+       "left": {
+        "x": 100,
+        "y": 100
+       },
+       "right": {
+        "x": 100,
+        "y": 100
+       }
+      },
+      {
+       "anchor": {
+        "x": 20,
+        "y": 100
+       },
+       "left": {
+        "x": 20,
+        "y": 100
+       },
+       "right": {
+        "x": 20,
+        "y": 100
+       }
+      }
+     ]
+    },
+    "holes": [
+     {
+      "closed": true,
+      "points": [
+       {
+        "anchor": {
+         "x": 70,
+         "y": 40
+        },
+        "left": {
+         "x": 70,
+         "y": 40
+        },
+        "right": {
+         "x": 70,
+         "y": 40
+        }
+       },
+       {
+        "anchor": {
+         "x": 90,
+         "y": 40
+        },
+        "left": {
+         "x": 90,
+         "y": 40
+        },
+        "right": {
+         "x": 90,
+         "y": 40
+        }
+       },
+       {
+        "anchor": {
+         "x": 90,
+         "y": 80
+        },
+        "left": {
+         "x": 90,
+         "y": 80
+        },
+        "right": {
+         "x": 90,
+         "y": 80
+        }
+       },
+       {
+        "anchor": {
+         "x": 70,
+         "y": 80
+        },
+        "left": {
+         "x": 70,
+         "y": 80
+        },
+        "right": {
+         "x": 70,
+         "y": 80
+        }
+       }
+      ]
+     }
+    ],
+    "cutLines": [],
+    "creases": [
+     {
+      "closed": false,
+      "points": [
+       {
+        "anchor": {
+         "x": 60,
+         "y": 20
+        },
+        "left": {
+         "x": 60,
+         "y": 20
+        },
+        "right": {
+         "x": 60,
+         "y": 20
+        }
+       },
+       {
+        "anchor": {
+         "x": 60,
+         "y": 100
+        },
+        "left": {
+         "x": 60,
+         "y": 100
+        },
+        "right": {
+         "x": 60,
+         "y": 100
+        }
+       }
+      ]
+     }
+    ],
+    "meta": {
+     "synthetic": true,
+     "documento": "N0-H"
+    }
+   },
+   "esperado": {
+    "experimental": {
+     "paneles": 2,
+     "panelPerforado": 0,
+     "bruta": [
+      3200,
+      3200
+     ],
+     "neta": [
+      2400,
+      3200
+     ],
+     "anillos": [
+      {
+       "id": "P0.H0",
+       "tipo": "hueco",
+       "area": 800,
+       "contenido": {
+        "paneles": [],
+        "vacio": 800
+       },
+       "nivel": 1
+      }
+     ],
+     "centroideP0": {
+      "x": 80,
+      "y": 60
+     },
+     "centroideEnVentana": true,
+     "etiquetaP0": {
+      "x": 69.99421296296296,
+      "y": 89.98842592592592
+     },
+     "holguraEtiquetaMinMm": 9.9,
+     "baseDefecto": 1,
+     "seleccion": {
+      "ventana": {
+       "x": 80,
+       "y": 60,
+       "elige": null
+      },
+      "materialP0": {
+       "x": 65,
+       "y": 60,
+       "elige": 0
+      }
+     }
+    },
+    "legacy": {
+     "paneles": 2,
+     "areas": [
+      6400,
+      3200
+     ],
+     "nota": "KI-05: el panel con la ventana se pierde y la cara exterior (6400 mm²) se cuela como panel; KI-06: sin perforación"
+    }
+   }
+  }
+ }
+}

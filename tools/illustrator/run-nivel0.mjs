@@ -12,6 +12,9 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); const STAGE = '/tmp/Tesseract_Nivel0_run'; const OUT = '/tmp/Tesseract_Nivel0'; const RES = path.join(ROOT, 'tests/results/nivel0-real');
 const SCRIPTS = { survey: 'tesseract_doc_survey.jsx', extract: 'tesseract_extract_check.jsx', art: 'tesseract_art_check.jsx', prep: 'tesseract_prep_doc.jsx' };
 const DOCS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/illustrator/docs-prueba/expected.json'), 'utf8')).docs;
+// dev.7: documentos desechables propios (N0-H), SOLO para a4-open / a4-close; las ejecuciones del Nivel 0 (minimal, rest) siguen con su conjunto exacto.
+const DOCS_DEV7 = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/illustrator/docs-dev7/expected.json'), 'utf8')).docs; const DIR_DOC = (id) => (DOCS_DEV7[id] ? 'tools/illustrator/docs-dev7' : 'tools/illustrator/docs-prueba');
+for (const [id, d] of Object.entries(DOCS_DEV7)) if (!DOCS[id]) DOCS[id] = d;
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); const log = []; const note = (o) => { log.push({ t: new Date().toISOString(), ...o }); fs.mkdirSync(RES, { recursive: true }); fs.writeFileSync(path.join(RES, `run-log-${process.argv[2] || 'preflight'}.json`), JSON.stringify(log, null, 1)); console.log(' ', JSON.stringify(o).slice(0, 300)); };
 class Anomaly extends Error {}
 
@@ -29,7 +32,7 @@ const aiJson = (body, t) => { const r = ai(body, t); try { return JSON.parse(r);
 function stage() { // copias en /tmp con verificación de huellas
   fs.rmSync(STAGE, { recursive: true, force: true }); fs.mkdirSync(path.join(STAGE, 'scripts'), { recursive: true }); fs.mkdirSync(path.join(STAGE, 'docs'), { recursive: true }); const hashes = {};
   for (const f of Object.values(SCRIPTS)) { const src = path.join(ROOT, 'tools/illustrator', f), dst = path.join(STAGE, 'scripts', f); fs.copyFileSync(src, dst); if (sha(src) !== sha(dst)) throw new Anomaly('copia distinta: ' + f); hashes[f] = sha(src); }
-  for (const d of Object.values(DOCS)) { const src = path.join(ROOT, 'tools/illustrator/docs-prueba', d.archivo), dst = path.join(STAGE, 'docs', d.archivo); fs.copyFileSync(src, dst); if (sha(src) !== sha(dst)) throw new Anomaly('copia distinta: ' + d.archivo); hashes[d.archivo] = sha(src); }
+  for (const [id, d] of Object.entries(DOCS)) { const src = path.join(ROOT, DIR_DOC(id), d.archivo), dst = path.join(STAGE, 'docs', d.archivo); fs.copyFileSync(src, dst); if (sha(src) !== sha(dst)) throw new Anomaly('copia distinta: ' + d.archivo); hashes[d.archivo] = sha(src); }
   note({ paso: 'staging', carpeta: STAGE, sha256: hashes }); return hashes; }
 
 const snapshot = () => aiJson('ser(snap());');
