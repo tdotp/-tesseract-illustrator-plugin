@@ -502,3 +502,21 @@ Informe: `docs/fase2/DEV7_INFORME.md` · contrato: `docs/fase2/DEV7_CONTRATO_HUE
 - **Huellas nuevas:** producto `main.js` `6dfcd1a4…` y dist `a60a37d8…`. Las de dev.6 y anteriores se conservan. Hay 4 referencias GLB perforadas en `docs/fase2/evidencia/dev7/glb/`.
 - **Nuevo KI-40:** uniones en T de earcut con vértices colineales. Preexistente y sin corregir.
 - **Siguiente:** solicitar la autorización de la validación CEP de dev.7, con la preparación previa de herramientas que describe el procedimiento propuesto. No instalar; no promover el motor experimental.
+
+## 40. dev.7: candidata de banco y preparación CEP (2026-11-11)
+
+El usuario aprobó `3.0.1-dev.7` como **candidata de banco**, pendiente de Illustrator real. No autorizó instalar ni promover el motor experimental.
+
+- **Candidata congelada:** un clon limpio de `f130fc8` reproduce el producto (`6dfcd1a4…`) y el build normal (`a60a37d8…`). Las 4 referencias GLB perforadas verifican. Las huellas de dev.6 y anteriores no cambian.
+- **KI-40** (`docs/fase2/DEV7_KI40_INFORME.md`):
+  - Las uniones en T solo están en las caras, nunca en paredes de anillos. Ningún borde abierto, ningún triángulo duplicado ni normales invertidas. Plegado rígido. 0 grietas de rasterizado en banco. GLB conforme.
+  - Un caso de dev.7; ya estaba en el motor experimental del RC.
+  - **Corrección:** el legacy no tenía uniones en T, sino otro defecto, **KI-41** (paredes duplicadas y enfrentadas).
+  - No bloquea la validación CEP; es una reserva para la promoción del motor. Dimension y Khronos: no verificado.
+- **N0-H:** documento desechable reproducible (KI-05), en un conjunto aparte del Nivel 0 (`tools/illustrator/docs-dev7*`), con el resultado esperado recalculado por prueba.
+- **Herramientas:**
+  - Scripts `cep-dev7-*` derivados de los de dev.6, sin cambiar estos. Ensayos: 26/26 de rechazos y 12/12 de baterías simuladas.
+  - Conductor: `huecos`, `glb-huecos` y `preparar --activo`. Ensayado en banco con N0-H y N0-B: APRUEBA.
+  - Analizador de GLB `tools/a4/glb-huecos.mjs`.
+- **Procedimiento:** `docs/fase2/DEV7_PROCEDIMIENTO_CEP.md`, revisión 2, con la matriz A–G, la secuencia abortable y el rollback.
+- **Siguiente:** autorización independiente, con fecha, para la instalación temporal y la validación CEP real.

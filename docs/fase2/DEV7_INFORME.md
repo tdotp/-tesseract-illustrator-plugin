@@ -1,7 +1,7 @@
 # dev.7: geometría perforada (`3.0.1-dev.7`), validada en banco
 
 **Fecha:** 2026-11-11 · **Autorización:** 2026-11-11 (cierre de dev.6 e inicio de dev.7).
-**Estado:** implementada y comprobada **en banco**. **No instalada en Illustrator** y **sin validar en CEP real**.
+**Estado:** implementada y comprobada **en banco**; **aprobada como candidata de banco** el 2026-11-11, pendiente de validación en Illustrator real. **No instalada** y **sin validar en CEP real**. Preparación CEP: `DEV7_PROCEDIMIENTO_CEP.md` (revisión 2); KI-40: `DEV7_KI40_INFORME.md`.
 **Base:** `docs/fase2/DEV7_CONTRATO_HUECOS.md` (contrato v1.1), H0 (`H0_HUECOS_INFORME.md`) y las decisiones D1–D5.
 
 ## 1. Resultado
