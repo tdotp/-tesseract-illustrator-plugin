@@ -6,7 +6,7 @@
 **Entorno:** Illustrator 30.8.2, CEP 12.1.1, Chromium 99.0.4844.84, three.js r132, macOS, escala 1,25, panel flotante.
 **Evidencia:** `docs/ui/evidencia/dev6-cep/`. Todo es **CEP real**, salvo lo marcado como banco.
 
-**Veredicto: APROBADA CON RESERVAS.**
+**Veredicto: APROBADA CON RESERVAS.** · **Cierre:** el usuario cerró dev.6 el 2026-11-11 (`EBONY_DEV6_CIERRE.md`).
 - Los 11 puntos obligatorios del procedimiento aprueban en Illustrator real, ninguno como no concluyente.
 - El RC está restaurado y confirmado en memoria.
 - Las reservas no son fallos, sino límites de evidencia (§9): en CEP no se pueden medir los recursos GPU ni el GLB a 1,50 mm, que quedan con evidencia de banco.

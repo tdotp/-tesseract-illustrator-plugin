@@ -480,3 +480,13 @@ Informe: `docs/ui/EBONY_DEV6_VALIDACION_CEP.md`; evidencia CEP real en `docs/ui/
 - **Estado final:** RC restaurado y confirmado en memoria (`b36f3d89…`); original y validador intactos; respaldo en `.scratch/ebony/cep-rollback-dev6`.
 - **Veredicto: APROBADA CON RESERVAS de evidencia.** En CEP no se pudieron medir los recursos GPU ni el GLB a 1,50 mm (evidencia de banco), y N0-A no tiene artwork. Incidencias de herramienta, sin efecto en el producto, en §9 del informe.
 - **Siguiente:** el usuario decide el cierre oficial de dev.6. dev.7, B4–B6 y D–G siguen sin autorizar.
+
+## 38. dev.6 CERRADA; dev.7 autorizada (2026-11-11)
+
+- **Cierre:** el usuario cerró `3.0.1-dev.6`, aprobada con reservas documentadas (`docs/ui/EBONY_DEV6_CIERRE.md`). Se conservan el bundle `d8bcceb9…`, el GLB `cd799b59…`, la validación CEP (`4d7ebe9`) y su evidencia (`7da9ab4`).
+- **Reservas de cobertura abiertas** (no son defectos ni bloqueos):
+  - R-a: recursos GPU en CEP.
+  - R-b: GLB a 1,50 mm en CEP.
+  - R-c: material con artwork en CEP.
+- **dev.7 (geometría perforada) autorizada:** contrato `holes` (7.0), pruebas previas (7.1), mallas (7.2), artwork y GLB (7.3) y etiquetas y selección (7.4), sobre el motor experimental y solo en banco.
+- **Prohibido:** tocar `src/core/legacy/`, cambiar el motor predeterminado, tocar el RC, el original o el validador, sobrescribir goldens históricos, hacer push, merge o deploy, e instalar dev.7.
