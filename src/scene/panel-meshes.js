@@ -55,7 +55,7 @@ export function createPanelMeshes(S, deps){
     /* Create mesh for each panel */
     panels.forEach(function(panel,pi){
       var centered=panel.vertices.map(function(v){return{x:v.x-cx,y:v.y-cy};});
-      /* 3.0.1-dev.7: regiones interiores del contrato v1.1 (solo el motor experimental las produce); se centran como el contorno exterior */
+      /* 3.0.1-dev.7: regiones interiores del contrato PanelModel v1.1 (`holes`); se centran como el contorno exterior */
       var centeredHoles=(panel.holes||[]).map(function(h){ return h.vertices.map(function(v){return{x:v.x-cx,y:v.y-cy};}); });
       var shape=shapeFromVerts(centered, centeredHoles);
       if(!shape) return;
