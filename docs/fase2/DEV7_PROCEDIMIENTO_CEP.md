@@ -1,6 +1,6 @@
 # dev.7: procedimiento de validación en Illustrator CEP
 
-**Estado:** revisión 2 (2026-11-11). **Preparado y ensayado, sin ejecutar.** El RC sigue instalado (`b36f3d89…`). La validación necesita una autorización **independiente**, con fecha.
+**Estado:** revisión 2 (2026-11-11), **ejecutada el 2026-11-11**: resultado en [`DEV7_VALIDACION_CEP.md`](DEV7_VALIDACION_CEP.md) (F2 en FALLA; dev.7 no aprobada). El RC está restaurado (`b36f3d89…`).
 **Candidata:** `3.0.1-dev.7`, **aprobada como candidata de banco** el 2026-11-11.
 **Base:** el procedimiento de dev.6 (revisión 2, ejecutado y aprobado el 2026-11-10), con las mismas garantías.
 

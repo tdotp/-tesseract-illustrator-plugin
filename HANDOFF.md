@@ -1,6 +1,8 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **PUNTO DE RECUPERACIÓN PRINCIPAL (2026-11-11): leer primero [`docs/HANDOFF_DEV7_PRE_CEP.md`](docs/HANDOFF_DEV7_PRE_CEP.md), autocontenido (dev.7 candidata de banco, validación CEP preparada y NO autorizada; huellas, scripts locales, rollback y preflight). Estado en §41.**
+> **ESTADO MÁS RECIENTE (2026-11-11): validación CEP real de dev.7 EJECUTADA; dev.7 NO aprobada, pendiente de la resolución de F2; RC restaurado. Ver §42 y [`docs/fase2/DEV7_VALIDACION_CEP.md`](docs/fase2/DEV7_VALIDACION_CEP.md). El punto de recuperación autocontenido sigue siendo [`docs/HANDOFF_DEV7_PRE_CEP.md`](docs/HANDOFF_DEV7_PRE_CEP.md) (contexto, huellas, scripts, rollback).**
+>
+> **(anterior) PUNTO DE RECUPERACIÓN PRINCIPAL (2026-11-11): leer primero [`docs/HANDOFF_DEV7_PRE_CEP.md`](docs/HANDOFF_DEV7_PRE_CEP.md), autocontenido (dev.7 candidata de banco, validación CEP preparada y NO autorizada; huellas, scripts locales, rollback y preflight). Estado en §41.**
 >
 > **(anterior) PUNTO DE RECUPERACIÓN (2026-11-10): leer primero `docs/HANDOFF_DEV6_H0_DEV7.md`, autocontenido para un chat nuevo (estado verificado, huellas, pruebas, H0, decisiones D1–D5 y cómo retomar la validación CEP de dev.6). dev.6 está validada SOLO en banco; dev.7 no está autorizada.**
 >
@@ -526,3 +528,15 @@ El usuario aprobó `3.0.1-dev.7` como **candidata de banco**, pendiente de Illus
 ## 41. Handoff antes de la validación CEP de dev.7 (2026-11-11)
 
 Nuevo punto de recuperación: [`docs/HANDOFF_DEV7_PRE_CEP.md`](docs/HANDOFF_DEV7_PRE_CEP.md). Verificado: `main` @ `d17f128`, árbol limpio, sin remotos; huellas de dev.7 `6dfcd1a4…` y `a60a37d8…`; RC `ecf2b3d4…` en el slot; original y validador intactos; 9 scripts locales con sus huellas; sin `cep-rollback-dev7`. Illustrator estaba abierto por el usuario al cerrar la sesión; no se tocó nada. **Siguiente:** autorización fechada para la validación CEP real de dev.7.
+
+## 42. Validación CEP real de dev.7: ejecutada; dev.7 NO aprobada, pendiente de F2 (2026-11-11)
+
+Informe: [`docs/fase2/DEV7_VALIDACION_CEP.md`](docs/fase2/DEV7_VALIDACION_CEP.md) · evidencia: `docs/fase2/evidencia/dev7-cep/`.
+
+- **Autorización** fechada del usuario (2026-11-11) y **excepción controlada** limitada a F2. Instalación temporal desde `cep-dev7-paso1.sh` con respaldo nuevo `cep-rollback-dev7`; dev.7 en memoria `6dfcd1a4…`.
+- **A. F2: FALLA** de la comparación binaria: GLB activo de N0-A `a41b81d2…` ≠ `e873a319…`. Mismo tamaño y JSON; 60 componentes de `mesh_6.NORMAL` difieren en el último bit de float32 (ángulo máx. 0,0098°, 0 NaN, normales unitarias, geometría idéntica). Hipótesis no demostrada: precisión numérica entre Chromium 99 de CEP y el banco. Sombra `cd799b59…` byte a byte.
+- **B. KI-05 y KI-06 en Illustrator real: aprueban.** N0-H 9/9 y GLB 2400 + 3200 mm²; N0-B con arte 10/10 y GLB 2900 + 3000 mm²; estancos, 0 uniones en T. Plegado, base, selección, material, espesor, reconstrucciones, fallback, regresión de dev.6 (13/13) y ventanas flotantes, correctos.
+- **C. Pendiente:** resolución formal de F2; F3 sobre los GLB de N0-A NO CONCLUYENTE (bordes abiertos en las tiras `foldBridge*`, idénticos a las referencias de banco; fuera del alcance del analizador); confirmación visual del usuario de B2 y D1; observaciones O-1 (base por defecto P0 en N0-H real), O-2 (automatización del diálogo frágil, espacio inicial en el nombre), O-3, O-4.
+- **Cierre:** dev.7 retirada; baterías con el slot vacío `ESTADO GLOBAL: CORRECTO` (producto 177/177, experimental 521/521); RC restaurado desde `cep-rollback-dev7` (`ecf2b3d4…`, `b36f3d89…`, `drwx------`) y confirmado en memoria; original y validador intactos; 5 respaldos idénticos.
+- **Sin cambios** de producto, legacy, herramientas ni goldens. Experimental no promovido. Sin push, merge ni deploy.
+- **Siguiente:** decisión del usuario sobre F2 y F3-N0A. No abrir fases nuevas sin autorización.
