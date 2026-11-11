@@ -1,0 +1,29 @@
+{
+ "fecha": "2026-11-11T21:28:42.842Z",
+ "nombre": "dev7-n0h-activo-plano.glb",
+ "cancelar": false,
+ "manual": true,
+ "hoja": {
+  "captura": "tests/results/ebony-cep-dev7/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "errorEspera": "Error: tiempo agotado: resultado GLB (GLB export cancelled)\n    at Object.waitFor (<anonymous>:2:172)",
+ "historial": [
+  "Exporting GLB…",
+  "GLB export cancelled"
+ ],
+ "estado": "GLB export cancelled",
+ "mensaje": {
+  "visible": true,
+  "texto": "Exportación cancelada. No se guardó ningún archivo.",
+  "severidad": "info",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep-dev7/capturas/glb-resultado-guardar.png",
+ "archivo": null,
+ "erroresConsola": []
+}

@@ -1,0 +1,62 @@
+{
+ "fecha": "2026-11-11T21:38:46.549Z",
+ "doc": "N0-H",
+ "glb": {
+  "ruta": "/private/tmp/tesseract_ebony/dev7-n0h-activo-plano.glb",
+  "bytes": 6732,
+  "sha256": "529c2659f72ec9473a5cbf428fbf80298de3559d5e4e703bbd324e5e0cd9219b",
+  "errores": 0
+ },
+ "analisis": {
+  "mallas": 2,
+  "conTextura": 0,
+  "paneles": 2,
+  "areasSuperiores": [
+   2400,
+   3200
+  ],
+  "triangulosPaneles": [
+   32,
+   12
+  ],
+  "degenerados": 0,
+  "estancas": 2,
+  "uniones": 0,
+  "abiertas": 0,
+  "repetidas": 0
+ },
+ "detalle": [
+  {
+   "nodo": 0,
+   "textura": false,
+   "triangulos": 32,
+   "degenerados": 0,
+   "areaSuperiorMm2": 2400,
+   "estanca": true,
+   "aristasEnT": 0,
+   "aristasAbiertas": 0,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 1,
+   "textura": false,
+   "triangulos": 12,
+   "degenerados": 0,
+   "areaSuperiorMm2": 3200,
+   "estanca": true,
+   "aristasEnT": 0,
+   "aristasAbiertas": 0,
+   "aristasRepetidas": 0
+  }
+ ],
+ "comprobaciones": {
+  "conforme": true,
+  "paneles": true,
+  "areasNetas": true,
+  "sinDegenerados": true,
+  "estancas": true,
+  "sinBordesAbiertos": true
+ },
+ "veredicto": "APRUEBA",
+ "nota": "Conformidad glTF (validador del proyecto) y estanqueidad se informan por separado; una unión en T (KI-40) no es un fallo de conformidad."
+}

@@ -1,0 +1,27 @@
+{
+ "fecha": "2026-11-11T21:18:47.354Z",
+ "nombre": "dev7-n0a-activo-60.glb",
+ "cancelar": false,
+ "manual": true,
+ "hoja": {
+  "captura": "tests/results/ebony-cep-dev7/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…"
+ ],
+ "estado": "Exporting GLB…",
+ "mensaje": {
+  "visible": true,
+  "texto": "Generando el GLB…",
+  "severidad": "info",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep-dev7/capturas/glb-resultado-guardar.png",
+ "archivo": null,
+ "erroresConsola": []
+}

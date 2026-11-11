@@ -1,0 +1,4 @@
+bateria	inicio_utc	fin_utc	salida	linea_exito	marcadores_fallo	illustrator_cerrado	slot_vacio	veredicto
+all	21:47:44	22:01:46	0	si	0	si	si	CORRECTA
+experimental	22:01:46	22:02:22	0	si	0	si	si	CORRECTA
+historico	22:02:22	22:14:19	0	si	0	si	si	CORRECTA
