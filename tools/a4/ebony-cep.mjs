@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Ebony A2 — Validación del bundle de producto en el panel REAL de Illustrator (CEP 12), por DevTools remoto (.debug → 127.0.0.1:8089). Solo conduce el panel experimental.
 //   node tools/a4/ebony-cep.mjs identidad [--esperado=<sha256>]   código EN MEMORIA (Debugger.getScriptSource), no el archivo en disco
-//   node tools/a4/ebony-cep.mjs preparar [--plegado=60]            recarga el panel, extrae y construye (para GLB comparables)
+//   node tools/a4/ebony-cep.mjs preparar [--plegado=60] [--activo]  recarga el panel, extrae y construye (para GLB comparables); --activo: motor experimental (dev.7)
 //   node tools/a4/ebony-cep.mjs caja                              N0-A abierto (run-nivel0.mjs a4-open N0-A): importación, visor, plegado, selección, materiales, diagnóstico y motor
 //   node tools/a4/ebony-cep.mjs arte                              N0-B abierto: artwork real, error real por carpeta sin escritura (se restaura) y recuperación
 //   node tools/a4/ebony-cep.mjs glb [--cancelar] --nombre=x.glb   exportación por el diálogo NATIVO (Eventos del Sistema); con --manual lo maneja el usuario
@@ -180,7 +180,9 @@ async function visor() { // N0-A abierto. Solo clics reales en los controles; la
   R.pickErrors = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); R.erroresConsola = errores(c); await c.close(); guardar('visor', R); console.log(JSON.stringify({ errores: R.erroresConsola, pickErrors: R.pickErrors, pasos: P }, (k2, v) => (/^captura/.test(k2) ? undefined : v))); return R;
 }
 
-async function preparar() { { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } const c = await abrir(); await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await sleep(400); const e = await construirReal(c); await c.eval(`EB.waitFor(() => !/Scanning/.test(EB.$('art-source-pill').textContent), 60000, 'arte')`); await sleep(500); console.log(e, await c.eval(`EB.$('fold-meta').textContent`), await c.eval(`EB.$('art-source-pill').textContent`)); const g = arg('plegado'); if (g) { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await c.eval(`(() => { const b = EB.$('fold-all'); b.value = '${g}'; b.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(300); console.log('plegado', await c.eval(`EB.todas().value`)); } await c.close(); return e; }
+async function preparar() { { const r = await abrir(); await r.send('Page.reload', { ignoreCache: true }); await r.close(); await sleep(3500); } const c = await abrir();
+  if (arg('activo')) { const ok = await c.eval(`__tessMotorExperimental.activar('ACTIVAR-EXPERIMENTAL')`); console.log('motor activo (dev.7, explícito):', ok); if (!ok) throw new Error('no se pudo activar el motor experimental'); } // dev.7: GLB de control del modo activo
+  await clicEn(c, '#extract-btn'); await c.eval(`EB.waitFor(() => /ready|warning/.test(EB.$('import-screen').dataset.state), 60000, 'extracción')`); await sleep(400); const e = await construirReal(c); await c.eval(`EB.waitFor(() => !/Scanning/.test(EB.$('art-source-pill').textContent), 60000, 'arte')`); await sleep(500); console.log(e, await c.eval(`EB.$('fold-meta').textContent`), await c.eval(`EB.$('art-source-pill').textContent`)); const g = arg('plegado'); if (g) { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await c.eval(`(() => { const b = EB.$('fold-all'); b.value = '${g}'; b.dispatchEvent(new Event('input', { bubbles: true })); })()`); await sleep(300); console.log('plegado', await c.eval(`EB.todas().value`)); } await c.close(); return e; }
 
 async function glb(op = {}) {
   const nombre = op.nombre || arg('nombre', 'ebony.glb'), cancelar = !!arg('cancelar'), manual = !!arg('manual'); fs.mkdirSync(GLB_DIR, { recursive: true }); const destino = path.join(GLB_DIR, nombre);
