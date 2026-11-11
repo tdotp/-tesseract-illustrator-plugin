@@ -81,3 +81,12 @@ test('reconstrucciones repetidas (6) de un modelo perforado: geometrías y textu
   for (const n of ['contorno-de-pliegues', 'solapa-mixto']) { await cargar(CASOS_H0[n].d()); const e = await escena(); assert.equal(e.mallas, 3, n + ': el panel interior tiene su malla'); assert.deepEqual(e.caras, e.neta, n); assert.deepEqual((await glb()).errores, [], n); }
   assert.deepEqual(B.errors, [], 'excepciones en la página');
 });
+
+// Referencias NUEVAS de dev.7 (modelos perforados, motor experimental activo, sin arte): docs/fase2/evidencia/dev7/glb/. No sustituyen a ninguna histórica.
+// Se escriben SOLO con DEV7_ESCRIBIR_REFERENCIAS=1; en la batería, el bundle debe reproducirlas byte a byte.
+test('referencias GLB de dev.7 (N0-B real plano y a 60°, ventana centrada y anidados a 60°): reproducidas byte a byte', async () => {
+  const dir = path.join(ROOT, 'docs/fase2/evidencia/dev7/glb'); const escribir = process.env.DEV7_ESCRIBIR_REFERENCIAS === '1'; if (escribir) fs.mkdirSync(dir, { recursive: true });
+  const casos = [['n0b-activo-plano', real('ill-real-caja-simple.dieline.json'), 0], ['n0b-activo-60', real('ill-real-caja-simple.dieline.json'), 60], ['hueco-centrado-activo-60', CASOS_H0['hueco-centrado'].d(), 60], ['anidados-activo-60', CASOS_H0['anidados'].d(), 60]];
+  for (const [n, d, g] of casos) { await cargar(d); await plegar(g); const r = await glb(); assert.deepEqual(r.errores, [], n); assert.equal(r.degenerados, 0, n); const f = path.join(dir, n + '.glb');
+    if (escribir) fs.writeFileSync(f, r.b); else assert.ok(r.b.equals(fs.readFileSync(f)), `${n}: el GLB no coincide con la referencia de dev.7`); }
+});
