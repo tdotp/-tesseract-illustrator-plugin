@@ -11,7 +11,9 @@
 //     (modo de depuración, D-F2A3-7).
 //   · validate es el del legacy, INYECTADO (este módulo no importa src/). Las excepciones del núcleo se propagan sin envolver (I7).
 // `dependencias` sustituye funciones del adaptador SOLO en pruebas (inyección de fallos por etapa, C-02); el bundle no la usa.
-import { adaptarPanelModel, construirAdyacencias, construirArbolPlegado, baseDefecto, ErrorPanelModel, MOTOR } from '../plegado/index.js';
+// dev.7: `contratoPanelModel` ('1' por defecto | '1.1') se pasa al adaptador; con '1.1' los paneles con anillos interiores llevan `holes`
+// (docs/fase2/DEV7_CONTRATO_HUECOS.md). Por defecto la salida es v1 exacta, como antes.
+import { adaptarPanelModel, construirAdyacencias, construirArbolPlegado, baseDefecto, ErrorPanelModel, MOTOR, CONTRATOS } from '../plegado/index.js';
 
 export const CONTRATO_MOTOR = 1;
 export const ID_MOTOR_EXPERIMENTAL = MOTOR;
@@ -43,7 +45,8 @@ function comprobarAdyacencias(m, A) {
   for (const a of A.adyacencias) if (!a || !Number.isInteger(a.panelA) || !Number.isInteger(a.panelB) || a.panelA < 0 || a.panelB < 0 || a.panelA >= n || a.panelB >= n) throw error('adaptador-incoherente', 'buildPanels', 'adyacencia con un panel fuera de 0…' + (n - 1));
 }
 
-export function createExperimentalEngine({ log = null, eps = EPS_EXPERIMENTAL, validate, congelar = false, dependencias = null } = {}) {
+export function createExperimentalEngine({ log = null, eps = EPS_EXPERIMENTAL, validate, congelar = false, dependencias = null, contratoPanelModel = '1' } = {}) {
+  if (!CONTRATOS.includes(contratoPanelModel)) throw new TypeError(`createExperimentalEngine: contratoPanelModel debe ser ${CONTRATOS.map((c) => `'${c}'`).join(' o ')}`);
   if (typeof validate !== 'function') throw new TypeError('createExperimentalEngine: falta `validate` (el validador del legacy, inyectado)');
   if (eps !== null && !(typeof eps === 'number' && Number.isFinite(eps) && eps >= 0)) throw new TypeError('createExperimentalEngine: `eps` debe ser null o un número ≥ 0 (mm)');
   const D = dependencias ? Object.freeze({ ...DEPENDENCIAS, ...dependencias }) : DEPENDENCIAS;
@@ -60,7 +63,7 @@ export function createExperimentalEngine({ log = null, eps = EPS_EXPERIMENTAL, v
     id: ID_MOTOR_EXPERIMENTAL, contract: CONTRATO_MOTOR,
     validate, // D-F2A3-4: el del legacy (paridad de interfaz); los diagnósticos experimentales van aparte (diagnosticos)
     buildPanels(d) {
-      const m = D.adaptarPanelModel(d, { eps }); comprobarModelo(m); const A = D.construirAdyacencias(m); comprobarAdyacencias(m, A);
+      const m = D.adaptarPanelModel(d, contratoPanelModel === '1' ? { eps } : { eps, contrato: contratoPanelModel }); comprobarModelo(m); const A = D.construirAdyacencias(m); comprobarAdyacencias(m, A);
       const r = Object.freeze({ modelo: m, ady: A, panels: m.panels, creaseEdges: m.creaseEdges, adyacencias: A.adyacencias });
       Object.defineProperty(m.panels, MODELO, { value: r, enumerable: false, writable: false, configurable: false });
       if (congelar) congelarProfundo(r);

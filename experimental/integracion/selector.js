@@ -13,7 +13,7 @@
 //     fallo experimental POSTERIOR a buildPanels (árbol, base) no puede rehacerse atómicamente con el legacy (la interfaz ya tiene los
 //     paneles experimentales) ⇒ la construcción se DETIENE con ErrorPanelModel('construccion-detenida') y diagnóstico; nunca se devuelve un
 //     árbol legacy para paneles experimentales. La solución transaccional (buildModel completo) queda para un contrato v2.
-// Opciones (además de las de createLegacyEngine): eps, congelar, programar(f), reloj(), umbralSombraMs, avisarCambioDeOrigen (por defecto true;
+// Opciones (además de las de createLegacyEngine): eps, congelar, contratoPanelModel (dev.7: '1' por defecto | '1.1', solo para el experimental), programar(f), reloj(), umbralSombraMs, avisarCambioDeOrigen (por defecto true;
 // la interfaz experimental lo desactiva porque ella misma reinicia la base) y, solo en pruebas, crearLegacy, crearExperimental, dependenciasExperimentales.
 // Fuera de v1 (Entrega 2 y RC): tiempos() de cada operación, suscribir(fn) a los cambios de modo, diagnosticos(panelData, base) del modelo experimental y simularFallo(etapa), un
 // interruptor de DEPURACIÓN no persistente que hace fallar al experimental en una etapa para validar la recuperación en Illustrator real.
@@ -66,7 +66,8 @@ export function createLegacyEngine(options) {
   const registro = []; const legPaneles = new WeakSet(); const expObjetos = new WeakSet(); const sombraDe = new WeakMap();
   const anotar = (e) => { try { registro.push({ n: ++estado.n, modo: estado.modo, ...e }); if (registro.length > MAX_REGISTRO) registro.splice(0, registro.length - MAX_REGISTRO); } catch (x) { /* el registro nunca rompe una operación */ } };
   const crearExp = (conLog, congelar) => { // un fallo al crear el experimental nunca impide el legacy: queda anotado y el modo activo no se puede activar
-    try { return (typeof o.crearExperimental === 'function' ? o.crearExperimental : createExperimentalEngine)({ log: conLog ? log : null, eps, validate: legacy.validate, congelar, dependencias: o.dependenciasExperimentales || null }); }
+    try { const op = { log: conLog ? log : null, eps, validate: legacy.validate, congelar, dependencias: o.dependenciasExperimentales || null }; if (o.contratoPanelModel !== undefined) op.contratoPanelModel = o.contratoPanelModel;
+      return (typeof o.crearExperimental === 'function' ? o.crearExperimental : createExperimentalEngine)(op); }
     catch (e) { anotar({ etapa: 'crear-experimental', fallo: describir(e) }); return null; }
   };
   const motores = { activo: crearExp(true, estado.congelar), sombra: crearExp(false, false) };

@@ -21,7 +21,8 @@ export const AYUDA = `Tesseract V3 (experimental) · motor de geometría. Por de
 Nada es persistente: al recargar el panel vuelve a SOMBRA.`;
 
 export function createLegacyEngine(options) {
-  const motor = crearSelector({ ...(options || {}), programar: (f) => { setTimeout(f, 0); }, reloj: () => performance.now(), avisarCambioDeOrigen: false }); // la interfaz experimental reinicia la base (KI-30)
+  // dev.7: el bundle de producto pide el contrato v1.1 (`holes`); solo lo produce el motor experimental en modo ACTIVO (D1)
+  const motor = crearSelector({ ...(options || {}), contratoPanelModel: '1.1', programar: (f) => { setTimeout(f, 0); }, reloj: () => performance.now(), avisarCambioDeOrigen: false }); // la interfaz experimental reinicia la base (KI-30)
   const control = Object.freeze({
     selector: motor.id, ayuda: () => AYUDA, modo: () => motor.modo(),
     activar: (confirmacion) => motor.cambiarModo('activo', { confirmacion }), desactivar: () => motor.cambiarModo('sombra'),
