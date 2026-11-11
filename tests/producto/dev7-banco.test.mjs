@@ -90,3 +90,12 @@ test('referencias GLB de dev.7 (N0-B real plano y a 60°, ventana centrada y ani
   for (const [n, d, g] of casos) { await cargar(d); await plegar(g); const r = await glb(); assert.deepEqual(r.errores, [], n); assert.equal(r.degenerados, 0, n); const f = path.join(dir, n + '.glb');
     if (escribir) fs.writeFileSync(f, r.b); else assert.ok(r.b.equals(fs.readFileSync(f)), `${n}: el GLB no coincide con la referencia de dev.7`); }
 });
+
+test('sin anillos (caja botánica real): GLB del legacy en sombra y del experimental activo, plano y a 60°, byte a byte iguales a las referencias de maduración (ffafe55f, cd799b59, 6d618320, e873a319)', async () => {
+  const ref = (f) => fs.readFileSync(path.join(ROOT, 'docs/release/evidencia/maduracion/glb', f));
+  for (const modo of ['sombra', 'activo']) {
+    await K.tamano(601, 799); await K.abrir(); if (modo === 'activo') assert.equal(await B.eval(ACTIVAR), true); await K.construir(); await sinMensaje(); await K.pausa(300);
+    assert.equal((await escena()).origen, modo === 'activo' ? 'experimental' : 'legacy');
+    assert.ok((await glb()).b.equals(ref(`glb-${modo}Plano.glb`)), `${modo} plano`); await plegar(60); assert.ok((await glb()).b.equals(ref(`glb-${modo}60.glb`)), `${modo} 60°`);
+  }
+});
