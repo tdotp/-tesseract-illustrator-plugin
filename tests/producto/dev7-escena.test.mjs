@@ -1,4 +1,4 @@
-// dev.7.2–7.4 — Geometría perforada con los módulos REALES de la escena (src/scene/panel-meshes.js, artwork.js, punto-etiqueta.js, src/fold/folding.js) y el
+// dev.7.2–7.4 — Geometría perforada con los módulos REALES de la escena (src/scene/panel-meshes.js, artwork.js, three-utils.js, src/fold/folding.js) y el
 // exportador vigente (src/export), con three.js r132 real en Node y modelos v1.1 del motor experimental. Criterios de H0 sobre el producto:
 //   7.2 mallas: área de caras = neta, paredes interiores, variedad cerrada y orientada, Euler, normales, 0 degenerados, sin material duplicado ni
 //       superficies que tapen ventanas, rígidas bajo el plegado a 0°, 60°, 90° y −60°; selección (rayos) que atraviesa las ventanas
@@ -8,7 +8,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { setupEnv, loadExporter } from '../lib/a8.mjs'; import { validarGLB } from '../lib/glb-conformidad.mjs';
 import { createPanelMeshes } from '../../src/scene/panel-meshes.js'; import { createArtwork } from '../../src/scene/artwork.js'; import { createFolding } from '../../src/fold/folding.js';
-import { puntoEtiqueta, enMaterial as enMaterialPanel } from '../../src/scene/punto-etiqueta.js'; import { ART_TOP_OFFSET } from '../../src/config/look.js';
+import { puntoEtiqueta, enMaterial as enMaterialPanel } from '../../src/scene/three-utils.js'; import { ART_TOP_OFFSET } from '../../src/config/look.js';
 import * as E from '../../experimental/plegado/index.js';
 import { TODOS, SIN_HUECOS, CASOS_H0, EPS } from '../lib/dev7-casos.mjs'; import { metricasSolido, metricasArte, dentro, triangulos, unionesEnT } from '../lib/malla-metricas.mjs';
 

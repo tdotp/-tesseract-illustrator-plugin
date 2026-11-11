@@ -34,11 +34,11 @@ export const D0_FUNCIONES_NUEVAS = {
   buildChildrenOfMap: 'fold/folding.js', faceNormal: 'export/glb-scene.js', fallbackNormal: 'export/glb-scene.js',
   artFailure: 'app/actions.js', loadSideTexture: 'app/actions.js', disposeTextures: 'app/actions.js', texturesOf: 'app/actions.js', replaceArtState: 'app/actions.js', current: 'app/actions.js',
   buildFromExtraction: 'ui/controller.js',
-  dentro: 'scene/punto-etiqueta.js', distSeg: 'scene/punto-etiqueta.js', enMaterial: 'scene/punto-etiqueta.js', holgura: 'scene/punto-etiqueta.js', puntoEtiqueta: 'scene/punto-etiqueta.js',
+  dentroDeAnillo: 'scene/three-utils.js', enMaterial: 'scene/three-utils.js', holguraEtiqueta: 'scene/three-utils.js', puntoEtiqueta: 'scene/three-utils.js',
   foldTreeKey: 'ui/fold-controls.js', captureFoldView: 'ui/fold-controls.js', restoreFoldView: 'ui/fold-controls.js', withDocIdentity: 'host/doc-identity.js', unwrapDocIdentity: 'host/doc-identity.js', sameDocument: 'host/doc-identity.js',
 };
-export const D0_MODULOS_NUEVOS = ['host/doc-identity.js', 'scene/punto-etiqueta.js'];
-export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'], 'fold/folding.js': ['../scene/punto-etiqueta.js'] };
+export const D0_MODULOS_NUEVOS = ['host/doc-identity.js'];
+export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'], 'fold/folding.js': ['../scene/three-utils.js'] };
 // Sustitución textual exacta de H-02 en el script de arte (la prueba exige texto = baseline con ESTA sustitución y ninguna otra).
 export const D0_ARTE_H02 = {
   antes: 'var prev=doc.artboards.getActiveArtboardIndex(); doc.artboards.setActiveArtboardIndex(idx); var out=exportActiveArtboardToPNG(label); doc.artboards.setActiveArtboardIndex(prev); return out; }',
