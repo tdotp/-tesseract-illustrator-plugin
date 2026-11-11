@@ -55,7 +55,9 @@ export function createPanelMeshes(S, deps){
     /* Create mesh for each panel */
     panels.forEach(function(panel,pi){
       var centered=panel.vertices.map(function(v){return{x:v.x-cx,y:v.y-cy};});
-      var shape=shapeFromVerts(centered);
+      /* 3.0.1-dev.7: regiones interiores del contrato v1.1 (solo el motor experimental las produce); se centran como el contorno exterior */
+      var centeredHoles=(panel.holes||[]).map(function(h){ return h.vertices.map(function(v){return{x:v.x-cx,y:v.y-cy};}); });
+      var shape=shapeFromVerts(centered, centeredHoles);
       if(!shape) return;
       var geom=new THREE.ExtrudeGeometry(shape,{depth:S.currentThicknessMm,bevelEnabled:false,curveSegments:1,steps:1});
       geom.computeVertexNormals();
@@ -83,6 +85,7 @@ export function createPanelMeshes(S, deps){
         creaseEdges:[],
         edgeLines:edgeLines
       };
+      if(centeredHoles.length) mesh.userData.originalHoles=centeredHoles; /* 3.0.1-dev.7: solo con anillos (los modelos sin anillos no cambian) */
 
       S.scene3d.add(mesh);
       S.panelMeshes.push(mesh);

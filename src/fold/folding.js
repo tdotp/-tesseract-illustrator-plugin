@@ -1,5 +1,7 @@
 // A7.5 — Plegado: jerarquía de pivotes por arista del árbol (pivot → align → innerPivot → unalign → translate), etiquetas y visuales de pliegue.
 // Texto idéntico al de src/main.js de 2939dbc salvo la sangría y «S.»: mismo orden de inserción en la escena (invariante G1 del GLB). THREE es el global de index.html.
+// 3.0.1-dev.7 (D4): la etiqueta se ancla en puntoEtiqueta(panel): el centroide de siempre, salvo que caiga en una región interior del panel.
+import { puntoEtiqueta } from '../scene/punto-etiqueta.js';
 
 export function createFolding(S, deps){
   var { makePanelLabelSprite, refreshPanelMaterials, rebuildCreaseVisuals } = deps;
@@ -39,7 +41,8 @@ export function createFolding(S, deps){
         var showLabel = !S.baseSelectionConfirmed || pIdx===S.currentBasePanelIndex;
         if(showLabel){
           var sp = makePanelLabelSprite('P'+pIdx, pIdx===S.currentBasePanelIndex);
-          sp.position.set((pData.centroid.x - S.foldCenter.x), (pData.centroid.y - S.foldCenter.y), S.currentThicknessMm + 5.0);
+          var ancla = puntoEtiqueta(pData);
+          sp.position.set((ancla.x - S.foldCenter.x), (ancla.y - S.foldCenter.y), S.currentThicknessMm + 5.0);
           sp.userData = { panelIndex:pIdx, role:'panelLabel' };
           g.add(sp);
           S.panelLabelSprites[pIdx] = sp;

@@ -58,7 +58,8 @@ export function createArtwork(S, deps){
 
   function addArtworkOverlay(mesh, verts, texture, artRect, zOffset){
     if(!mesh || !texture || !artRect) return;
-    var shape = shapeFromVerts(verts);
+    /* 3.0.1-dev.7: el arte respeta las regiones interiores del panel (ventanas y regiones de otros paneles) */
+    var shape = shapeFromVerts(verts, mesh.userData && mesh.userData.originalHoles);
     if(!shape) return;
     var geom = new THREE.ShapeGeometry(shape);
     applyArtUVs(geom, artRect, S.foldData ? S.foldData.center : {x:0,y:0});
