@@ -58,7 +58,7 @@ describe('dev.7.1 · contrato v1.1: invariantes y firma (H0 y casos adicionales)
     const d = c.d(); const antes = JSON.stringify(d); const m = v11(d); assert.equal(JSON.stringify(d), antes, 'no muta la entrada');
     const f = verificarV11(m, v1(c.d()));
     assert.deepEqual(f, c.firma.map((x) => [x[0], r3(x[1]), r3(x[2]), x[3], x[4]]).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1)), 'firma');
-    if (c.pinzado) assert.ok(m.f2a2.diagnosticos.some((g) => g.tipo === 'vertice-pinzado'), 'contorno exterior pinzado declarado');
+    if (c.pinzado === 'exterior') assert.ok(m.f2a2.diagnosticos.some((g) => g.tipo === 'vertice-pinzado'), 'contorno exterior pinzado declarado');
   });
 });
 
@@ -118,5 +118,24 @@ describe('dev.7.1 · motor, selector y entrada del bundle', () => {
     const { createLegacyEngine } = await import('../../experimental/integracion/entrada-cep.js');
     const s = createLegacyEngine({ log: () => {} }); try { assert.ok(s.cambiarModo('activo', { confirmacion: CONFIRMACION_ACTIVO })); const m = s.buildPanels(CASOS_H0['hueco-centrado'].d()); assert.ok(m.panels.some((p) => Array.isArray(p.holes)), 'v1.1 en el bundle'); }
     finally { delete globalThis.__tessMotorExperimental; }
+  });
+});
+
+describe('dev.7.1 · geometría inválida: modelo v1.1 coherente con la discrepancia de conservación declarada, o error explícito (nunca material perdido en silencio)', () => {
+  const { trazo, rect } = { trazo: (p, c) => ({ closed: c, points: p.map(([x, y]) => ({ anchor: { x, y }, left: { x, y }, right: { x, y } })) }), rect: (a, b, c, d) => ({ closed: true, points: [[a, b], [c, b], [c, d], [a, d]].map(([x, y]) => ({ anchor: { x, y }, left: { x, y }, right: { x, y } })) }) };
+  const con = (holes) => () => { const d = CASOS_H0['hueco-descentrado'].d(); d.holes = holes; return d; };
+  const COHERENTES = { // el núcleo aplica la regla par-impar; la entrada no es un troquel bien formado y la conservación lo declara (difRelativa ≠ 0)
+    'lazo autointersecado (dos triángulos)': [con([trazo([[50, 20], [70, 60], [70, 20], [50, 60]], true)]), [['hueco', 200, 200, 0, 1], ['hueco', 200, 200, 0, 1]], true],
+    'hueco fuera del contorno (pieza aparte)': [con([rect(100, 10, 110, 20)]), [], false],
+    'hueco que cruza el contorno': [con([rect(70, 30, 90, 50)]), [], true],
+    'hueco duplicado (se anula: pieza suelta dentro)': [con([rect(50, 20, 60, 30), rect(50, 20, 60, 30)]), [['hueco', 100, 0, 1, 1]], true],
+  };
+  for (const [n, [d, firma, discrepa]] of Object.entries(COHERENTES)) test(n, () => {
+    const m = v11(d()); assert.deepEqual(verificarV11(m, v1(d())), firma.map((x) => [x[0], r3(x[1]), r3(x[2]), x[3], x[4]]));
+    assert.equal(m.f2a2.conservacion.difRelativa !== 0, discrepa, `conservación declarada: ${JSON.stringify(m.f2a2.conservacion)}`);
+  });
+  test('trazado degenerado y anillo de área nula ⇒ ErrorPanelModel explícito (entrada-invalida, nucleo-incoherente)', () => {
+    assert.throws(() => v11(con([trazo([[50, 20], [60, 20]], true)])()), (e) => e.codigo === 'entrada-invalida' && e.diagnosticos.some((g) => g.codigo === 'trazado-corto'));
+    assert.throws(() => v11(con([trazo([[50, 20], [60, 20], [70, 20]], true)])()), (e) => e.codigo === 'nucleo-incoherente');
   });
 });

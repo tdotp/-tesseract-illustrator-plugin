@@ -4,13 +4,18 @@
 // una diferencia declarada que no aparezca también falla (las listas se comparan exactas, no como filtros).
 // La comprobación ORIGINAL de F1 («src = referencia», sin excepciones) sigue ejecutándose sin cambios sobre la fuente congelada: tests/run-historico.sh.
 export const HIST_COMMIT = '43125543b4ed54f0eca1d4764e112c6e6baa6666'; // último commit de la línea histórica (fuente congelada de dist-a9)
-export const VERSION_PRODUCTO = '3.0.1-dev.6'; // dev.6: estado de interacción y materiales (B/C acotadas); dev.1–dev.5 conservan su huella (dev.5 = baseline de interfaz validado)
+export const VERSION_PRODUCTO = '3.0.1-dev.7'; // dev.7: geometría perforada (contrato v1.1 `holes`, motor experimental); dev.1–dev.6 conservan su huella (dev.5 = baseline de interfaz; dev.6 cerrada el 2026-11-11)
 
 // Funciones de F1 cuyo texto cambia en la línea de producto, con su motivo.
 export const D0_FUNCIONES_CAMBIADAS = {
   createAppState: 'H-05: campo currentDocIdentity',
   createFolding: 'KI-24: declara y devuelve buildChildrenOfMap',
-  applyFolding: 'KI-24: usa buildChildrenOfMap',
+  applyFolding: 'KI-24: usa buildChildrenOfMap; dev.7 (D4): la etiqueta se ancla en puntoEtiqueta (el centroide de siempre salvo que caiga en una región interior)',
+  shapeFromVerts: 'dev.7: anillos interiores opcionales (holes de PanelModel v1.1) como Shape.holes; sin ellos, la forma de siempre',
+  build3DFromPanels: 'dev.7: centra los holes como el contorno y los guarda en userData.originalHoles solo si existen',
+  addArtworkOverlay: 'dev.7: el arte se perfora con los anillos interiores del panel',
+  createArtwork: 'dev.7: contiene addArtworkOverlay',
+  createPanelMeshes: 'dev.7: contiene build3DFromPanels',
   buildArtworkExportScript: 'H-02: try/finally en exportArtboardByIndex; KI-37: comprobación del PNG escrito',
   applyMaterialPreset: 'KI-24: sin escena no rehace pliegues; dev.6 (C1): el preset se aplica sin reconstruir el modelo',
   refreshArtwork: 'H-03 (generación, liberación) y H-05 (documento)',
@@ -29,10 +34,11 @@ export const D0_FUNCIONES_NUEVAS = {
   buildChildrenOfMap: 'fold/folding.js', faceNormal: 'export/glb-scene.js', fallbackNormal: 'export/glb-scene.js',
   artFailure: 'app/actions.js', loadSideTexture: 'app/actions.js', disposeTextures: 'app/actions.js', texturesOf: 'app/actions.js', replaceArtState: 'app/actions.js', current: 'app/actions.js',
   buildFromExtraction: 'ui/controller.js',
+  dentro: 'scene/punto-etiqueta.js', distSeg: 'scene/punto-etiqueta.js', enMaterial: 'scene/punto-etiqueta.js', holgura: 'scene/punto-etiqueta.js', puntoEtiqueta: 'scene/punto-etiqueta.js',
   foldTreeKey: 'ui/fold-controls.js', captureFoldView: 'ui/fold-controls.js', restoreFoldView: 'ui/fold-controls.js', withDocIdentity: 'host/doc-identity.js', unwrapDocIdentity: 'host/doc-identity.js', sameDocument: 'host/doc-identity.js',
 };
-export const D0_MODULOS_NUEVOS = ['host/doc-identity.js'];
-export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'] };
+export const D0_MODULOS_NUEVOS = ['host/doc-identity.js', 'scene/punto-etiqueta.js'];
+export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'], 'fold/folding.js': ['../scene/punto-etiqueta.js'] };
 // Sustitución textual exacta de H-02 en el script de arte (la prueba exige texto = baseline con ESTA sustitución y ninguna otra).
 export const D0_ARTE_H02 = {
   antes: 'var prev=doc.artboards.getActiveArtboardIndex(); doc.artboards.setActiveArtboardIndex(idx); var out=exportActiveArtboardToPNG(label); doc.artboards.setActiveArtboardIndex(prev); return out; }',

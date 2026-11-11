@@ -30,14 +30,14 @@ export const CASOS_EXTRA = {
   'triple-anidado': { d: () => base([rect(42, 2, 78, 78), rect(46, 6, 74, 74), rect(50, 10, 70, 70), rect(54, 14, 66, 66)]), firma: [['hueco', 1200, 576, 1, 2], ['hueco', 2736, 832, 1, 1]] },
   'dos-islas': { d: () => base([rect(45, 10, 75, 70), rect(48, 20, 58, 30), rect(62, 40, 72, 60)]), firma: [['hueco', 1800, 1500, 2, 1]] },
   'isla-toca-hueco': { d: () => base([rect(45, 10, 75, 70), rect(45, 30, 55, 50)]), firma: [['hueco', 1800, 1600, 1, 1]] },
-  'huecos-tocan-vertice': { d: () => base([rect(45, 10, 55, 20), rect(55, 20, 65, 30)]), firma: [['hueco', 100, 100, 0, 1], ['hueco', 100, 100, 0, 1]] },
+  'huecos-tocan-vertice': { d: () => base([rect(45, 10, 55, 20), rect(55, 20, 65, 30)]), firma: [['hueco', 100, 100, 0, 1], ['hueco', 100, 100, 0, 1]], pinzado: 'anillos' },
   'huecos-comparten-arista': { d: () => base([rect(45, 10, 55, 20), rect(55, 10, 65, 20)]), firma: [['hueco', 200, 200, 0, 1]] },
   'hueco-a-0.05': { d: () => base([rect(60, 30, 79.95, 50)]), firma: [['hueco', 399, 399, 0, 1]] },
   'hueco-a-0.01': { d: () => base([rect(60, 30, 79.99, 50)]), firma: [['hueco', 399.8, 399.8, 0, 1]] },
-  'huecos-a-0.05-entre-si': { d: () => base([rect(45, 10, 55, 20), rect(55.05, 10, 65, 20)]), firma: [['hueco', 99.5, 99.5, 0, 1], ['hueco', 100, 100, 0, 1]] },
-  'rombo-toca-contorno': { d: () => base([trazo([[70, 50], [80, 40], [70, 30], [60, 40]], true)]), firma: [], pinzado: true },
+  'huecos-a-0.05-entre-si': { d: () => base([rect(45, 10, 55, 20), rect(55.05, 10, 65, 20)]), firma: [['hueco', 99.5, 99.5, 0, 1], ['hueco', 100, 100, 0, 1]], uniones: 'T' }, // aristas colineales: earcut r132 deja uniones en T (KI-40)
+  'rombo-toca-contorno': { d: () => base([trazo([[70, 50], [80, 40], [70, 30], [60, 40]], true)]), firma: [], pinzado: 'exterior' },
   'comparte-arista-con-contorno': { d: () => base([rect(60, 30, 80, 50)]), firma: [] },
-  'hueco-toca-pliegue-en-vertice': { d: () => base([trazo([[40, 40], [50, 30], [60, 40], [50, 50]], true)]), firma: [], pinzado: true },
+  'hueco-toca-pliegue-en-vertice': { d: () => base([trazo([[40, 40], [50, 30], [60, 40], [50, 50]], true)]), firma: [], pinzado: 'exterior' },
 };
 // Modelos sin anillos interiores: v1.1 debe ser byte a byte v1 (H-7).
 export const SIN_HUECOS = {
