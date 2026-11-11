@@ -2,7 +2,7 @@
 // Los 12 de H0 (tests/h0/h0-huecos.mjs, misma construcción) y los adicionales del contrato (§5 de docs/fase2/DEV7_CONTRATO_HUECOS.md).
 // `firma` = lo que el contrato v1.1 debe dar: por cada anillo, [tipo, área, vacío, número de paneles dentro, nivel], ordenado.
 import fs from 'node:fs'; import path from 'node:path';
-import { ROOT, holeCase, gridDieline } from './fixtures.mjs';
+import { ROOT, holeCase, gridDieline } from './fixtures.mjs'; import { dielineN0H } from '../../tools/illustrator/docs-dev7.mjs';
 
 const pt = (x, y) => ({ anchor: { x, y }, left: { x, y }, right: { x, y } });
 export const trazo = (pts, closed) => ({ closed, points: pts.map(([x, y]) => pt(x, y)) });
@@ -37,6 +37,7 @@ export const CASOS_EXTRA = {
   'huecos-a-0.05-entre-si': { d: () => base([rect(45, 10, 55, 20), rect(55.05, 10, 65, 20)]), firma: [['hueco', 99.5, 99.5, 0, 1], ['hueco', 100, 100, 0, 1]], uniones: 'T' }, // aristas colineales: earcut r132 deja uniones en T (KI-40)
   'rombo-toca-contorno': { d: () => base([trazo([[70, 50], [80, 40], [70, 30], [60, 40]], true)]), firma: [], pinzado: 'exterior' },
   'comparte-arista-con-contorno': { d: () => base([rect(60, 30, 80, 50)]), firma: [] },
+  'n0h-ventana-centrada': { d: () => dielineN0H(), firma: [['hueco', 800, 800, 0, 1]] }, // documento desechable N0-H (tools/illustrator/docs-dev7.mjs), KI-05
   'hueco-toca-pliegue-en-vertice': { d: () => base([trazo([[40, 40], [50, 30], [60, 40], [50, 50]], true)]), firma: [], pinzado: 'exterior' },
 };
 // Modelos sin anillos interiores: v1.1 debe ser byte a byte v1 (H-7).
