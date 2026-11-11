@@ -13,9 +13,12 @@
 //                                                                 veredicto por punto; cámara NO CONCLUYENTE si fallan los controles de sensibilidad (R5, R6)
 //   node tools/a4/ebony-cep.mjs material [--nombre=x.glb] [--sin-glb]  tras «preparar --plegado=60» y el GLB de control: Kraft → Blanco sin reconstruir y GLB (R4)
 //   node tools/a4/ebony-cep.mjs etiquetas --etiqueta=x           panel en cualquier tamaño: etiquetas encendidas y apagadas por clic real, con captura
+//   node tools/a4/ebony-cep.mjs huecos --doc=N0-H|N0-B [--arte]  dev.7: motor legacy → activación por la barra → geometría perforada (ventanas en el lienzo), selección por la ventana,
+//                                                                 plegado, base, material, espesor, [arte real], reconstrucciones, vuelta a sombra y construcción inválida; veredicto por punto
+//   node tools/a4/ebony-cep.mjs glb-huecos --nombre=x.glb --doc=N0-H|N0-B  dev.7: GLB por el diálogo nativo y análisis geométrico (paneles, áreas, estanqueidad) con tools/a4/glb-huecos.mjs
 // Entrada de confianza: CDP Input.* con coordenadas × devicePixelRatio (necesario en CEP, medido en A9). Salida: tests/results/ebony-cep/ (ignorada por git). No instala nada.
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath, pathToFileURL } from 'node:url';
-import { listTargets, pickTarget, connect } from './cdp-run.mjs'; import { validarGLB } from '../../tests/lib/glb-conformidad.mjs';
+import { listTargets, pickTarget, connect } from './cdp-run.mjs'; import { validarGLB } from '../../tests/lib/glb-conformidad.mjs'; import { analizarGlbHuecos } from './glb-huecos.mjs'; import { ESPERADO_N0H } from '../illustrator/docs-dev7.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = (k, d) => { const a = process.argv.find((x) => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : (process.argv.includes(`--${k}`) ? true : d); };
@@ -322,4 +325,89 @@ async function material() {
   console.log(JSON.stringify({ veredicto: R.veredicto, sha256: G.archivo && G.archivo.sha256, esperado: GLB_CONTROL, errores: G.archivo && G.archivo.errores, comprobaciones: R.comprobaciones })); if (R.veredicto !== 'APRUEBA') process.exitCode = 1; return R;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor, etiquetas, estado, material }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor|etiquetas|estado|material'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
+// dev.7 — Geometría perforada en el panel REAL, sin acceso al estado interno. Ventanas = regiones de «fondo» (brillo < 70: fondo del visor y rejilla) que el
+// modelo encierra en el lienzo: relleno desde el borde del lienzo; lo que queda sin alcanzar son ventanas (componentes de ≥ 30 px). Con el legacy (KI-06)
+// no hay ninguna; con el experimental, una por perforación visible. Los paneles salen de la barra del motor y de «… paneles · … · base Pn».
+const VENTANAS = `(() => { const c = EB.$('preview-3d'), x = document.createElement('canvas'); x.width = c.width; x.height = c.height; const g = x.getContext('2d'); g.drawImage(c, 0, 0); const d = g.getImageData(0, 0, x.width, x.height).data, W = x.width, H = x.height;
+  const fondo = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) fondo[i] = Math.max(d[4 * i], d[4 * i + 1], d[4 * i + 2]) < 70 ? 1 : 0;
+  const visto = new Uint8Array(W * H), cola = []; const push = (i) => { if (fondo[i] && !visto[i]) { visto[i] = 1; cola.push(i); } };
+  for (let i = 0; i < W; i++) { push(i); push((H - 1) * W + i); } for (let j = 0; j < H; j++) { push(j * W); push(j * W + W - 1); }
+  while (cola.length) { const i = cola.pop(), xx = i % W, yy = (i - xx) / W; if (xx > 0) push(i - 1); if (xx < W - 1) push(i + 1); if (yy > 0) push(i - W); if (yy < H - 1) push(i + W); }
+  const regiones = []; const r = EB.R(c), kx = r.w / W, ky = r.h / H;
+  for (let i0 = 0; i0 < W * H; i0++) { if (!fondo[i0] || visto[i0]) continue; let n = 0, sx = 0, sy = 0, x0 = W, x1 = 0, y0 = H, y1 = 0; const q = [i0]; visto[i0] = 1;
+    while (q.length) { const i = q.pop(), xx = i % W, yy = (i - xx) / W; n++; sx += xx; sy += yy; x0 = Math.min(x0, xx); x1 = Math.max(x1, xx); y0 = Math.min(y0, yy); y1 = Math.max(y1, yy);
+      for (const j of [xx > 0 ? i - 1 : -1, xx < W - 1 ? i + 1 : -1, yy > 0 ? i - W : -1, yy < H - 1 ? i + W : -1]) if (j >= 0 && fondo[j] && !visto[j]) { visto[j] = 1; q.push(j); } }
+    if (n >= 30) regiones.push({ px: n, centro: [r.l + (sx / n + 0.5) * kx, r.t + (sy / n + 0.5) * ky], caja: [x0, y0, x1, y1] }); }
+  return { lienzo: [W, H], regiones: regiones.sort((a, b) => b.px - a.px) }; })()`;
+async function huecos() {
+  const doc = arg('doc', 'N0-H'), conArte = !!arg('arte'); const c = await modeloReal(); const R = { fecha: new Date().toISOString(), doc, pasos: {}, veredictos: {} }; const P = R.pasos, V = R.veredictos; await sinMensaje(c);
+  const leer = () => c.eval(`(() => ({ modo: (document.querySelector('.tess-exp-modo') || { dataset: {} }).dataset.modo || null, origen: (document.querySelector('.tess-exp-construccion') || { dataset: {} }).dataset.origen || null,
+    construccion: (document.querySelector('.tess-exp-construccion') || {}).textContent || null, meta: EB.$('fold-meta').textContent, base: document.querySelector('#fold-panel select') ? document.querySelector('#fold-panel select').value : null, mensaje: EB.msg() }))()`);
+  const paneles = (t) => { const m = /(\d+) paneles/.exec(t || ''); return m ? Number(m[1]) : null; };
+  const ventanas = async () => { await sleep(2400); return c.eval(VENTANAS); }; // la etiqueta temporal de la base (2 s) tiene fondo oscuro: contaría como «ventana»
+  const plegarConClic = async (g) => { const r = await c.eval(`EB.R(EB.$('fold-all'))`); await raton(c, r.l + 8 + (r.w - 16) * (g + 180) / 360, r.t + r.h / 2); await sleep(1100); return c.eval(`EB.$('fold-all').value`); };
+  const reconstruir = async () => { await clicEn(c, '#back-btn'); await sleep(300); await construirReal(c); await sinMensaje(c); await sleep(300); };
+  const esperado = doc === 'N0-H' ? ESPERADO_N0H : null; const pose = (x) => (x ? 'APRUEBA' : 'FALLA');
+  // A · motor inicial: legacy (sombra), indicado en la barra; con el legacy no hay ventanas (KI-05/KI-06 preservados)
+  const a0 = await leer(); const v0 = await ventanas(); P.legacy = { ...a0, ventanas: v0.regiones.length, captura: await foto(c, `huecos-${doc}-1-legacy`) };
+  V.a1_legacyInicial = pose(a0.modo === 'sombra' && a0.origen === 'legacy' && v0.regiones.length === 0);
+  // A · activación explícita con clics reales en la barra (pestaña Diagnóstico), reconstrucción y origen visible
+  await seccion(c, 'debug'); await clicEn(c, '.tess-exp-activar'); await sleep(200); await clicEn(c, '.tess-exp-confirmar-si'); await sleep(300); const a1 = await leer();
+  await reconstruir(); await seccion(c, 'creases'); const a2 = await leer(); const v1 = await ventanas(); P.activo = { ...a2, ventanas: v1.regiones, captura: await foto(c, `huecos-${doc}-2-activo`) };
+  V.a2_activacionVisible = pose(a1.modo === 'activo' && a2.origen === 'experimental' && /EXPERIMENTAL/.test(a2.construccion || ''));
+  // B/C · paneles conservados y ventana visible (una región encerrada por perforación)
+  const nEsp = esperado ? esperado.experimental.paneles : 2; V.bc_panelesYVentana = pose(paneles(a2.meta) === nEsp && v1.regiones.length === 1);
+  // B · selección: con una base que NO sea el panel perforado, Shift+clic por el centro de la ventana no cambia la base (el rayo atraviesa el vacío) y
+  //     Shift+clic sobre el material junto a la ventana elige el panel perforado. Si la base elegida resulta ser el perforado, se prueba con otra.
+  { const opciones = await c.eval(`[...document.querySelector('#fold-panel select').options].map((o) => o.value)`); const intentos = []; let ok = false;
+    for (const X of [a2.base, ...opciones.filter((v) => v !== a2.base)].filter((v) => v != null)) { // primero la base actual; si es el panel perforado, las demás
+      await c.eval(`(() => { const s = document.querySelector('#fold-panel select'); s.value = '${X}'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`); await sleep(600); await sinMensaje(c);
+      const w = await ventanas(); if (w.regiones.length !== 1) { intentos.push({ base: X, ventanas: w.regiones.length }); continue; }
+      const [wx, wy] = w.regiones[0].centro; await raton(c, wx, wy, { mod: 8 }); await sleep(400); const b1 = (await leer()).base; await sinMensaje(c);
+      const caja = w.regiones[0].caja, r = await c.eval(`EB.R(EB.$('preview-3d'))`), k = r.w / w.lienzo[0], mx = r.l + (caja[0] - 6) * k;
+      await raton(c, mx, wy, { mod: 8 }); await sleep(400); const b2 = (await leer()).base; await sinMensaje(c);
+      intentos.push({ base: X, trasClicVentana: b1, trasClicMaterial: b2, puntoVentana: [wx, wy], puntoMaterial: [mx, wy] });
+      if (b1 !== X) break; // un clic por el vacío cambió la base: FALLA, no se sigue
+      if (b2 !== X) { ok = esperado ? Number(b2) === esperado.experimental.seleccion.materialP0.elige : true; break; } }
+    P.seleccion = intentos; const u = intentos[intentos.length - 1] || {}; V.b_seleccion = !intentos.length || intentos.every((x) => x.ventanas !== undefined) ? 'NO CONCLUYENTE' : pose(ok && u.trasClicVentana === u.base); }
+  // C · plegado 0°/60°/90°/−60° (capturas), vuelta a 0° con la ventana intacta; cambio de base por la lista sin perder paneles
+  P.plegado = {}; for (const g of [60, 90, -60, 0]) { await plegarConClic(g); P.plegado[g] = { captura: await foto(c, `huecos-${doc}-3-plegado-${g}`), general: await c.eval(`EB.$('fold-all-value').textContent`) }; }
+  const v2 = await ventanas(); const b3 = await leer(); const otra = String(b3.base === '0' ? 1 : 0); await c.eval(`(() => { const s = document.querySelector('#fold-panel select'); s.value = '${otra}'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`); await sleep(900); await sinMensaje(c); await sleep(2300);
+  const b4 = await leer(); const v3 = await ventanas(); P.base = { antes: b3.base, despues: b4.base, panelesDespues: paneles(b4.meta), ventanas: v3.regiones.length };
+  V.c_plegadoYBase = pose(v2.regiones.length === 1 && b4.base === otra && paneles(b4.meta) === nEsp && v3.regiones.length === 1);
+  // D · material Blanco → Kraft → Blanco (sin reconstruir): la ventana sigue, la cámara (caja) no se mueve con el mismo material
+  const m0 = await c.eval(MEDIDA); await seccion(c, 'material'); await clicEn(c, '[data-material=kraft]'); await sleep(800); await clicEn(c, '[data-material=white]'); await sleep(800); await sinMensaje(c); const m1 = await c.eval(MEDIDA); const v4 = await ventanas();
+  P.material = { caja: [m0.caja, m1.caja], ventanas: v4.regiones.length }; V.d_material = v4.regiones.length === 1 ? veredictoCamara(m0, m1, true) : { veredicto: 'FALLA', motivo: 'la ventana no se ve tras el material' };
+  // D · arte real (solo documentos con capas Front/Back): los píxeles de la ventana siguen siendo fondo con el arte cargado
+  if (conArte) { const antes = v4.regiones[0]; await seccion(c, 'artwork'); await clicEn(c, '#refresh-art-btn'); await c.eval(`EB.waitFor(() => !/Scanning|Loading/i.test(EB.$('art-source-pill').textContent), 90000, 'arte')`).catch(() => {}); await sleep(800); await sinMensaje(c);
+    const v5 = await ventanas(); const pill = await c.eval(`EB.$('art-source-pill').textContent`); P.arte = { pill, ventanas: v5.regiones.map((x) => ({ px: x.px, caja: x.caja })), antes: antes && { px: antes.px, caja: antes.caja }, captura: await foto(c, `huecos-${doc}-4-arte`) };
+    V.d_arteNoTapa = /No art/i.test(pill) ? 'NO CONCLUYENTE' : pose(v5.regiones.length >= 1 && antes && Math.abs(v5.regiones[0].px - antes.px) <= 0.1 * antes.px); }
+  // E · espesor 1,50 → 0,25 mm: la ventana sigue (paredes interiores reconstruidas), mismos paneles
+  await seccion(c, 'material'); const campo = (sel, v) => c.eval(`(() => { const n = document.querySelector(${JSON.stringify(sel)}); n.value = ${JSON.stringify(String(v))}; n.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+  await campo('#thickness-visible', '1,5'); await sleep(1200); await sinMensaje(c); const e1 = await leer(); const v6 = await ventanas(); P.espesor15 = { ventanas: v6.regiones.length, paneles: paneles(e1.meta), captura: await foto(c, `huecos-${doc}-5-espesor-1-5`) };
+  await campo('#thickness-visible', '0,25'); await sleep(1200); await sinMensaje(c); const v7 = await ventanas(); V.e_espesor = pose(v6.regiones.length === 1 && paneles(e1.meta) === nEsp && v7.regiones.length === 1);
+  // G · tres reconstrucciones: un oyente por control; vuelta a sombra (legacy, sin ventana) y reactivación; construcción inválida simulada ⇒ fallback legacy visible
+  for (let i = 0; i < 3; i++) await reconstruir(); P.oyentes = {}; for (const id of ['labels-toggle', 'fit-view', 'app-menu-trigger', 'apply-thickness-btn', 'material-preset', 'continue-3d-btn']) { const o = await c.send('Runtime.evaluate', { expression: `document.getElementById('${id}')` }); const l = await c.send('DOMDebugger.getEventListeners', { objectId: o.result.objectId }); P.oyentes[id] = l.listeners.filter((x) => x.type === 'click' || x.type === 'change').length; }
+  const v8 = await ventanas(); await seccion(c, 'debug'); await clicEn(c, '.tess-exp-desactivar'); await sleep(300); await reconstruir(); const g1 = await leer(); const v9 = await ventanas();
+  await seccion(c, 'debug'); await clicEn(c, '.tess-exp-activar'); await sleep(200); await clicEn(c, '.tess-exp-confirmar-si'); await sleep(300); await reconstruir(); const g2 = await leer(); const v10 = await ventanas();
+  await c.eval(`__tessMotorExperimental.simularFallo('buildPanels')`); await reconstruir(); const g3 = await leer(); const v11 = await ventanas(); await c.eval(`__tessMotorExperimental.simularFallo(null)`); await reconstruir(); const g4 = await leer();
+  P.estabilidad = { ventanasTrasReconstruir: v8.regiones.length, sombra: { origen: g1.origen, ventanas: v9.regiones.length }, reactivado: { origen: g2.origen, ventanas: v10.regiones.length }, invalida: { origen: g3.origen, texto: g3.construccion, ventanas: v11.regiones.length }, recuperado: g4.origen };
+  V.g_estabilidad = pose(Object.values(P.oyentes).every((n) => n === 1) && v8.regiones.length === 1 && g1.origen === 'legacy' && v9.regiones.length === 0 && g2.origen === 'experimental' && v10.regiones.length === 1 && g3.origen === 'legacy' && /fallback/i.test(g3.construccion || '') && v11.regiones.length === 0 && g4.origen === 'experimental');
+  R.erroresConsola = errores(c); R.erroresSeleccion = await c.eval(`EB.$('log-area').textContent.split('\\n').filter((l) => /Pick error/.test(l)).length`); V.g_consola = pose(R.erroresConsola.length === 0 && R.erroresSeleccion === 0); await c.close();
+  const todos = Object.values(V).map((x) => (typeof x === 'string' ? x : x.veredicto)); R.veredictoGlobal = todos.includes('FALLA') ? 'FALLA' : todos.includes('NO CONCLUYENTE') ? 'NO CONCLUYENTE' : 'APRUEBA';
+  guardar('huecos-' + doc, R); console.log(JSON.stringify({ doc, veredictos: V, global: R.veredictoGlobal, legacy: [P.legacy.meta, P.legacy.ventanas], activo: [P.activo.meta, P.activo.ventanas.length], seleccion: P.seleccion, estabilidad: P.estabilidad, oyentes: P.oyentes, errores: R.erroresConsola.length }));
+}
+
+// dev.7 — GLB por el diálogo nativo y análisis geométrico; con N0-H, paneles y áreas netas frente a lo esperado. Con el modelo PLANO (preparar sin --plegado).
+async function glbHuecos() {
+  const doc = arg('doc', 'N0-H'); const G = await glb(); const R = { fecha: new Date().toISOString(), doc, glb: G.archivo };
+  if (!G.archivo) { R.veredicto = 'NO EJECUTADO'; guardar('glb-huecos-' + doc, R); console.log(JSON.stringify(R)); process.exitCode = 1; return R; }
+  const A = analizarGlbHuecos(fs.readFileSync(G.archivo.ruta)); const { detalle, ...resumen } = A; R.analisis = resumen; R.detalle = detalle;
+  const netas = doc === 'N0-H' ? ESPERADO_N0H.experimental.neta.slice().sort((a, b) => a - b) : [2900, 3000];
+  R.comprobaciones = { conforme: G.archivo.errores === 0, paneles: A.paneles === netas.length, areasNetas: A.areasSuperiores.every((a, i) => Math.abs(a - netas[i]) <= 0.01 * Math.max(1, netas[i] / 100)), sinDegenerados: A.degenerados === 0, estancas: A.estancas === A.paneles, sinBordesAbiertos: A.abiertas === 0 };
+  R.veredicto = R.comprobaciones.conforme && R.comprobaciones.paneles && R.comprobaciones.areasNetas && R.comprobaciones.sinDegenerados && R.comprobaciones.sinBordesAbiertos ? 'APRUEBA' : 'FALLA';
+  R.nota = 'Conformidad glTF (validador del proyecto) y estanqueidad se informan por separado; una unión en T (KI-40) no es un fallo de conformidad.';
+  guardar('glb-huecos-' + doc, R); console.log(JSON.stringify({ veredicto: R.veredicto, sha256: G.archivo.sha256, ...R.comprobaciones, areas: A.areasSuperiores, uniones: A.uniones, repetidas: A.repetidas })); if (R.veredicto !== 'APRUEBA') process.exitCode = 1; return R;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { const cmd = process.argv[2]; const f = { identidad, caja, arte, glb, tamanos, preparar, menu, 'menu-error': menuError, visor, etiquetas, estado, material, huecos, 'glb-huecos': glbHuecos }[cmd]; if (!f) { console.error('uso: ebony-cep.mjs identidad|preparar|caja|arte|glb|tamanos|menu|menu-error|visor|etiquetas|estado|material|huecos|glb-huecos'); process.exit(2); } f().then(() => process.exit(0)).catch((e) => { console.error('ERROR:', e.message); process.exit(1); }); }
