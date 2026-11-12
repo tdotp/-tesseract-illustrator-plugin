@@ -1,0 +1,10552 @@
+{
+ "herramienta": "tools/a4/glb-clasificar.mjs",
+ "dev7-n0a-activo-60": {
+  "resumen": {
+   "panel": {
+    "mallas": 13,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 6,
+    "repetidas": 0
+   },
+   "arte": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 24,
+    "conFallos": 0,
+    "abiertas": 144,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 0,
+    "triangulos": 0,
+    "orientacionMal": 0,
+    "huecos": 0,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 22,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 6,
+    "abiertas": 0,
+    "interioresManifold": 30,
+    "categoria": "panel",
+    "evidencia": "extrusión: 4+4 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 4,
+      "inferior": 4,
+      "areaSuperiorMm2": 1579.9422,
+      "areaInferiorMm2": 1579.9422,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1579.9422,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": [
+     "KI-40: 6 uniones en T"
+    ]
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 4819.7938,
+      "areaInferiorMm2": 4819.7937,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4819.7938,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 2,
+    "nombre": "mesh_2",
+    "textura": false,
+    "vertices": 10,
+    "triangulos": 16,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 24,
+    "categoria": "panel",
+    "evidencia": "extrusión: 3+3 tapas, 10 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 3,
+      "inferior": 3,
+      "areaSuperiorMm2": 1760.5495,
+      "areaInferiorMm2": 1760.5495,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1760.5495,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 10,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 3,
+    "nombre": "mesh_3",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 4+4 tapas, 12 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 4,
+      "inferior": 4,
+      "areaSuperiorMm2": 4800.1487,
+      "areaInferiorMm2": 4800.1486,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4800.1487,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 12,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 4,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 4,
+    "nombre": "mesh_4",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.5474,
+      "areaInferiorMm2": 665.5475,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.5474,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 5,
+    "nombre": "mesh_5",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250008,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.7165,
+      "areaInferiorMm2": 665.7164,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.7165,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 6,
+    "nombre": "mesh_6",
+    "textura": false,
+    "vertices": 24,
+    "triangulos": 44,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 66,
+    "categoria": "panel",
+    "evidencia": "extrusión: 9+9 tapas, 24 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 9,
+      "inferior": 9,
+      "areaSuperiorMm2": 4794.6031,
+      "areaInferiorMm2": 4794.6031,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4794.6031,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 24,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 2,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 7,
+    "nombre": "mesh_7",
+    "textura": false,
+    "vertices": 18,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 6+6 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 6,
+      "inferior": 6,
+      "areaSuperiorMm2": 1600.0115,
+      "areaInferiorMm2": 1600.0115,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 0,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 16,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 4,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 8,
+    "nombre": "mesh_8",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 316.1638,
+      "areaInferiorMm2": 316.1638,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 316.1638,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 9,
+    "nombre": "mesh_9",
+    "textura": false,
+    "vertices": 12,
+    "triangulos": 20,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 30,
+    "categoria": "panel",
+    "evidencia": "extrusión: 3+3 tapas, 12 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 3,
+      "inferior": 3,
+      "areaSuperiorMm2": 4800.2217,
+      "areaInferiorMm2": 4800.2215,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4800.2217,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 12,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 2,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 10,
+    "nombre": "mesh_10",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250008,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.6816,
+      "areaInferiorMm2": 665.6813,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.6816,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 11,
+    "nombre": "mesh_11",
+    "textura": false,
+    "vertices": 18,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.5825,
+      "areaInferiorMm2": 665.5824,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.5825,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 8,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 12,
+    "nombre": "mesh_12",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 316.2748,
+      "areaInferiorMm2": 316.2748,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 316.2748,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 13,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 146.6174
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -80.0371,
+        0.253,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        0.1898,
+        -57.9274
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        0.1898,
+        -57.9274
+       ],
+       [
+        -80.0371,
+        0.0507,
+        -57.7741
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        0.0507,
+        -57.7741
+       ],
+       [
+        -40.0391,
+        0.0507,
+        -57.7741
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.0507,
+        -57.7741
+       ],
+       [
+        -40.0391,
+        0.1898,
+        -57.9274
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.1898,
+        -57.9274
+       ],
+       [
+        -40.0391,
+        0.253,
+        -58.1244
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.253,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        0.253,
+        -58.1244
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 14,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 146.6174
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -80.0371,
+        -0.003,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        -0.0022,
+        -58.0382
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        -0.0022,
+        -58.0382
+       ],
+       [
+        -80.0371,
+        -0.0773,
+        -57.9958
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        -0.0773,
+        -57.9958
+       ],
+       [
+        -40.0391,
+        -0.0773,
+        -57.9958
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.0773,
+        -57.9958
+       ],
+       [
+        -40.0391,
+        -0.0022,
+        -58.0382
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.0022,
+        -58.0382
+       ],
+       [
+        -40.0391,
+        -0.003,
+        -58.1244
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.003,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        -0.003,
+        -58.1244
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 15,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        12
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.5401,
+        0.253,
+        -97.45
+       ],
+       [
+        -40.5401,
+        0.1898,
+        -97.6471
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        0.1898,
+        -97.6471
+       ],
+       [
+        -40.5401,
+        0.0507,
+        -97.8004
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        0.0507,
+        -97.8004
+       ],
+       [
+        -79.5397,
+        0.0507,
+        -97.8004
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.0507,
+        -97.8004
+       ],
+       [
+        -79.5397,
+        0.1898,
+        -97.6471
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.1898,
+        -97.6471
+       ],
+       [
+        -79.5397,
+        0.253,
+        -97.45
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.253,
+        -97.45
+       ],
+       [
+        -40.5401,
+        0.253,
+        -97.45
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 16,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        12
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.5401,
+        -0.003,
+        -97.45
+       ],
+       [
+        -40.5401,
+        -0.0022,
+        -97.5362
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        -0.0022,
+        -97.5362
+       ],
+       [
+        -40.5401,
+        -0.0773,
+        -97.5787
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        -0.0773,
+        -97.5787
+       ],
+       [
+        -79.5397,
+        -0.0773,
+        -97.5787
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.0773,
+        -97.5787
+       ],
+       [
+        -79.5397,
+        -0.0022,
+        -97.5362
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.0022,
+        -97.5362
+       ],
+       [
+        -79.5397,
+        -0.003,
+        -97.45
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.003,
+        -97.45
+       ],
+       [
+        -40.5401,
+        -0.003,
+        -97.45
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 17,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        20.1804,
+        -121.5348,
+        -27.7208
+       ],
+       [
+        20.1257,
+        -121.7212,
+        -27.6496
+       ]
+      ],
+      [
+       [
+        20.1257,
+        -121.7212,
+        -27.6496
+       ],
+       [
+        20.0053,
+        -121.8888,
+        -27.6332
+       ]
+      ],
+      [
+       [
+        20.0053,
+        -121.8888,
+        -27.6332
+       ],
+       [
+        39.7555,
+        -138.9938,
+        -57.2581
+       ]
+      ],
+      [
+       [
+        39.7555,
+        -138.9938,
+        -57.2581
+       ],
+       [
+        39.8759,
+        -138.8262,
+        -57.2746
+       ]
+      ],
+      [
+       [
+        39.8759,
+        -138.8262,
+        -57.2746
+       ],
+       [
+        39.9307,
+        -138.6398,
+        -57.3457
+       ]
+      ],
+      [
+       [
+        39.9307,
+        -138.6398,
+        -57.3457
+       ],
+       [
+        20.1804,
+        -121.5348,
+        -27.7208
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 18,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9587,
+        -121.5988,
+        -27.8316
+       ],
+       [
+        19.9594,
+        -121.6732,
+        -27.7882
+       ]
+      ],
+      [
+       [
+        19.9594,
+        -121.6732,
+        -27.7882
+       ],
+       [
+        19.8944,
+        -121.7288,
+        -27.7994
+       ]
+      ],
+      [
+       [
+        19.8944,
+        -121.7288,
+        -27.7994
+       ],
+       [
+        39.6447,
+        -138.8338,
+        -57.4244
+       ]
+      ],
+      [
+       [
+        39.6447,
+        -138.8338,
+        -57.4244
+       ],
+       [
+        39.7097,
+        -138.7782,
+        -57.4132
+       ]
+      ],
+      [
+       [
+        39.7097,
+        -138.7782,
+        -57.4132
+       ],
+       [
+        39.709,
+        -138.7038,
+        -57.4566
+       ]
+      ],
+      [
+       [
+        39.709,
+        -138.7038,
+        -57.4566
+       ],
+       [
+        19.9587,
+        -121.5988,
+        -27.8316
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 19,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        11
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        40.1786,
+        -35.0867,
+        -117.6384
+       ],
+       [
+        40.1238,
+        -34.9318,
+        -117.7643
+       ]
+      ],
+      [
+       [
+        40.1238,
+        -34.9318,
+        -117.7643
+       ],
+       [
+        40.0034,
+        -34.8338,
+        -117.9011
+       ]
+      ],
+      [
+       [
+        40.0034,
+        -34.8338,
+        -117.9011
+       ],
+       [
+        20.2531,
+        -17.7288,
+        -88.2762
+       ]
+      ],
+      [
+       [
+        20.2531,
+        -17.7288,
+        -88.2762
+       ],
+       [
+        20.3735,
+        -17.8268,
+        -88.1393
+       ]
+      ],
+      [
+       [
+        20.3735,
+        -17.8268,
+        -88.1393
+       ],
+       [
+        20.4283,
+        -17.9816,
+        -88.0134
+       ]
+      ],
+      [
+       [
+        20.4283,
+        -17.9816,
+        -88.0134
+       ],
+       [
+        40.1786,
+        -35.0867,
+        -117.6384
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 20,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        11
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        39.9568,
+        -35.1507,
+        -117.7492
+       ],
+       [
+        39.9575,
+        -35.0758,
+        -117.792
+       ]
+      ],
+      [
+       [
+        39.9575,
+        -35.0758,
+        -117.792
+       ],
+       [
+        39.8925,
+        -35.0578,
+        -117.8457
+       ]
+      ],
+      [
+       [
+        39.8925,
+        -35.0578,
+        -117.8457
+       ],
+       [
+        20.1422,
+        -17.9528,
+        -88.2207
+       ]
+      ],
+      [
+       [
+        20.1422,
+        -17.9528,
+        -88.2207
+       ],
+       [
+        20.2072,
+        -17.9708,
+        -88.167
+       ]
+      ],
+      [
+       [
+        20.2072,
+        -17.9708,
+        -88.167
+       ],
+       [
+        20.2066,
+        -18.0456,
+        -88.1242
+       ]
+      ],
+      [
+       [
+        20.2066,
+        -18.0456,
+        -88.1242
+       ],
+       [
+        39.9568,
+        -35.1507,
+        -117.7492
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 21,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 1,
+         "distanciaAlMaterialMm": 44.9869
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.537,
+        -121.8539,
+        12.3801
+       ],
+       [
+        -19.537,
+        -121.9171,
+        12.5772
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -121.9171,
+        12.5772
+       ],
+       [
+        -19.537,
+        -122.0561,
+        12.7305
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.0561,
+        12.7305
+       ],
+       [
+        19.4643,
+        -122.0554,
+        12.7283
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.0554,
+        12.7283
+       ],
+       [
+        19.4643,
+        -121.9164,
+        12.575
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -121.9164,
+        12.575
+       ],
+       [
+        19.4643,
+        -121.8531,
+        12.3779
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -121.8531,
+        12.3779
+       ],
+       [
+        -19.537,
+        -121.8539,
+        12.3801
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 22,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 1,
+         "distanciaAlMaterialMm": 44.9869
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.537,
+        -122.1099,
+        12.3801
+       ],
+       [
+        -19.537,
+        -122.1091,
+        12.4663
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.1091,
+        12.4663
+       ],
+       [
+        -19.537,
+        -122.1841,
+        12.5088
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.1841,
+        12.5088
+       ],
+       [
+        19.4643,
+        -122.1834,
+        12.5066
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1834,
+        12.5066
+       ],
+       [
+        19.4643,
+        -122.1084,
+        12.4641
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1084,
+        12.4641
+       ],
+       [
+        19.4643,
+        -122.1091,
+        12.3779
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1091,
+        12.3779
+       ],
+       [
+        -19.537,
+        -122.1099,
+        12.3801
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 23,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 100.6481
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -79.9496,
+        -0.3043,
+        -57.5691
+       ],
+       [
+        -80.1466,
+        -0.3359,
+        -57.6239
+       ]
+      ],
+      [
+       [
+        -80.1466,
+        -0.3359,
+        -57.6239
+       ],
+       [
+        -80.2999,
+        -0.4054,
+        -57.7443
+       ]
+      ],
+      [
+       [
+        -80.2999,
+        -0.4054,
+        -57.7443
+       ],
+       [
+        -80.2965,
+        -104.3293,
+        2.2562
+       ]
+      ],
+      [
+       [
+        -80.2965,
+        -104.3293,
+        2.2562
+       ],
+       [
+        -80.1432,
+        -104.2598,
+        2.3766
+       ]
+      ],
+      [
+       [
+        -80.1432,
+        -104.2598,
+        2.3766
+       ],
+       [
+        -79.9461,
+        -104.2282,
+        2.4314
+       ]
+      ],
+      [
+       [
+        -79.9461,
+        -104.2282,
+        2.4314
+       ],
+       [
+        -79.9496,
+        -0.3043,
+        -57.5691
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 24,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 100.6481
+        }
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -79.9496,
+        -0.4323,
+        -57.7908
+       ],
+       [
+        -80.0358,
+        -0.4319,
+        -57.7902
+       ]
+      ],
+      [
+       [
+        -80.0358,
+        -0.4319,
+        -57.7902
+       ],
+       [
+        -80.0782,
+        -0.4694,
+        -57.8552
+       ]
+      ],
+      [
+       [
+        -80.0782,
+        -0.4694,
+        -57.8552
+       ],
+       [
+        -80.0748,
+        -104.3933,
+        2.1453
+       ]
+      ],
+      [
+       [
+        -80.0748,
+        -104.3933,
+        2.1453
+       ],
+       [
+        -80.0323,
+        -104.3558,
+        2.2103
+       ]
+      ],
+      [
+       [
+        -80.0323,
+        -104.3558,
+        2.2103
+       ],
+       [
+        -79.9461,
+        -104.3562,
+        2.2096
+       ]
+      ],
+      [
+       [
+        -79.9461,
+        -104.3562,
+        2.2096
+       ],
+       [
+        -79.9496,
+        -0.4323,
+        -57.7908
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 25,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 83.0936
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.1231,
+        -104.2282,
+        2.4314
+       ],
+       [
+        -39.9261,
+        -104.2598,
+        2.3766
+       ]
+      ],
+      [
+       [
+        -39.9261,
+        -104.2598,
+        2.3766
+       ],
+       [
+        -39.7728,
+        -104.3293,
+        2.2562
+       ]
+      ],
+      [
+       [
+        -39.7728,
+        -104.3293,
+        2.2562
+       ],
+       [
+        -39.7745,
+        -0.4039,
+        -57.7452
+       ]
+      ],
+      [
+       [
+        -39.7745,
+        -0.4039,
+        -57.7452
+       ],
+       [
+        -39.9278,
+        -0.3344,
+        -57.6248
+       ]
+      ],
+      [
+       [
+        -39.9278,
+        -0.3344,
+        -57.6248
+       ],
+       [
+        -40.1249,
+        -0.3028,
+        -57.57
+       ]
+      ],
+      [
+       [
+        -40.1249,
+        -0.3028,
+        -57.57
+       ],
+       [
+        -40.1231,
+        -104.2282,
+        2.4314
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 26,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 83.0936
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.1231,
+        -104.3562,
+        2.2096
+       ],
+       [
+        -40.037,
+        -104.3558,
+        2.2103
+       ]
+      ],
+      [
+       [
+        -40.037,
+        -104.3558,
+        2.2103
+       ],
+       [
+        -39.9945,
+        -104.3933,
+        2.1453
+       ]
+      ],
+      [
+       [
+        -39.9945,
+        -104.3933,
+        2.1453
+       ],
+       [
+        -39.9962,
+        -0.4679,
+        -57.856
+       ]
+      ],
+      [
+       [
+        -39.9962,
+        -0.4679,
+        -57.856
+       ],
+       [
+        -40.0387,
+        -0.4304,
+        -57.7911
+       ]
+      ],
+      [
+       [
+        -40.0387,
+        -0.4304,
+        -57.7911
+       ],
+       [
+        -40.1249,
+        -0.4308,
+        -57.7917
+       ]
+      ],
+      [
+       [
+        -40.1249,
+        -0.4308,
+        -57.7917
+       ],
+       [
+        -40.1231,
+        -104.3562,
+        2.2096
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 27,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9613,
+        -121.9054,
+        -27.3607
+       ],
+       [
+        19.9613,
+        -121.9179,
+        -27.4265
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -121.9179,
+        -27.4265
+       ],
+       [
+        19.9613,
+        -121.8546,
+        -27.4486
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -121.8546,
+        -27.4486
+       ],
+       [
+        -20.0366,
+        -121.8554,
+        -27.4481
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.8554,
+        -27.4481
+       ],
+       [
+        -20.0366,
+        -121.9186,
+        -27.4261
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.9186,
+        -27.4261
+       ],
+       [
+        -20.0366,
+        -121.9061,
+        -27.3603
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.9061,
+        -27.3603
+       ],
+       [
+        19.9613,
+        -121.9054,
+        -27.3607
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 28,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9613,
+        -122.0334,
+        -27.5824
+       ],
+       [
+        19.9613,
+        -122.1099,
+        -27.5374
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -122.1099,
+        -27.5374
+       ],
+       [
+        19.9613,
+        -122.1106,
+        -27.4486
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -122.1106,
+        -27.4486
+       ],
+       [
+        -20.0366,
+        -122.1114,
+        -27.4481
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.1114,
+        -27.4481
+       ],
+       [
+        -20.0366,
+        -122.1106,
+        -27.5369
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.1106,
+        -27.5369
+       ],
+       [
+        -20.0366,
+        -122.0341,
+        -27.582
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.0341,
+        -27.582
+       ],
+       [
+        19.9613,
+        -122.0334,
+        -27.5824
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 29,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.8738,
+        -121.5473,
+        -27.5675
+       ],
+       [
+        20.0709,
+        -121.5789,
+        -27.6222
+       ]
+      ],
+      [
+       [
+        20.0709,
+        -121.5789,
+        -27.6222
+       ],
+       [
+        20.2242,
+        -121.6484,
+        -27.7426
+       ]
+      ],
+      [
+       [
+        20.2242,
+        -121.6484,
+        -27.7426
+       ],
+       [
+        20.2215,
+        -17.7268,
+        -87.747
+       ]
+      ],
+      [
+       [
+        20.2215,
+        -17.7268,
+        -87.747
+       ],
+       [
+        20.0682,
+        -17.6573,
+        -87.6266
+       ]
+      ],
+      [
+       [
+        20.0682,
+        -17.6573,
+        -87.6266
+       ],
+       [
+        19.8712,
+        -17.6257,
+        -87.5719
+       ]
+      ],
+      [
+       [
+        19.8712,
+        -17.6257,
+        -87.5719
+       ],
+       [
+        19.8738,
+        -121.5473,
+        -27.5675
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 30,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.8738,
+        -121.6753,
+        -27.7892
+       ],
+       [
+        19.96,
+        -121.6749,
+        -27.7885
+       ]
+      ],
+      [
+       [
+        19.96,
+        -121.6749,
+        -27.7885
+       ],
+       [
+        20.0025,
+        -121.7124,
+        -27.8535
+       ]
+      ],
+      [
+       [
+        20.0025,
+        -121.7124,
+        -27.8535
+       ],
+       [
+        19.9998,
+        -17.7908,
+        -87.8579
+       ]
+      ],
+      [
+       [
+        19.9998,
+        -17.7908,
+        -87.8579
+       ],
+       [
+        19.9574,
+        -17.7533,
+        -87.7929
+       ]
+      ],
+      [
+       [
+        19.9574,
+        -17.7533,
+        -87.7929
+       ],
+       [
+        19.8712,
+        -17.7537,
+        -87.7936
+       ]
+      ],
+      [
+       [
+        19.8712,
+        -17.7537,
+        -87.7936
+       ],
+       [
+        19.8738,
+        -121.6753,
+        -27.7892
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 31,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -39.8183,
+        -0.4418,
+        -57.6358
+       ],
+       [
+        -39.8731,
+        -0.4767,
+        -57.6522
+       ]
+      ],
+      [
+       [
+        -39.8731,
+        -0.4767,
+        -57.6522
+       ],
+       [
+        -39.8622,
+        -0.5306,
+        -57.6138
+       ]
+      ],
+      [
+       [
+        -39.8622,
+        -0.5306,
+        -57.6138
+       ],
+       [
+        -20.1128,
+        -17.6358,
+        -87.2369
+       ]
+      ],
+      [
+       [
+        -20.1128,
+        -17.6358,
+        -87.2369
+       ],
+       [
+        -20.1237,
+        -17.5819,
+        -87.2753
+       ]
+      ],
+      [
+       [
+        -20.1237,
+        -17.5819,
+        -87.2753
+       ],
+       [
+        -20.0689,
+        -17.547,
+        -87.2589
+       ]
+      ],
+      [
+       [
+        -20.0689,
+        -17.547,
+        -87.2589
+       ],
+       [
+        -39.8183,
+        -0.4418,
+        -57.6358
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 32,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.04,
+        -0.5058,
+        -57.7467
+       ],
+       [
+        -40.0393,
+        -0.4287,
+        -57.7907
+       ]
+      ],
+      [
+       [
+        -40.0393,
+        -0.4287,
+        -57.7907
+       ],
+       [
+        -39.9731,
+        -0.3706,
+        -57.7801
+       ]
+      ],
+      [
+       [
+        -39.9731,
+        -0.3706,
+        -57.7801
+       ],
+       [
+        -20.2237,
+        -17.4758,
+        -87.4032
+       ]
+      ],
+      [
+       [
+        -20.2237,
+        -17.4758,
+        -87.4032
+       ],
+       [
+        -20.2899,
+        -17.5339,
+        -87.4138
+       ]
+      ],
+      [
+       [
+        -20.2899,
+        -17.5339,
+        -87.4138
+       ],
+       [
+        -20.2906,
+        -17.611,
+        -87.3698
+       ]
+      ],
+      [
+       [
+        -20.2906,
+        -17.611,
+        -87.3698
+       ],
+       [
+        -40.04,
+        -0.5058,
+        -57.7467
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 33,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.8175,
+        -121.5355,
+        -27.7203
+       ],
+       [
+        -19.8723,
+        -121.5322,
+        -27.7587
+       ]
+      ],
+      [
+       [
+        -19.8723,
+        -121.5322,
+        -27.7587
+       ],
+       [
+        -19.8615,
+        -121.4721,
+        -27.7862
+       ]
+      ],
+      [
+       [
+        -19.8615,
+        -121.4721,
+        -27.7862
+       ],
+       [
+        -39.6117,
+        -104.3676,
+        1.8391
+       ]
+      ],
+      [
+       [
+        -39.6117,
+        -104.3676,
+        1.8391
+       ],
+       [
+        -39.6226,
+        -104.4278,
+        1.8665
+       ]
+      ],
+      [
+       [
+        -39.6226,
+        -104.4278,
+        1.8665
+       ],
+       [
+        -39.5678,
+        -104.431,
+        1.9049
+       ]
+      ],
+      [
+       [
+        -39.5678,
+        -104.431,
+        1.9049
+       ],
+       [
+        -19.8175,
+        -121.5355,
+        -27.7203
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 34,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -20.0392,
+        -121.5995,
+        -27.8312
+       ],
+       [
+        -20.0386,
+        -121.6762,
+        -27.7864
+       ]
+      ],
+      [
+       [
+        -20.0386,
+        -121.6762,
+        -27.7864
+       ],
+       [
+        -19.9723,
+        -121.6961,
+        -27.7308
+       ]
+      ],
+      [
+       [
+        -19.9723,
+        -121.6961,
+        -27.7308
+       ],
+       [
+        -39.7226,
+        -104.5916,
+        1.8945
+       ]
+      ],
+      [
+       [
+        -39.7226,
+        -104.5916,
+        1.8945
+       ],
+       [
+        -39.7889,
+        -104.5718,
+        1.8388
+       ]
+      ],
+      [
+       [
+        -39.7889,
+        -104.5718,
+        1.8388
+       ],
+       [
+        -39.7895,
+        -104.495,
+        1.7941
+       ]
+      ],
+      [
+       [
+        -39.7895,
+        -104.495,
+        1.7941
+       ],
+       [
+        -20.0392,
+        -121.5995,
+        -27.8312
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 35,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.8604,
+        -17.6518,
+        -87.6154
+       ],
+       [
+        -19.9262,
+        -17.6581,
+        -87.6262
+       ]
+      ],
+      [
+       [
+        -19.9262,
+        -17.6581,
+        -87.6262
+       ],
+       [
+        -19.9483,
+        -17.6264,
+        -87.5714
+       ]
+      ],
+      [
+       [
+        -19.9483,
+        -17.6264,
+        -87.5714
+       ],
+       [
+        -19.9491,
+        -121.548,
+        -27.567
+       ]
+      ],
+      [
+       [
+        -19.9491,
+        -121.548,
+        -27.567
+       ],
+       [
+        -19.9271,
+        -121.5797,
+        -27.6218
+       ]
+      ],
+      [
+       [
+        -19.9271,
+        -121.5797,
+        -27.6218
+       ],
+       [
+        -19.8613,
+        -121.5734,
+        -27.6109
+       ]
+      ],
+      [
+       [
+        -19.8613,
+        -121.5734,
+        -27.6109
+       ],
+       [
+        -19.8604,
+        -17.6518,
+        -87.6154
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 36,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -20.0821,
+        -17.7158,
+        -87.7262
+       ],
+       [
+        -20.0371,
+        -17.7541,
+        -87.7925
+       ]
+      ],
+      [
+       [
+        -20.0371,
+        -17.7541,
+        -87.7925
+       ],
+       [
+        -19.9483,
+        -17.7544,
+        -87.7931
+       ]
+      ],
+      [
+       [
+        -19.9483,
+        -17.7544,
+        -87.7931
+       ],
+       [
+        -19.9491,
+        -121.6761,
+        -27.7887
+       ]
+      ],
+      [
+       [
+        -19.9491,
+        -121.6761,
+        -27.7887
+       ],
+       [
+        -20.0379,
+        -121.6757,
+        -27.7881
+       ]
+      ],
+      [
+       [
+        -20.0379,
+        -121.6757,
+        -27.7881
+       ],
+       [
+        -20.083,
+        -121.6374,
+        -27.7218
+       ]
+      ],
+      [
+       [
+        -20.083,
+        -121.6374,
+        -27.7218
+       ],
+       [
+        -20.0821,
+        -17.7158,
+        -87.7262
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "dev7-n0a-sombra-60": {
+  "resumen": {
+   "panel": {
+    "mallas": 11,
+    "conFallos": 1,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 6
+   },
+   "arte": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 20,
+    "conFallos": 4,
+    "abiertas": 120,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 0,
+    "triangulos": 0,
+    "orientacionMal": 0,
+    "huecos": 0,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 1580.0794,
+      "areaInferiorMm2": 1580.0794,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1580.0794,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 316.1981,
+      "areaInferiorMm2": 316.1981,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 316.1981,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 2,
+    "nombre": "mesh_2",
+    "textura": false,
+    "vertices": 22,
+    "triangulos": 40,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 60,
+    "categoria": "panel",
+    "evidencia": "extrusión: 9+9 tapas, 22 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 9,
+      "inferior": 9,
+      "areaSuperiorMm2": 4794.3913,
+      "areaInferiorMm2": 4794.3915,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4794.3913,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 22,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 3,
+    "nombre": "mesh_3",
+    "textura": false,
+    "vertices": 12,
+    "triangulos": 20,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 30,
+    "categoria": "panel",
+    "evidencia": "extrusión: 4+4 tapas, 12 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250002,
+     "tapas": {
+      "superior": 4,
+      "inferior": 4,
+      "areaSuperiorMm2": 4800.2246,
+      "areaInferiorMm2": 4800.2245,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4800.2246,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 12,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 4,
+    "nombre": "mesh_4",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250002,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.5823,
+      "areaInferiorMm2": 665.5822,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.5823,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 5,
+    "nombre": "mesh_5",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 28,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 42,
+    "categoria": "panel",
+    "evidencia": "extrusión: 6+6 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250002,
+     "tapas": {
+      "superior": 6,
+      "inferior": 6,
+      "areaSuperiorMm2": 666.4333,
+      "areaInferiorMm2": 666.4333,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 666.4333,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 16,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 6,
+    "nombre": "mesh_6",
+    "textura": false,
+    "vertices": 10,
+    "triangulos": 16,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 24,
+    "categoria": "panel",
+    "evidencia": "extrusión: 3+3 tapas, 10 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250002,
+     "tapas": {
+      "superior": 3,
+      "inferior": 3,
+      "areaSuperiorMm2": 4770.579,
+      "areaInferiorMm2": 4770.5787,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4770.579,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 10,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 7,
+    "nombre": "mesh_7",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 4829.852,
+      "areaInferiorMm2": 4829.8519,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4829.852,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 8,
+    "nombre": "mesh_8",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 1760.3416,
+      "areaInferiorMm2": 1760.3411,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1760.3416,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 9,
+    "nombre": "mesh_9",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 6,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 45,
+    "categoria": "panel",
+    "evidencia": "extrusión: 7+7 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [
+     "6 aristas dirigidas repetidas",
+     "4 paredes sin arista de contorno en su tapa"
+    ],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 7,
+      "inferior": 7,
+      "areaSuperiorMm2": 1918.9727,
+      "areaInferiorMm2": 1918.9727,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1918.9727,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 4,
+      "alturaMal": 0,
+      "porHueco": [],
+      "detalleSinArista": [
+       {
+        "areaMm2": 4.875,
+        "alturaMinMm": 0.25,
+        "aristaMm": 39,
+        "verticesEnTapa": 2
+       },
+       {
+        "areaMm2": 4.875,
+        "alturaMinMm": 0.25,
+        "aristaMm": 39,
+        "verticesEnTapa": 2
+       },
+       {
+        "areaMm2": 4.875,
+        "alturaMinMm": 0.25,
+        "aristaMm": 39,
+        "verticesEnTapa": 2
+       },
+       {
+        "areaMm2": 4.875,
+        "alturaMinMm": 0.25,
+        "aristaMm": 39,
+        "verticesEnTapa": 2
+       }
+      ]
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 10,
+    "nombre": "mesh_10",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 28,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 42,
+    "categoria": "panel",
+    "evidencia": "extrusión: 6+6 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 6,
+      "inferior": 6,
+      "areaSuperiorMm2": 666.4683,
+      "areaInferiorMm2": 666.4683,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 666.4683,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 16,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 11,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0031,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.0031,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -3.3881,
+        0.253,
+        96.6073
+       ],
+       [
+        -3.3881,
+        0.1898,
+        96.8044
+       ]
+      ],
+      [
+       [
+        -3.3881,
+        0.1898,
+        96.8044
+       ],
+       [
+        -3.3881,
+        0.0507,
+        96.9577
+       ]
+      ],
+      [
+       [
+        -3.3881,
+        0.0507,
+        96.9577
+       ],
+       [
+        35.615,
+        0.0507,
+        96.9577
+       ]
+      ],
+      [
+       [
+        35.615,
+        0.0507,
+        96.9577
+       ],
+       [
+        35.615,
+        0.1898,
+        96.8044
+       ]
+      ],
+      [
+       [
+        35.615,
+        0.1898,
+        96.8044
+       ],
+       [
+        35.615,
+        0.253,
+        96.6073
+       ]
+      ],
+      [
+       [
+        35.615,
+        0.253,
+        96.6073
+       ],
+       [
+        -3.3881,
+        0.253,
+        96.6073
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 12,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0031,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.0031,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -3.3881,
+        -0.003,
+        96.6073
+       ],
+       [
+        -3.3881,
+        -0.0022,
+        96.6935
+       ]
+      ],
+      [
+       [
+        -3.3881,
+        -0.0022,
+        96.6935
+       ],
+       [
+        -3.3881,
+        -0.0773,
+        96.736
+       ]
+      ],
+      [
+       [
+        -3.3881,
+        -0.0773,
+        96.736
+       ],
+       [
+        35.615,
+        -0.0773,
+        96.736
+       ]
+      ],
+      [
+       [
+        35.615,
+        -0.0773,
+        96.736
+       ],
+       [
+        35.615,
+        -0.0022,
+        96.6935
+       ]
+      ],
+      [
+       [
+        35.615,
+        -0.0022,
+        96.6935
+       ],
+       [
+        35.615,
+        -0.003,
+        96.6073
+       ]
+      ],
+      [
+       [
+        35.615,
+        -0.003,
+        96.6073
+       ],
+       [
+        -3.3881,
+        -0.003,
+        96.6073
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 13,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.1089,
+        0.253,
+        56.7809
+       ],
+       [
+        36.1089,
+        0.1898,
+        56.5838
+       ]
+      ],
+      [
+       [
+        36.1089,
+        0.1898,
+        56.5838
+       ],
+       [
+        36.1089,
+        0.0507,
+        56.4305
+       ]
+      ],
+      [
+       [
+        36.1089,
+        0.0507,
+        56.4305
+       ],
+       [
+        -3.8891,
+        0.0507,
+        56.4305
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        0.0507,
+        56.4305
+       ],
+       [
+        -3.8891,
+        0.1898,
+        56.5838
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        0.1898,
+        56.5838
+       ],
+       [
+        -3.8891,
+        0.253,
+        56.7809
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        0.253,
+        56.7809
+       ],
+       [
+        36.1089,
+        0.253,
+        56.7809
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 14,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.1089,
+        -0.003,
+        56.7809
+       ],
+       [
+        36.1089,
+        -0.0022,
+        56.6947
+       ]
+      ],
+      [
+       [
+        36.1089,
+        -0.0022,
+        56.6947
+       ],
+       [
+        36.1089,
+        -0.0773,
+        56.6522
+       ]
+      ],
+      [
+       [
+        36.1089,
+        -0.0773,
+        56.6522
+       ],
+       [
+        -3.8891,
+        -0.0773,
+        56.6522
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        -0.0773,
+        56.6522
+       ],
+       [
+        -3.8891,
+        -0.0022,
+        56.6947
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        -0.0022,
+        56.6947
+       ],
+       [
+        -3.8891,
+        -0.003,
+        56.7809
+       ]
+      ],
+      [
+       [
+        -3.8891,
+        -0.003,
+        56.7809
+       ],
+       [
+        36.1089,
+        -0.003,
+        56.7809
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 15,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [
+     "carriles no apoyados en dos paneles distintos ([[],[7]])"
+    ],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [],
+       "cara": [],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 6,
+         "distanciaAlMaterialMm": 0.1595
+        }
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -24.0616,
+        -17.6539,
+        86.2688
+       ],
+       [
+        -23.9958,
+        -17.6601,
+        86.2797
+       ]
+      ],
+      [
+       [
+        -23.9958,
+        -17.6601,
+        86.2797
+       ],
+       [
+        -23.9738,
+        -17.6285,
+        86.2249
+       ]
+      ],
+      [
+       [
+        -23.9738,
+        -17.6285,
+        86.2249
+       ],
+       [
+        -23.9738,
+        -121.5524,
+        26.2244
+       ]
+      ],
+      [
+       [
+        -23.9738,
+        -121.5524,
+        26.2244
+       ],
+       [
+        -23.9958,
+        -121.584,
+        26.2792
+       ]
+      ],
+      [
+       [
+        -23.9958,
+        -121.584,
+        26.2792
+       ],
+       [
+        -24.0616,
+        -121.5778,
+        26.2683
+       ]
+      ],
+      [
+       [
+        -24.0616,
+        -121.5778,
+        26.2683
+       ],
+       [
+        -24.0616,
+        -17.6539,
+        86.2688
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 16,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [
+     "carriles no apoyados en dos paneles distintos ([[],[7]])"
+    ],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [],
+       "cara": [],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 6,
+         "distanciaAlMaterialMm": 0.1595
+        }
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -23.8399,
+        -17.7179,
+        86.3797
+       ],
+       [
+        -23.885,
+        -17.7561,
+        86.4459
+       ]
+      ],
+      [
+       [
+        -23.885,
+        -17.7561,
+        86.4459
+       ],
+       [
+        -23.9738,
+        -17.7565,
+        86.4466
+       ]
+      ],
+      [
+       [
+        -23.9738,
+        -17.7565,
+        86.4466
+       ],
+       [
+        -23.9738,
+        -121.6804,
+        26.4461
+       ]
+      ],
+      [
+       [
+        -23.9738,
+        -121.6804,
+        26.4461
+       ],
+       [
+        -23.885,
+        -121.68,
+        26.4455
+       ]
+      ],
+      [
+       [
+        -23.885,
+        -121.68,
+        26.4455
+       ],
+       [
+        -23.8399,
+        -121.6418,
+        26.3792
+       ]
+      ],
+      [
+       [
+        -23.8399,
+        -121.6418,
+        26.3792
+       ],
+       [
+        -23.8399,
+        -17.7179,
+        86.3797
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 17,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 40.0015,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 40.0015,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -4.1046,
+        -0.4464,
+        56.2896
+       ],
+       [
+        -4.0499,
+        -0.4813,
+        56.3059
+       ]
+      ],
+      [
+       [
+        -4.0499,
+        -0.4813,
+        56.3059
+       ],
+       [
+        -4.0607,
+        -0.5351,
+        56.2676
+       ]
+      ],
+      [
+       [
+        -4.0607,
+        -0.5351,
+        56.2676
+       ],
+       [
+        -24.0615,
+        -17.8563,
+        86.2687
+       ]
+      ],
+      [
+       [
+        -24.0615,
+        -17.8563,
+        86.2687
+       ],
+       [
+        -24.0506,
+        -17.8024,
+        86.3071
+       ]
+      ],
+      [
+       [
+        -24.0506,
+        -17.8024,
+        86.3071
+       ],
+       [
+        -24.1054,
+        -17.7675,
+        86.2907
+       ]
+      ],
+      [
+       [
+        -24.1054,
+        -17.7675,
+        86.2907
+       ],
+       [
+        -4.1046,
+        -0.4464,
+        56.2896
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 18,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 40.0015,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 40.0015,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -3.8829,
+        -0.5104,
+        56.4004
+       ],
+       [
+        -3.8836,
+        -0.4333,
+        56.4445
+       ]
+      ],
+      [
+       [
+        -3.8836,
+        -0.4333,
+        56.4445
+       ],
+       [
+        -3.9499,
+        -0.3751,
+        56.4339
+       ]
+      ],
+      [
+       [
+        -3.9499,
+        -0.3751,
+        56.4339
+       ],
+       [
+        -23.9506,
+        -17.6963,
+        86.435
+       ]
+      ],
+      [
+       [
+        -23.9506,
+        -17.6963,
+        86.435
+       ],
+       [
+        -23.8843,
+        -17.7544,
+        86.4456
+       ]
+      ],
+      [
+       [
+        -23.8843,
+        -17.7544,
+        86.4456
+       ],
+       [
+        -23.8837,
+        -17.8315,
+        86.4016
+       ]
+      ],
+      [
+       [
+        -23.8837,
+        -17.8315,
+        86.4016
+       ],
+       [
+        -3.8829,
+        -0.5104,
+        56.4004
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 19,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -63.7968,
+        -121.5524,
+        26.2244
+       ],
+       [
+        -63.9938,
+        -121.584,
+        26.2792
+       ]
+      ],
+      [
+       [
+        -63.9938,
+        -121.584,
+        26.2792
+       ],
+       [
+        -64.1471,
+        -121.6535,
+        26.3996
+       ]
+      ],
+      [
+       [
+        -64.1471,
+        -121.6535,
+        26.3996
+       ],
+       [
+        -64.1471,
+        -17.7296,
+        86.4001
+       ]
+      ],
+      [
+       [
+        -64.1471,
+        -17.7296,
+        86.4001
+       ],
+       [
+        -63.9938,
+        -17.6601,
+        86.2797
+       ]
+      ],
+      [
+       [
+        -63.9938,
+        -17.6601,
+        86.2797
+       ],
+       [
+        -63.7968,
+        -17.6285,
+        86.2249
+       ]
+      ],
+      [
+       [
+        -63.7968,
+        -17.6285,
+        86.2249
+       ],
+       [
+        -63.7968,
+        -121.5524,
+        26.2244
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 20,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.0009,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -63.7968,
+        -121.6804,
+        26.4461
+       ],
+       [
+        -63.8829,
+        -121.68,
+        26.4455
+       ]
+      ],
+      [
+       [
+        -63.8829,
+        -121.68,
+        26.4455
+       ],
+       [
+        -63.9254,
+        -121.7175,
+        26.5105
+       ]
+      ],
+      [
+       [
+        -63.9254,
+        -121.7175,
+        26.5105
+       ],
+       [
+        -63.9254,
+        -17.7936,
+        86.5109
+       ]
+      ],
+      [
+       [
+        -63.9254,
+        -17.7936,
+        86.5109
+       ],
+       [
+        -63.8829,
+        -17.7561,
+        86.4459
+       ]
+      ],
+      [
+       [
+        -63.8829,
+        -17.7561,
+        86.4459
+       ],
+       [
+        -63.7968,
+        -17.7565,
+        86.4466
+       ]
+      ],
+      [
+       [
+        -63.7968,
+        -17.7565,
+        86.4466
+       ],
+       [
+        -63.7968,
+        -121.6804,
+        26.4461
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 21,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [
+     "carriles no apoyados en dos paneles distintos ([[9],[]])"
+    ],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [],
+       "cara": [],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 7,
+         "distanciaAlMaterialMm": 0.4099
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -63.8842,
+        -121.9074,
+        26.0195
+       ],
+       [
+        -63.8842,
+        -121.9199,
+        26.0853
+       ]
+      ],
+      [
+       [
+        -63.8842,
+        -121.9199,
+        26.0853
+       ],
+       [
+        -63.8842,
+        -121.8567,
+        26.1073
+       ]
+      ],
+      [
+       [
+        -63.8842,
+        -121.8567,
+        26.1073
+       ],
+       [
+        -23.8863,
+        -121.8567,
+        26.1073
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -121.8567,
+        26.1073
+       ],
+       [
+        -23.8863,
+        -121.9199,
+        26.0853
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -121.9199,
+        26.0853
+       ],
+       [
+        -23.8863,
+        -121.9074,
+        26.0195
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -121.9074,
+        26.0195
+       ],
+       [
+        -63.8842,
+        -121.9074,
+        26.0195
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 22,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [
+     "carriles no apoyados en dos paneles distintos ([[9],[]])"
+    ],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [],
+       "cara": [],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 7,
+         "distanciaAlMaterialMm": 0.4099
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -63.8842,
+        -122.0354,
+        26.2412
+       ],
+       [
+        -63.8842,
+        -122.1119,
+        26.1961
+       ]
+      ],
+      [
+       [
+        -63.8842,
+        -122.1119,
+        26.1961
+       ],
+       [
+        -63.8842,
+        -122.1127,
+        26.1073
+       ]
+      ],
+      [
+       [
+        -63.8842,
+        -122.1127,
+        26.1073
+       ],
+       [
+        -23.8863,
+        -122.1127,
+        26.1073
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -122.1127,
+        26.1073
+       ],
+       [
+        -23.8863,
+        -122.1119,
+        26.1961
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -122.1119,
+        26.1961
+       ],
+       [
+        -23.8863,
+        -122.0354,
+        26.2412
+       ]
+      ],
+      [
+       [
+        -23.8863,
+        -122.0354,
+        26.2412
+       ],
+       [
+        -63.8842,
+        -122.0354,
+        26.2412
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 23,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.0214,
+        -0.3073,
+        56.2238
+       ],
+       [
+        36.2185,
+        -0.339,
+        56.2785
+       ]
+      ],
+      [
+       [
+        36.2185,
+        -0.339,
+        56.2785
+       ],
+       [
+        36.3718,
+        -0.4085,
+        56.399
+       ]
+      ],
+      [
+       [
+        36.3718,
+        -0.4085,
+        56.399
+       ],
+       [
+        36.3718,
+        -104.3324,
+        -3.6015
+       ]
+      ],
+      [
+       [
+        36.3718,
+        -104.3324,
+        -3.6015
+       ],
+       [
+        36.2185,
+        -104.2629,
+        -3.7219
+       ]
+      ],
+      [
+       [
+        36.2185,
+        -104.2629,
+        -3.7219
+       ],
+       [
+        36.0214,
+        -104.2312,
+        -3.7767
+       ]
+      ],
+      [
+       [
+        36.0214,
+        -104.2312,
+        -3.7767
+       ],
+       [
+        36.0214,
+        -0.3073,
+        56.2238
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 24,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.0214,
+        -0.4353,
+        56.4455
+       ],
+       [
+        36.1076,
+        -0.435,
+        56.4448
+       ]
+      ],
+      [
+       [
+        36.1076,
+        -0.435,
+        56.4448
+       ],
+       [
+        36.1501,
+        -0.4725,
+        56.5098
+       ]
+      ],
+      [
+       [
+        36.1501,
+        -0.4725,
+        56.5098
+       ],
+       [
+        36.1501,
+        -104.3964,
+        -3.4907
+       ]
+      ],
+      [
+       [
+        36.1501,
+        -104.3964,
+        -3.4907
+       ],
+       [
+        36.1076,
+        -104.3589,
+        -3.5557
+       ]
+      ],
+      [
+       [
+        36.1076,
+        -104.3589,
+        -3.5557
+       ],
+       [
+        36.0214,
+        -104.3592,
+        -3.555
+       ]
+      ],
+      [
+       [
+        36.0214,
+        -104.3592,
+        -3.555
+       ],
+       [
+        36.0214,
+        -0.4353,
+        56.4455
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 25,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -3.798,
+        -104.2312,
+        -3.7767
+       ],
+       [
+        -3.9951,
+        -104.2629,
+        -3.7219
+       ]
+      ],
+      [
+       [
+        -3.9951,
+        -104.2629,
+        -3.7219
+       ],
+       [
+        -4.1484,
+        -104.3324,
+        -3.6015
+       ]
+      ],
+      [
+       [
+        -4.1484,
+        -104.3324,
+        -3.6015
+       ],
+       [
+        -4.1484,
+        -0.4085,
+        56.399
+       ]
+      ],
+      [
+       [
+        -4.1484,
+        -0.4085,
+        56.399
+       ],
+       [
+        -3.9951,
+        -0.339,
+        56.2785
+       ]
+      ],
+      [
+       [
+        -3.9951,
+        -0.339,
+        56.2785
+       ],
+       [
+        -3.798,
+        -0.3073,
+        56.2238
+       ]
+      ],
+      [
+       [
+        -3.798,
+        -0.3073,
+        56.2238
+       ],
+       [
+        -3.798,
+        -104.2312,
+        -3.7767
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 26,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -3.798,
+        -104.3592,
+        -3.555
+       ],
+       [
+        -3.8842,
+        -104.3589,
+        -3.5557
+       ]
+      ],
+      [
+       [
+        -3.8842,
+        -104.3589,
+        -3.5557
+       ],
+       [
+        -3.9267,
+        -104.3964,
+        -3.4907
+       ]
+      ],
+      [
+       [
+        -3.9267,
+        -104.3964,
+        -3.4907
+       ],
+       [
+        -3.9267,
+        -0.4725,
+        56.5098
+       ]
+      ],
+      [
+       [
+        -3.9267,
+        -0.4725,
+        56.5098
+       ],
+       [
+        -3.8842,
+        -0.435,
+        56.4448
+       ]
+      ],
+      [
+       [
+        -3.8842,
+        -0.435,
+        56.4448
+       ],
+       [
+        -3.798,
+        -0.4353,
+        56.4455
+       ]
+      ],
+      [
+       [
+        -3.798,
+        -0.4353,
+        56.4455
+       ],
+       [
+        -3.798,
+        -104.3592,
+        -3.555
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 27,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        56.3288,
+        -121.5398,
+        26.3777
+       ],
+       [
+        56.274,
+        -121.7263,
+        26.3066
+       ]
+      ],
+      [
+       [
+        56.274,
+        -121.7263,
+        26.3066
+       ],
+       [
+        56.1536,
+        -121.8938,
+        26.2901
+       ]
+      ],
+      [
+       [
+        56.1536,
+        -121.8938,
+        26.2901
+       ],
+       [
+        36.4033,
+        -104.7896,
+        -3.3353
+       ]
+      ],
+      [
+       [
+        36.4033,
+        -104.7896,
+        -3.3353
+       ],
+       [
+        36.5237,
+        -104.6221,
+        -3.3188
+       ]
+      ],
+      [
+       [
+        36.5237,
+        -104.6221,
+        -3.3188
+       ],
+       [
+        36.5785,
+        -104.4356,
+        -3.2477
+       ]
+      ],
+      [
+       [
+        36.5785,
+        -104.4356,
+        -3.2477
+       ],
+       [
+        56.3288,
+        -121.5398,
+        26.3777
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 28,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        56.1071,
+        -121.6039,
+        26.4886
+       ],
+       [
+        56.1077,
+        -121.6783,
+        26.4452
+       ]
+      ],
+      [
+       [
+        56.1077,
+        -121.6783,
+        26.4452
+       ],
+       [
+        56.0427,
+        -121.7338,
+        26.4564
+       ]
+      ],
+      [
+       [
+        56.0427,
+        -121.7338,
+        26.4564
+       ],
+       [
+        36.2925,
+        -104.6296,
+        -3.169
+       ]
+      ],
+      [
+       [
+        36.2925,
+        -104.6296,
+        -3.169
+       ],
+       [
+        36.3574,
+        -104.5741,
+        -3.1803
+       ]
+      ],
+      [
+       [
+        36.3574,
+        -104.5741,
+        -3.1803
+       ],
+       [
+        36.3568,
+        -104.4996,
+        -3.1368
+       ]
+      ],
+      [
+       [
+        36.3568,
+        -104.4996,
+        -3.1368
+       ],
+       [
+        56.1071,
+        -121.6039,
+        26.4886
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 29,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.328,
+        -0.4464,
+        56.2896
+       ],
+       [
+        36.2732,
+        -0.2915,
+        56.4155
+       ]
+      ],
+      [
+       [
+        36.2732,
+        -0.2915,
+        56.4155
+       ],
+       [
+        36.1528,
+        -0.1935,
+        56.5523
+       ]
+      ],
+      [
+       [
+        36.1528,
+        -0.1935,
+        56.5523
+       ],
+       [
+        55.9031,
+        -17.2978,
+        86.1778
+       ]
+      ],
+      [
+       [
+        55.9031,
+        -17.2978,
+        86.1778
+       ],
+       [
+        56.0235,
+        -17.3958,
+        86.0409
+       ]
+      ],
+      [
+       [
+        56.0235,
+        -17.3958,
+        86.0409
+       ],
+       [
+        56.0783,
+        -17.5506,
+        85.915
+       ]
+      ],
+      [
+       [
+        56.0783,
+        -17.5506,
+        85.915
+       ],
+       [
+        36.328,
+        -0.4464,
+        56.2896
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 30,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        36.1063,
+        -0.5104,
+        56.4004
+       ],
+       [
+        36.107,
+        -0.4355,
+        56.4432
+       ]
+      ],
+      [
+       [
+        36.107,
+        -0.4355,
+        56.4432
+       ],
+       [
+        36.042,
+        -0.4175,
+        56.4969
+       ]
+      ],
+      [
+       [
+        36.042,
+        -0.4175,
+        56.4969
+       ],
+       [
+        55.7922,
+        -17.5218,
+        86.1223
+       ]
+      ],
+      [
+       [
+        55.7922,
+        -17.5218,
+        86.1223
+       ],
+       [
+        55.8572,
+        -17.5398,
+        86.0686
+       ]
+      ],
+      [
+       [
+        55.8572,
+        -17.5398,
+        86.0686
+       ],
+       [
+        55.8566,
+        -17.6146,
+        86.0258
+       ]
+      ],
+      [
+       [
+        55.8566,
+        -17.6146,
+        86.0258
+       ],
+       [
+        36.1063,
+        -0.5104,
+        56.4004
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "dev7-n0h-activo-plano": {
+  "resumen": {
+   "panel": {
+    "mallas": 2,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "arte": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 1,
+    "triangulos": 8,
+    "orientacionMal": 0,
+    "huecos": 1,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 8+8 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 8,
+      "inferior": 8,
+      "areaSuperiorMm2": 2400,
+      "areaInferiorMm2": 2400,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 3199.9999,
+      "huecos": [
+       799.9999
+      ]
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 8,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": [
+       {
+        "triangulos": 8,
+        "area": 30,
+        "orientacionMal": 0
+       }
+      ]
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 3199.9998,
+      "areaInferiorMm2": 3199.9998,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 3199.9998,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   }
+  ]
+ },
+ "dev7-n0b-activo-plano": {
+  "resumen": {
+   "panel": {
+    "mallas": 2,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "arte": {
+    "mallas": 4,
+    "conFallos": 0,
+    "abiertas": 24,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 1,
+    "triangulos": 8,
+    "orientacionMal": 0,
+    "huecos": 1,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 8+8 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 8,
+      "inferior": 8,
+      "areaSuperiorMm2": 2900.0001,
+      "areaInferiorMm2": 2900.0001,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 3000.0001,
+      "huecos": [
+       100
+      ]
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 8,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": [
+       {
+        "triangulos": 8,
+        "area": 10,
+        "orientacionMal": 0
+       }
+      ]
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": true,
+    "vertices": 8,
+    "triangulos": 8,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 8,
+    "interioresManifold": 8,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 0,
+     "cara": "inferior",
+     "offsetMm": 0.08,
+     "lazosArte": 2,
+     "lazosCara": 2,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 2,
+    "nombre": "mesh_2",
+    "textura": true,
+    "vertices": 8,
+    "triangulos": 8,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 8,
+    "interioresManifold": 8,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 0,
+     "cara": "superior",
+     "offsetMm": 0.08,
+     "lazosArte": 2,
+     "lazosCara": 2,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 3,
+    "nombre": "mesh_3",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 2999.9996,
+      "areaInferiorMm2": 2999.9996,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 2999.9996,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 4,
+    "nombre": "mesh_4",
+    "textura": true,
+    "vertices": 4,
+    "triangulos": 2,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 4,
+    "interioresManifold": 1,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 3,
+     "cara": "inferior",
+     "offsetMm": 0.08,
+     "lazosArte": 1,
+     "lazosCara": 1,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 5,
+    "nombre": "mesh_5",
+    "textura": true,
+    "vertices": 4,
+    "triangulos": 2,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 4,
+    "interioresManifold": 1,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 3,
+     "cara": "superior",
+     "offsetMm": 0.08,
+     "lazosArte": 1,
+     "lazosCara": 1,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   }
+  ]
+ },
+ "dev7-n0b-activo-60": {
+  "resumen": {
+   "panel": {
+    "mallas": 2,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "arte": {
+    "mallas": 4,
+    "conFallos": 0,
+    "abiertas": 24,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 2,
+    "conFallos": 0,
+    "abiertas": 12,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 1,
+    "triangulos": 8,
+    "orientacionMal": 0,
+    "huecos": 1,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 16,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 8+8 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 8,
+      "inferior": 8,
+      "areaSuperiorMm2": 2900.0001,
+      "areaInferiorMm2": 2900.0001,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 3000.0001,
+      "huecos": [
+       100
+      ]
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 8,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": [
+       {
+        "triangulos": 8,
+        "area": 10,
+        "orientacionMal": 0
+       }
+      ]
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": true,
+    "vertices": 8,
+    "triangulos": 8,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 8,
+    "interioresManifold": 8,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 0,
+     "cara": "inferior",
+     "offsetMm": 0.08,
+     "lazosArte": 2,
+     "lazosCara": 2,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 2,
+    "nombre": "mesh_2",
+    "textura": true,
+    "vertices": 8,
+    "triangulos": 8,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 8,
+    "interioresManifold": 8,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 0,
+     "panel": 0,
+     "cara": "superior",
+     "offsetMm": 0.08,
+     "lazosArte": 2,
+     "lazosCara": 2,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 3,
+    "nombre": "mesh_3",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 2999.9996,
+      "areaInferiorMm2": 2999.9995,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 2999.9996,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 4,
+    "nombre": "mesh_4",
+    "textura": true,
+    "vertices": 4,
+    "triangulos": 2,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 4,
+    "interioresManifold": 1,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 3.886e-15,
+     "panel": 3,
+     "cara": "inferior",
+     "offsetMm": 0.08,
+     "lazosArte": 1,
+     "lazosCara": 1,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 5,
+    "nombre": "mesh_5",
+    "textura": true,
+    "vertices": 4,
+    "triangulos": 2,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 4,
+    "interioresManifold": 1,
+    "categoria": "arte",
+    "evidencia": "material con baseColorTexture",
+    "fallos": [],
+    "arte": {
+     "planaMm": 1.582e-15,
+     "panel": 3,
+     "cara": "superior",
+     "offsetMm": 0.08,
+     "lazosArte": 1,
+     "lazosCara": 1,
+     "verticesContornoFueraDeLaCara": 0,
+     "triangulosSobreHueco": 0
+    }
+   },
+   {
+    "nodo": 6,
+    "nombre": "foldBridgeTop",
+    "textura": true,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 60,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 60,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -0.0875,
+        0.253,
+        -30
+       ],
+       [
+        -0.1096,
+        0.1898,
+        -30
+       ]
+      ],
+      [
+       [
+        -0.1096,
+        0.1898,
+        -30
+       ],
+       [
+        -0.1754,
+        0.2023,
+        -30
+       ]
+      ],
+      [
+       [
+        -0.1754,
+        0.2023,
+        -30
+       ],
+       [
+        -0.1754,
+        0.2023,
+        30
+       ]
+      ],
+      [
+       [
+        -0.1754,
+        0.2023,
+        30
+       ],
+       [
+        -0.1096,
+        0.1898,
+        30
+       ]
+      ],
+      [
+       [
+        -0.1096,
+        0.1898,
+        30
+       ],
+       [
+        -0.0875,
+        0.253,
+        30
+       ]
+      ],
+      [
+       [
+        -0.0875,
+        0.253,
+        30
+       ],
+       [
+        -0.0875,
+        0.253,
+        -30
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 7,
+    "nombre": "foldBridgeBottom",
+    "textura": true,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 60,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 60,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -0.0875,
+        -0.003,
+        -30
+       ],
+       [
+        0.0013,
+        -0.0022,
+        -30
+       ]
+      ],
+      [
+       [
+        0.0013,
+        -0.0022,
+        -30
+       ],
+       [
+        0.0464,
+        0.0743,
+        -30
+       ]
+      ],
+      [
+       [
+        0.0464,
+        0.0743,
+        -30
+       ],
+       [
+        0.0464,
+        0.0743,
+        30
+       ]
+      ],
+      [
+       [
+        0.0464,
+        0.0743,
+        30
+       ],
+       [
+        0.0013,
+        -0.0022,
+        30
+       ]
+      ],
+      [
+       [
+        0.0013,
+        -0.0022,
+        30
+       ],
+       [
+        -0.0875,
+        -0.003,
+        30
+       ]
+      ],
+      [
+       [
+        -0.0875,
+        -0.003,
+        30
+       ],
+       [
+        -0.0875,
+        -0.003,
+        -30
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "banco-glb-activo60 (e873a319)": {
+  "resumen": {
+   "panel": {
+    "mallas": 13,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 6,
+    "repetidas": 0
+   },
+   "arte": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "puente": {
+    "mallas": 24,
+    "conFallos": 0,
+    "abiertas": 144,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "otra": {
+    "mallas": 0,
+    "conFallos": 0,
+    "abiertas": 0,
+    "uniones": 0,
+    "repetidas": 0
+   },
+   "paredInterior": {
+    "paneles": 0,
+    "triangulos": 0,
+    "orientacionMal": 0,
+    "huecos": 0,
+    "huecosSinPared": 0
+   }
+  },
+  "mallas": [
+   {
+    "nodo": 0,
+    "nombre": "mesh_0",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 22,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 6,
+    "abiertas": 0,
+    "interioresManifold": 30,
+    "categoria": "panel",
+    "evidencia": "extrusión: 4+4 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 4,
+      "inferior": 4,
+      "areaSuperiorMm2": 1579.9422,
+      "areaInferiorMm2": 1579.9422,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1579.9422,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": [
+     "KI-40: 6 uniones en T"
+    ]
+   },
+   {
+    "nodo": 1,
+    "nombre": "mesh_1",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 4819.7938,
+      "areaInferiorMm2": 4819.7937,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4819.7938,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 2,
+    "nombre": "mesh_2",
+    "textura": false,
+    "vertices": 10,
+    "triangulos": 16,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 24,
+    "categoria": "panel",
+    "evidencia": "extrusión: 3+3 tapas, 10 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 3,
+      "inferior": 3,
+      "areaSuperiorMm2": 1760.5495,
+      "areaInferiorMm2": 1760.5495,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 1760.5495,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 10,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 3,
+    "nombre": "mesh_3",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 4+4 tapas, 12 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 4,
+      "inferior": 4,
+      "areaSuperiorMm2": 4800.1487,
+      "areaInferiorMm2": 4800.1486,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4800.1487,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 12,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 4,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 4,
+    "nombre": "mesh_4",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.5474,
+      "areaInferiorMm2": 665.5475,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.5474,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 5,
+    "nombre": "mesh_5",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250008,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.7165,
+      "areaInferiorMm2": 665.7164,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.7165,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 6,
+    "nombre": "mesh_6",
+    "textura": false,
+    "vertices": 24,
+    "triangulos": 44,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 66,
+    "categoria": "panel",
+    "evidencia": "extrusión: 9+9 tapas, 24 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 9,
+      "inferior": 9,
+      "areaSuperiorMm2": 4794.6031,
+      "areaInferiorMm2": 4794.6031,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4794.6031,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 24,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 2,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 7,
+    "nombre": "mesh_7",
+    "textura": false,
+    "vertices": 18,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 6+6 tapas, 16 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250004,
+     "tapas": {
+      "superior": 6,
+      "inferior": 6,
+      "areaSuperiorMm2": 1600.0115,
+      "areaInferiorMm2": 1600.0115,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 0,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 16,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 4,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 8,
+    "nombre": "mesh_8",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 316.1638,
+      "areaInferiorMm2": 316.1638,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 316.1638,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 9,
+    "nombre": "mesh_9",
+    "textura": false,
+    "vertices": 12,
+    "triangulos": 20,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 30,
+    "categoria": "panel",
+    "evidencia": "extrusión: 3+3 tapas, 12 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250001,
+     "tapas": {
+      "superior": 3,
+      "inferior": 3,
+      "areaSuperiorMm2": 4800.2217,
+      "areaInferiorMm2": 4800.2215,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 4800.2217,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 12,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 2,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 10,
+    "nombre": "mesh_10",
+    "textura": false,
+    "vertices": 14,
+    "triangulos": 24,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 36,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250008,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.6816,
+      "areaInferiorMm2": 665.6813,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.6816,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 11,
+    "nombre": "mesh_11",
+    "textura": false,
+    "vertices": 18,
+    "triangulos": 32,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 48,
+    "categoria": "panel",
+    "evidencia": "extrusión: 5+5 tapas, 14 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.250003,
+     "tapas": {
+      "superior": 5,
+      "inferior": 5,
+      "areaSuperiorMm2": 665.5825,
+      "areaInferiorMm2": 665.5824,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 665.5825,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 14,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 8,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 12,
+    "nombre": "mesh_12",
+    "textura": false,
+    "vertices": 8,
+    "triangulos": 12,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 0,
+    "interioresManifold": 18,
+    "categoria": "panel",
+    "evidencia": "extrusión: 2+2 tapas, 8 paredes, espesor 0.2500 mm",
+    "fallos": [],
+    "panel": {
+     "espesorMm": 0.25,
+     "tapas": {
+      "superior": 2,
+      "inferior": 2,
+      "areaSuperiorMm2": 316.2748,
+      "areaInferiorMm2": 316.2748,
+      "malOrientadas": 0,
+      "fueraDePlano": 0
+     },
+     "lazos": {
+      "exterior": 316.2748,
+      "huecos": []
+     },
+     "paredes": {
+      "exteriores": 8,
+      "interiores": 0,
+      "orientacionMal": 0,
+      "sinAristaDeContorno": 0,
+      "alturaMal": 0,
+      "porHueco": []
+     },
+     "astillas": 0,
+     "otros": 0
+    },
+    "reservas": []
+   },
+   {
+    "nodo": 13,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 146.6174
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -80.0371,
+        0.253,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        0.1898,
+        -57.9274
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        0.1898,
+        -57.9274
+       ],
+       [
+        -80.0371,
+        0.0507,
+        -57.7741
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        0.0507,
+        -57.7741
+       ],
+       [
+        -40.0391,
+        0.0507,
+        -57.7741
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.0507,
+        -57.7741
+       ],
+       [
+        -40.0391,
+        0.1898,
+        -57.9274
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.1898,
+        -57.9274
+       ],
+       [
+        -40.0391,
+        0.253,
+        -58.1244
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        0.253,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        0.253,
+        -58.1244
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 14,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 146.6174
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -80.0371,
+        -0.003,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        -0.0022,
+        -58.0382
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        -0.0022,
+        -58.0382
+       ],
+       [
+        -80.0371,
+        -0.0773,
+        -57.9958
+       ]
+      ],
+      [
+       [
+        -80.0371,
+        -0.0773,
+        -57.9958
+       ],
+       [
+        -40.0391,
+        -0.0773,
+        -57.9958
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.0773,
+        -57.9958
+       ],
+       [
+        -40.0391,
+        -0.0022,
+        -58.0382
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.0022,
+        -58.0382
+       ],
+       [
+        -40.0391,
+        -0.003,
+        -58.1244
+       ]
+      ],
+      [
+       [
+        -40.0391,
+        -0.003,
+        -58.1244
+       ],
+       [
+        -80.0371,
+        -0.003,
+        -58.1244
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 15,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        12
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.5401,
+        0.253,
+        -97.45
+       ],
+       [
+        -40.5401,
+        0.1898,
+        -97.6471
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        0.1898,
+        -97.6471
+       ],
+       [
+        -40.5401,
+        0.0507,
+        -97.8004
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        0.0507,
+        -97.8004
+       ],
+       [
+        -79.5397,
+        0.0507,
+        -97.8004
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.0507,
+        -97.8004
+       ],
+       [
+        -79.5397,
+        0.1898,
+        -97.6471
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.1898,
+        -97.6471
+       ],
+       [
+        -79.5397,
+        0.253,
+        -97.45
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        0.253,
+        -97.45
+       ],
+       [
+        -40.5401,
+        0.253,
+        -97.45
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 16,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        12
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 38.9996,
+       "paneles": [
+        0
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.5401,
+        -0.003,
+        -97.45
+       ],
+       [
+        -40.5401,
+        -0.0022,
+        -97.5362
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        -0.0022,
+        -97.5362
+       ],
+       [
+        -40.5401,
+        -0.0773,
+        -97.5787
+       ]
+      ],
+      [
+       [
+        -40.5401,
+        -0.0773,
+        -97.5787
+       ],
+       [
+        -79.5397,
+        -0.0773,
+        -97.5787
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.0773,
+        -97.5787
+       ],
+       [
+        -79.5397,
+        -0.0022,
+        -97.5362
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.0022,
+        -97.5362
+       ],
+       [
+        -79.5397,
+        -0.003,
+        -97.45
+       ]
+      ],
+      [
+       [
+        -79.5397,
+        -0.003,
+        -97.45
+       ],
+       [
+        -40.5401,
+        -0.003,
+        -97.45
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 17,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        20.1804,
+        -121.5348,
+        -27.7208
+       ],
+       [
+        20.1257,
+        -121.7212,
+        -27.6496
+       ]
+      ],
+      [
+       [
+        20.1257,
+        -121.7212,
+        -27.6496
+       ],
+       [
+        20.0053,
+        -121.8888,
+        -27.6332
+       ]
+      ],
+      [
+       [
+        20.0053,
+        -121.8888,
+        -27.6332
+       ],
+       [
+        39.7555,
+        -138.9938,
+        -57.2581
+       ]
+      ],
+      [
+       [
+        39.7555,
+        -138.9938,
+        -57.2581
+       ],
+       [
+        39.8759,
+        -138.8262,
+        -57.2746
+       ]
+      ],
+      [
+       [
+        39.8759,
+        -138.8262,
+        -57.2746
+       ],
+       [
+        39.9307,
+        -138.6398,
+        -57.3457
+       ]
+      ],
+      [
+       [
+        39.9307,
+        -138.6398,
+        -57.3457
+       ],
+       [
+        20.1804,
+        -121.5348,
+        -27.7208
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 18,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        10
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9587,
+        -121.5988,
+        -27.8316
+       ],
+       [
+        19.9594,
+        -121.6732,
+        -27.7882
+       ]
+      ],
+      [
+       [
+        19.9594,
+        -121.6732,
+        -27.7882
+       ],
+       [
+        19.8944,
+        -121.7288,
+        -27.7994
+       ]
+      ],
+      [
+       [
+        19.8944,
+        -121.7288,
+        -27.7994
+       ],
+       [
+        39.6447,
+        -138.8338,
+        -57.4244
+       ]
+      ],
+      [
+       [
+        39.6447,
+        -138.8338,
+        -57.4244
+       ],
+       [
+        39.7097,
+        -138.7782,
+        -57.4132
+       ]
+      ],
+      [
+       [
+        39.7097,
+        -138.7782,
+        -57.4132
+       ],
+       [
+        39.709,
+        -138.7038,
+        -57.4566
+       ]
+      ],
+      [
+       [
+        39.709,
+        -138.7038,
+        -57.4566
+       ],
+       [
+        19.9587,
+        -121.5988,
+        -27.8316
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 19,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        11
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        40.1786,
+        -35.0867,
+        -117.6384
+       ],
+       [
+        40.1238,
+        -34.9318,
+        -117.7643
+       ]
+      ],
+      [
+       [
+        40.1238,
+        -34.9318,
+        -117.7643
+       ],
+       [
+        40.0034,
+        -34.8338,
+        -117.9011
+       ]
+      ],
+      [
+       [
+        40.0034,
+        -34.8338,
+        -117.9011
+       ],
+       [
+        20.2531,
+        -17.7288,
+        -88.2762
+       ]
+      ],
+      [
+       [
+        20.2531,
+        -17.7288,
+        -88.2762
+       ],
+       [
+        20.3735,
+        -17.8268,
+        -88.1393
+       ]
+      ],
+      [
+       [
+        20.3735,
+        -17.8268,
+        -88.1393
+       ],
+       [
+        20.4283,
+        -17.9816,
+        -88.0134
+       ]
+      ],
+      [
+       [
+        20.4283,
+        -17.9816,
+        -88.0134
+       ],
+       [
+        40.1786,
+        -35.0867,
+        -117.6384
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 20,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.5006,
+       "paneles": [
+        11
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        39.9568,
+        -35.1507,
+        -117.7492
+       ],
+       [
+        39.9575,
+        -35.0758,
+        -117.792
+       ]
+      ],
+      [
+       [
+        39.9575,
+        -35.0758,
+        -117.792
+       ],
+       [
+        39.8925,
+        -35.0578,
+        -117.8457
+       ]
+      ],
+      [
+       [
+        39.8925,
+        -35.0578,
+        -117.8457
+       ],
+       [
+        20.1422,
+        -17.9528,
+        -88.2207
+       ]
+      ],
+      [
+       [
+        20.1422,
+        -17.9528,
+        -88.2207
+       ],
+       [
+        20.2072,
+        -17.9708,
+        -88.167
+       ]
+      ],
+      [
+       [
+        20.2072,
+        -17.9708,
+        -88.167
+       ],
+       [
+        20.2066,
+        -18.0456,
+        -88.1242
+       ]
+      ],
+      [
+       [
+        20.2066,
+        -18.0456,
+        -88.1242
+       ],
+       [
+        39.9568,
+        -35.1507,
+        -117.7492
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 21,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 1,
+         "distanciaAlMaterialMm": 44.9869
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.537,
+        -121.8539,
+        12.3801
+       ],
+       [
+        -19.537,
+        -121.9171,
+        12.5772
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -121.9171,
+        12.5772
+       ],
+       [
+        -19.537,
+        -122.0561,
+        12.7305
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.0561,
+        12.7305
+       ],
+       [
+        19.4643,
+        -122.0554,
+        12.7283
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.0554,
+        12.7283
+       ],
+       [
+        19.4643,
+        -121.9164,
+        12.575
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -121.9164,
+        12.575
+       ],
+       [
+        19.4643,
+        -121.8531,
+        12.3779
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -121.8531,
+        12.3779
+       ],
+       [
+        -19.537,
+        -121.8539,
+        12.3801
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 22,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        8
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 1,
+         "distanciaAlMaterialMm": 44.9869
+        }
+       ]
+      },
+      {
+       "longitudMm": 39.0014,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.537,
+        -122.1099,
+        12.3801
+       ],
+       [
+        -19.537,
+        -122.1091,
+        12.4663
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.1091,
+        12.4663
+       ],
+       [
+        -19.537,
+        -122.1841,
+        12.5088
+       ]
+      ],
+      [
+       [
+        -19.537,
+        -122.1841,
+        12.5088
+       ],
+       [
+        19.4643,
+        -122.1834,
+        12.5066
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1834,
+        12.5066
+       ],
+       [
+        19.4643,
+        -122.1084,
+        12.4641
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1084,
+        12.4641
+       ],
+       [
+        19.4643,
+        -122.1091,
+        12.3779
+       ]
+      ],
+      [
+       [
+        19.4643,
+        -122.1091,
+        12.3779
+       ],
+       [
+        -19.537,
+        -122.1099,
+        12.3801
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 23,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 100.6481
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -79.9496,
+        -0.3043,
+        -57.5691
+       ],
+       [
+        -80.1466,
+        -0.3359,
+        -57.6239
+       ]
+      ],
+      [
+       [
+        -80.1466,
+        -0.3359,
+        -57.6239
+       ],
+       [
+        -80.2999,
+        -0.4054,
+        -57.7443
+       ]
+      ],
+      [
+       [
+        -80.2999,
+        -0.4054,
+        -57.7443
+       ],
+       [
+        -80.2965,
+        -104.3293,
+        2.2562
+       ]
+      ],
+      [
+       [
+        -80.2965,
+        -104.3293,
+        2.2562
+       ],
+       [
+        -80.1432,
+        -104.2598,
+        2.3766
+       ]
+      ],
+      [
+       [
+        -80.1432,
+        -104.2598,
+        2.3766
+       ],
+       [
+        -79.9461,
+        -104.2282,
+        2.4314
+       ]
+      ],
+      [
+       [
+        -79.9461,
+        -104.2282,
+        2.4314
+       ],
+       [
+        -79.9496,
+        -0.3043,
+        -57.5691
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 24,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 100.6481
+        }
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        2
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -79.9496,
+        -0.4323,
+        -57.7908
+       ],
+       [
+        -80.0358,
+        -0.4319,
+        -57.7902
+       ]
+      ],
+      [
+       [
+        -80.0358,
+        -0.4319,
+        -57.7902
+       ],
+       [
+        -80.0782,
+        -0.4694,
+        -57.8552
+       ]
+      ],
+      [
+       [
+        -80.0782,
+        -0.4694,
+        -57.8552
+       ],
+       [
+        -80.0748,
+        -104.3933,
+        2.1453
+       ]
+      ],
+      [
+       [
+        -80.0748,
+        -104.3933,
+        2.1453
+       ],
+       [
+        -80.0323,
+        -104.3558,
+        2.2103
+       ]
+      ],
+      [
+       [
+        -80.0323,
+        -104.3558,
+        2.2103
+       ],
+       [
+        -79.9461,
+        -104.3562,
+        2.2096
+       ]
+      ],
+      [
+       [
+        -79.9461,
+        -104.3562,
+        2.2096
+       ],
+       [
+        -79.9496,
+        -0.4323,
+        -57.7908
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 25,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "+n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 83.0936
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.1231,
+        -104.2282,
+        2.4314
+       ],
+       [
+        -39.9261,
+        -104.2598,
+        2.3766
+       ]
+      ],
+      [
+       [
+        -39.9261,
+        -104.2598,
+        2.3766
+       ],
+       [
+        -39.7728,
+        -104.3293,
+        2.2562
+       ]
+      ],
+      [
+       [
+        -39.7728,
+        -104.3293,
+        2.2562
+       ],
+       [
+        -39.7745,
+        -0.4039,
+        -57.7452
+       ]
+      ],
+      [
+       [
+        -39.7745,
+        -0.4039,
+        -57.7452
+       ],
+       [
+        -39.9278,
+        -0.3344,
+        -57.6248
+       ]
+      ],
+      [
+       [
+        -39.9278,
+        -0.3344,
+        -57.6248
+       ],
+       [
+        -40.1249,
+        -0.3028,
+        -57.57
+       ]
+      ],
+      [
+       [
+        -40.1249,
+        -0.3028,
+        -57.57
+       ],
+       [
+        -40.1231,
+        -104.2282,
+        2.4314
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 26,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.0027,
+       "paneles": [
+        1
+       ],
+       "cara": [
+        "−n"
+       ],
+       "enPlanoPeroFuera": [
+        {
+         "nodo": 8,
+         "distanciaAlMaterialMm": 83.0936
+        }
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.1231,
+        -104.3562,
+        2.2096
+       ],
+       [
+        -40.037,
+        -104.3558,
+        2.2103
+       ]
+      ],
+      [
+       [
+        -40.037,
+        -104.3558,
+        2.2103
+       ],
+       [
+        -39.9945,
+        -104.3933,
+        2.1453
+       ]
+      ],
+      [
+       [
+        -39.9945,
+        -104.3933,
+        2.1453
+       ],
+       [
+        -39.9962,
+        -0.4679,
+        -57.856
+       ]
+      ],
+      [
+       [
+        -39.9962,
+        -0.4679,
+        -57.856
+       ],
+       [
+        -40.0387,
+        -0.4304,
+        -57.7911
+       ]
+      ],
+      [
+       [
+        -40.0387,
+        -0.4304,
+        -57.7911
+       ],
+       [
+        -40.1249,
+        -0.4308,
+        -57.7917
+       ]
+      ],
+      [
+       [
+        -40.1249,
+        -0.4308,
+        -57.7917
+       ],
+       [
+        -40.1231,
+        -104.3562,
+        2.2096
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 27,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9613,
+        -121.9054,
+        -27.3607
+       ],
+       [
+        19.9613,
+        -121.9179,
+        -27.4265
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -121.9179,
+        -27.4265
+       ],
+       [
+        19.9613,
+        -121.8546,
+        -27.4486
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -121.8546,
+        -27.4486
+       ],
+       [
+        -20.0366,
+        -121.8554,
+        -27.4481
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.8554,
+        -27.4481
+       ],
+       [
+        -20.0366,
+        -121.9186,
+        -27.4261
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.9186,
+        -27.4261
+       ],
+       [
+        -20.0366,
+        -121.9061,
+        -27.3603
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -121.9061,
+        -27.3603
+       ],
+       [
+        19.9613,
+        -121.9054,
+        -27.3607
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 28,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        7
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.998,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.9613,
+        -122.0334,
+        -27.5824
+       ],
+       [
+        19.9613,
+        -122.1099,
+        -27.5374
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -122.1099,
+        -27.5374
+       ],
+       [
+        19.9613,
+        -122.1106,
+        -27.4486
+       ]
+      ],
+      [
+       [
+        19.9613,
+        -122.1106,
+        -27.4486
+       ],
+       [
+        -20.0366,
+        -122.1114,
+        -27.4481
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.1114,
+        -27.4481
+       ],
+       [
+        -20.0366,
+        -122.1106,
+        -27.5369
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.1106,
+        -27.5369
+       ],
+       [
+        -20.0366,
+        -122.0341,
+        -27.582
+       ]
+      ],
+      [
+       [
+        -20.0366,
+        -122.0341,
+        -27.582
+       ],
+       [
+        19.9613,
+        -122.0334,
+        -27.5824
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 29,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.8738,
+        -121.5473,
+        -27.5675
+       ],
+       [
+        20.0709,
+        -121.5789,
+        -27.6222
+       ]
+      ],
+      [
+       [
+        20.0709,
+        -121.5789,
+        -27.6222
+       ],
+       [
+        20.2242,
+        -121.6484,
+        -27.7426
+       ]
+      ],
+      [
+       [
+        20.2242,
+        -121.6484,
+        -27.7426
+       ],
+       [
+        20.2215,
+        -17.7268,
+        -87.747
+       ]
+      ],
+      [
+       [
+        20.2215,
+        -17.7268,
+        -87.747
+       ],
+       [
+        20.0682,
+        -17.6573,
+        -87.6266
+       ]
+      ],
+      [
+       [
+        20.0682,
+        -17.6573,
+        -87.6266
+       ],
+       [
+        19.8712,
+        -17.6257,
+        -87.5719
+       ]
+      ],
+      [
+       [
+        19.8712,
+        -17.6257,
+        -87.5719
+       ],
+       [
+        19.8738,
+        -121.5473,
+        -27.5675
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 30,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        9
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        19.8738,
+        -121.6753,
+        -27.7892
+       ],
+       [
+        19.96,
+        -121.6749,
+        -27.7885
+       ]
+      ],
+      [
+       [
+        19.96,
+        -121.6749,
+        -27.7885
+       ],
+       [
+        20.0025,
+        -121.7124,
+        -27.8535
+       ]
+      ],
+      [
+       [
+        20.0025,
+        -121.7124,
+        -27.8535
+       ],
+       [
+        19.9998,
+        -17.7908,
+        -87.8579
+       ]
+      ],
+      [
+       [
+        19.9998,
+        -17.7908,
+        -87.8579
+       ],
+       [
+        19.9574,
+        -17.7533,
+        -87.7929
+       ]
+      ],
+      [
+       [
+        19.9574,
+        -17.7533,
+        -87.7929
+       ],
+       [
+        19.8712,
+        -17.7537,
+        -87.7936
+       ]
+      ],
+      [
+       [
+        19.8712,
+        -17.7537,
+        -87.7936
+       ],
+       [
+        19.8738,
+        -121.6753,
+        -27.7892
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 31,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -39.8183,
+        -0.4418,
+        -57.6358
+       ],
+       [
+        -39.8731,
+        -0.4767,
+        -57.6522
+       ]
+      ],
+      [
+       [
+        -39.8731,
+        -0.4767,
+        -57.6522
+       ],
+       [
+        -39.8622,
+        -0.5306,
+        -57.6138
+       ]
+      ],
+      [
+       [
+        -39.8622,
+        -0.5306,
+        -57.6138
+       ],
+       [
+        -20.1128,
+        -17.6358,
+        -87.2369
+       ]
+      ],
+      [
+       [
+        -20.1128,
+        -17.6358,
+        -87.2369
+       ],
+       [
+        -20.1237,
+        -17.5819,
+        -87.2753
+       ]
+      ],
+      [
+       [
+        -20.1237,
+        -17.5819,
+        -87.2753
+       ],
+       [
+        -20.0689,
+        -17.547,
+        -87.2589
+       ]
+      ],
+      [
+       [
+        -20.0689,
+        -17.547,
+        -87.2589
+       ],
+       [
+        -39.8183,
+        -0.4418,
+        -57.6358
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 32,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        4
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 39.4988,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -40.04,
+        -0.5058,
+        -57.7467
+       ],
+       [
+        -40.0393,
+        -0.4287,
+        -57.7907
+       ]
+      ],
+      [
+       [
+        -40.0393,
+        -0.4287,
+        -57.7907
+       ],
+       [
+        -39.9731,
+        -0.3706,
+        -57.7801
+       ]
+      ],
+      [
+       [
+        -39.9731,
+        -0.3706,
+        -57.7801
+       ],
+       [
+        -20.2237,
+        -17.4758,
+        -87.4032
+       ]
+      ],
+      [
+       [
+        -20.2237,
+        -17.4758,
+        -87.4032
+       ],
+       [
+        -20.2899,
+        -17.5339,
+        -87.4138
+       ]
+      ],
+      [
+       [
+        -20.2899,
+        -17.5339,
+        -87.4138
+       ],
+       [
+        -20.2906,
+        -17.611,
+        -87.3698
+       ]
+      ],
+      [
+       [
+        -20.2906,
+        -17.611,
+        -87.3698
+       ],
+       [
+        -40.04,
+        -0.5058,
+        -57.7467
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 33,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.8175,
+        -121.5355,
+        -27.7203
+       ],
+       [
+        -19.8723,
+        -121.5322,
+        -27.7587
+       ]
+      ],
+      [
+       [
+        -19.8723,
+        -121.5322,
+        -27.7587
+       ],
+       [
+        -19.8615,
+        -121.4721,
+        -27.7862
+       ]
+      ],
+      [
+       [
+        -19.8615,
+        -121.4721,
+        -27.7862
+       ],
+       [
+        -39.6117,
+        -104.3676,
+        1.8391
+       ]
+      ],
+      [
+       [
+        -39.6117,
+        -104.3676,
+        1.8391
+       ],
+       [
+        -39.6226,
+        -104.4278,
+        1.8665
+       ]
+      ],
+      [
+       [
+        -39.6226,
+        -104.4278,
+        1.8665
+       ],
+       [
+        -39.5678,
+        -104.431,
+        1.9049
+       ]
+      ],
+      [
+       [
+        -39.5678,
+        -104.431,
+        1.9049
+       ],
+       [
+        -19.8175,
+        -121.5355,
+        -27.7203
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 34,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 39.5005,
+       "paneles": [
+        5
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -20.0392,
+        -121.5995,
+        -27.8312
+       ],
+       [
+        -20.0386,
+        -121.6762,
+        -27.7864
+       ]
+      ],
+      [
+       [
+        -20.0386,
+        -121.6762,
+        -27.7864
+       ],
+       [
+        -19.9723,
+        -121.6961,
+        -27.7308
+       ]
+      ],
+      [
+       [
+        -19.9723,
+        -121.6961,
+        -27.7308
+       ],
+       [
+        -39.7226,
+        -104.5916,
+        1.8945
+       ]
+      ],
+      [
+       [
+        -39.7226,
+        -104.5916,
+        1.8945
+       ],
+       [
+        -39.7889,
+        -104.5718,
+        1.8388
+       ]
+      ],
+      [
+       [
+        -39.7889,
+        -104.5718,
+        1.8388
+       ],
+       [
+        -39.7895,
+        -104.495,
+        1.7941
+       ]
+      ],
+      [
+       [
+        -39.7895,
+        -104.495,
+        1.7941
+       ],
+       [
+        -20.0392,
+        -121.5995,
+        -27.8312
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 35,
+    "nombre": "foldBridgeTop",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeTop: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "+n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "−n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -19.8604,
+        -17.6518,
+        -87.6154
+       ],
+       [
+        -19.9262,
+        -17.6581,
+        -87.6262
+       ]
+      ],
+      [
+       [
+        -19.9262,
+        -17.6581,
+        -87.6262
+       ],
+       [
+        -19.9483,
+        -17.6264,
+        -87.5714
+       ]
+      ],
+      [
+       [
+        -19.9483,
+        -17.6264,
+        -87.5714
+       ],
+       [
+        -19.9491,
+        -121.548,
+        -27.567
+       ]
+      ],
+      [
+       [
+        -19.9491,
+        -121.548,
+        -27.567
+       ],
+       [
+        -19.9271,
+        -121.5797,
+        -27.6218
+       ]
+      ],
+      [
+       [
+        -19.9271,
+        -121.5797,
+        -27.6218
+       ],
+       [
+        -19.8613,
+        -121.5734,
+        -27.6109
+       ]
+      ],
+      [
+       [
+        -19.8613,
+        -121.5734,
+        -27.6109
+       ],
+       [
+        -19.8604,
+        -17.6518,
+        -87.6154
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "nodo": 36,
+    "nombre": "foldBridgeBottom",
+    "textura": false,
+    "vertices": 6,
+    "triangulos": 4,
+    "degenerados": 0,
+    "repetidas": 0,
+    "duplicados": 0,
+    "uniones": 0,
+    "abiertas": 6,
+    "interioresManifold": 3,
+    "categoria": "puente",
+    "evidencia": "nodo foldBridgeBottom: cinta 3×2 (6 vértices, 4 triángulos)",
+    "fallos": [],
+    "puente": {
+     "aristasAbiertas": 6,
+     "lazos": 1,
+     "lazoCerrado": true,
+     "interioresManifold": 3,
+     "carriles": [
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        3
+       ],
+       "cara": [
+        "−n"
+       ]
+      },
+      {
+       "longitudMm": 120.001,
+       "paneles": [
+        6
+       ],
+       "cara": [
+        "+n"
+       ]
+      }
+     ],
+     "contorno": [
+      [
+       [
+        -20.0821,
+        -17.7158,
+        -87.7262
+       ],
+       [
+        -20.0371,
+        -17.7541,
+        -87.7925
+       ]
+      ],
+      [
+       [
+        -20.0371,
+        -17.7541,
+        -87.7925
+       ],
+       [
+        -19.9483,
+        -17.7544,
+        -87.7931
+       ]
+      ],
+      [
+       [
+        -19.9483,
+        -17.7544,
+        -87.7931
+       ],
+       [
+        -19.9491,
+        -121.6761,
+        -27.7887
+       ]
+      ],
+      [
+       [
+        -19.9491,
+        -121.6761,
+        -27.7887
+       ],
+       [
+        -20.0379,
+        -121.6757,
+        -27.7881
+       ]
+      ],
+      [
+       [
+        -20.0379,
+        -121.6757,
+        -27.7881
+       ],
+       [
+        -20.083,
+        -121.6374,
+        -27.7218
+       ]
+      ],
+      [
+       [
+        -20.083,
+        -121.6374,
+        -27.7218
+       ],
+       [
+        -20.0821,
+        -17.7158,
+        -87.7262
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ }
+}

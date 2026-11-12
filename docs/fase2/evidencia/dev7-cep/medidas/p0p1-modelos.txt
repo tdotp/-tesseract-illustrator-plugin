@@ -1,0 +1,5 @@
+banco (mm exactos)                       bruta 3200.000000000000 / 3200.000000000000  Δ(perf−otro)= 0.000e+0  base exp.=P1 (sin hueco)  legacy base=P0 legacy áreas 6400.000000/3200.000000
+SVG px × PT, y hacia abajo               bruta 3199.999980382399 / 3199.999980382399  Δ(perf−otro)= -4.547e-13  base exp.=P1 (sin hueco)  legacy base=P0 legacy áreas 6399.999961/3199.999980
+SVG px × PT, y hacia arriba (y = −px)    bruta 3199.999980382399 / 3199.999980382399  Δ(perf−otro)= -4.547e-13  base exp.=P1 (sin hueco)  legacy base=P0 legacy áreas 6399.999961/3199.999980
+SVG px × PT, origen abajo (y = H − px)   bruta 3199.999980382398 / 3199.999980382399  Δ(perf−otro)= -4.547e-13  base exp.=P1 (sin hueco)  legacy base=P0 legacy áreas 6399.999961/3199.999980
+float32(px) × PT, y = −px                bruta 3200.000010802611 / 3199.999795484011  Δ(perf−otro)= 2.153e-4  base exp.=P0 (perforado)  legacy base=P0 legacy áreas 6399.999806/3199.999795
