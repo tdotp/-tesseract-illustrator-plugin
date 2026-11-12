@@ -10,6 +10,8 @@
 
 **dev.7 NO queda aprobada.** Queda **pendiente de la resolución formal de F2** y de las reservas del §6. El RC está restaurado y confirmado en memoria.
 
+> **Nota de cierre (2026-11-11, posterior):** F2 y F3 se resolvieron en [`DEV7_RESOLUCION_F2_F3.md`](DEV7_RESOLUCION_F2_F3.md). El usuario aprobó visualmente B2 y D1 y aceptó el criterio geométrico de F2 (binario FALLA conservado). **dev.7 queda cerrada, APROBADA CON RESERVAS:** [`DEV7_CIERRE.md`](DEV7_CIERRE.md). El veredicto anterior se conserva como registro histórico.
+
 | | Resultado |
 |---|---|
 | **A. F2 (comparación binaria del GLB activo sin huecos)** | **FALLA** según su criterio vigente (byte a byte con `e873a319…`). Diagnóstico en §3 |

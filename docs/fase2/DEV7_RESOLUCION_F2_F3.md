@@ -4,6 +4,8 @@
 **Parte de:** [`DEV7_VALIDACION_CEP.md`](DEV7_VALIDACION_CEP.md) (validación CEP real; F2 binario en FALLA).
 **Sin cambios en:** código funcional de dev.7, motores, exportador, goldens, RC instalado, plugin original y `TesserArt_Validator`. Illustrator no se abrió y dev.7 no se instaló.
 
+> **Cierre (2026-11-11, decisión del usuario):** B2 y D1 **aprobados visualmente**; criterio de equivalencia geométrica de F2 **aceptado**, con el resultado binario FALLA conservado. **dev.7 cerrada, APROBADA CON RESERVAS:** [`DEV7_CIERRE.md`](DEV7_CIERRE.md). Las casillas «Tu decisión» del §4 quedan resueltas por esa decisión.
+
 ## Resumen
 
 | Punto | Resultado |
