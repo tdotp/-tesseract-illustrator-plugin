@@ -99,6 +99,8 @@ Las horas marcadas con «≈» se reconstruyen a partir de la secuencia; el rest
 | Conformidad | 0 errores en ambos GLB |
 | Áreas, superficies y mallas | Análisis geométrico (`glb-huecos.mjs`) **idéntico** en ambos |
 
+> **Fe de erratas (2026-11-11, posterior; [`DEV7_RESOLUCION_F2_F3.md`](DEV7_RESOLUCION_F2_F3.md) §2):** el ángulo de 0,0098° de la fila «Orientación» es un artefacto de medida (acos mal condicionado cerca de 1). Medido con atan2, el ángulo máximo real es **5,55e-17 rad**. El resto de la tabla no cambia. F2 se ha evaluado después también con un comparador geométrico: binario FALLA (se conserva), geométrico EQUIVALENTE.
+
 **Hipótesis (no demostrada):** la diferencia procede de la precisión numérica entre entornos: el motor JavaScript de CEP (Chromium 99) frente al Chrome headless del banco, en alguna función matemática que da un último bit distinto. Apoyos: el GLB del legacy sí coincide byte a byte en CEP; antes de hoy no existía ninguna medición en CEP real del GLB activo de este bundle; la única referencia real anterior (`real-activo-60` `c9d0a4de…`) es de otra versión. **No se ha verificado** qué operación produce la diferencia.
 
 **Reintentos:** el primer intento (automático) se canceló por el instrumento; el segundo (manual, autorizado) dio `a41b81d2…`. No se repitió para buscar coincidencia. Los dos GLB originales se conservan sin sobrescribir.
