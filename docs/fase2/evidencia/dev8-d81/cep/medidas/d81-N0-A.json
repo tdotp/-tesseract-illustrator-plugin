@@ -1,0 +1,331 @@
+{
+ "doc": "N0-A",
+ "fecha": "2026-11-19T15:57:50.083Z",
+ "casos": [
+  {
+   "material": "paperboard320",
+   "nominal": 0.32,
+   "trasMuestra": {
+    "preset": "paperboard320",
+    "control": "0.32",
+    "visible": "0,32",
+    "mensaje": "Espesor aplicado: 0,32 mm.",
+    "estado": "Thickness applied: 0.3mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "paperboard320",
+    "control": "0.32",
+    "visible": "0,32",
+    "mensaje": "Espesor aplicado: 0,32 mm.",
+    "estado": "Thickness applied: 0.3mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "paperboard320",
+    "control": "0.32",
+    "visible": "0,32",
+    "mensaje": "Espesor aplicado: 0,32 mm.",
+    "estado": "Thickness applied: 0.3mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "paperboard425",
+   "nominal": 0.425,
+   "trasMuestra": {
+    "preset": "paperboard425",
+    "control": "0.425",
+    "visible": "0,425",
+    "mensaje": "Espesor aplicado: 0,425 mm.",
+    "estado": "Thickness applied: 0.4mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "paperboard425",
+    "control": "0.425",
+    "visible": "0,425",
+    "mensaje": "Espesor aplicado: 0,425 mm.",
+    "estado": "Thickness applied: 0.4mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "paperboard425",
+    "control": "0.425",
+    "visible": "0,425",
+    "mensaje": "Espesor aplicado: 0,425 mm.",
+    "estado": "Thickness applied: 0.4mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "paperboard520",
+   "nominal": 0.52,
+   "trasMuestra": {
+    "preset": "paperboard520",
+    "control": "0.52",
+    "visible": "0,52",
+    "mensaje": "Espesor aplicado: 0,52 mm.",
+    "estado": "Thickness applied: 0.5mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "paperboard520",
+    "control": "0.52",
+    "visible": "0,52",
+    "mensaje": "Espesor aplicado: 0,52 mm.",
+    "estado": "Thickness applied: 0.5mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "paperboard520",
+    "control": "0.52",
+    "visible": "0,52",
+    "mensaje": "Espesor aplicado: 0,52 mm.",
+    "estado": "Thickness applied: 0.5mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "paperboard620",
+   "nominal": 0.62,
+   "trasMuestra": {
+    "preset": "paperboard620",
+    "control": "0.62",
+    "visible": "0,62",
+    "mensaje": "Espesor aplicado: 0,62 mm.",
+    "estado": "Thickness applied: 0.6mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "paperboard620",
+    "control": "0.62",
+    "visible": "0,62",
+    "mensaje": "Espesor aplicado: 0,62 mm.",
+    "estado": "Thickness applied: 0.6mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "paperboard620",
+    "control": "0.62",
+    "visible": "0,62",
+    "mensaje": "Espesor aplicado: 0,62 mm.",
+    "estado": "Thickness applied: 0.6mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "corrugatedF",
+   "nominal": 0.8,
+   "trasMuestra": {
+    "preset": "corrugatedF",
+    "control": "0.80",
+    "visible": "0,80",
+    "mensaje": "Espesor aplicado: 0,80 mm.",
+    "estado": "Thickness applied: 0.8mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "corrugatedF",
+    "control": "0.80",
+    "visible": "0,80",
+    "mensaje": "Espesor aplicado: 0,80 mm.",
+    "estado": "Thickness applied: 0.8mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "corrugatedF",
+    "control": "0.80",
+    "visible": "0,80",
+    "mensaje": "Espesor aplicado: 0,80 mm.",
+    "estado": "Thickness applied: 0.8mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "corrugatedE",
+   "nominal": 1.6,
+   "trasMuestra": {
+    "preset": "corrugatedE",
+    "control": "1.60",
+    "visible": "1,60",
+    "mensaje": "Espesor aplicado: 1,60 mm.",
+    "estado": "Thickness applied: 1.6mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "corrugatedE",
+    "control": "1.60",
+    "visible": "1,60",
+    "mensaje": "Espesor aplicado: 1,60 mm.",
+    "estado": "Thickness applied: 1.6mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "corrugatedE",
+    "control": "1.60",
+    "visible": "1,60",
+    "mensaje": "Espesor aplicado: 1,60 mm.",
+    "estado": "Thickness applied: 1.6mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "corrugatedB",
+   "nominal": 3.2,
+   "trasMuestra": {
+    "preset": "corrugatedB",
+    "control": "3.20",
+    "visible": "3,20",
+    "mensaje": "Espesor aplicado: 3,20 mm.",
+    "estado": "Thickness applied: 3.2mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "corrugatedB",
+    "control": "3.20",
+    "visible": "3,20",
+    "mensaje": "Espesor aplicado: 3,20 mm.",
+    "estado": "Thickness applied: 3.2mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "corrugatedB",
+    "control": "3.20",
+    "visible": "3,20",
+    "mensaje": "Espesor aplicado: 3,20 mm.",
+    "estado": "Thickness applied: 3.2mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "corrugatedC",
+   "nominal": 4,
+   "trasMuestra": {
+    "preset": "corrugatedC",
+    "control": "4.00",
+    "visible": "4,00",
+    "mensaje": "Espesor aplicado: 4,00 mm.",
+    "estado": "Thickness applied: 4.0mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "corrugatedC",
+    "control": "4.00",
+    "visible": "4,00",
+    "mensaje": "Espesor aplicado: 4,00 mm.",
+    "estado": "Thickness applied: 4.0mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "corrugatedC",
+    "control": "4.00",
+    "visible": "4,00",
+    "mensaje": "Espesor aplicado: 4,00 mm.",
+    "estado": "Thickness applied: 4.0mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  },
+  {
+   "material": "corrugatedA",
+   "nominal": 4.8,
+   "trasMuestra": {
+    "preset": "corrugatedA",
+    "control": "4.80",
+    "visible": "4,80",
+    "mensaje": "Espesor aplicado: 4,80 mm.",
+    "estado": "Thickness applied: 4.8mm"
+   },
+   "trasAplicarSinEditar": {
+    "preset": "corrugatedA",
+    "control": "4.80",
+    "visible": "4,80",
+    "mensaje": "Espesor aplicado: 4,80 mm.",
+    "estado": "Thickness applied: 4.8mm"
+   },
+   "trasConfirmarVisibleSinEditar": {
+    "preset": "corrugatedA",
+    "control": "4.80",
+    "visible": "4,80",
+    "mensaje": "Espesor aplicado: 4,80 mm.",
+    "estado": "Thickness applied: 4.8mm"
+   },
+   "ok": {
+    "control": true,
+    "visible": true,
+    "aplicarSinEditar": true,
+    "visibleSinEditar": true
+   },
+   "aprueba": true
+  }
+ ],
+ "capturas": [
+  "N0-A-paperboard425-tras-aplicar-sin-editar.png",
+  "N0-A-paperboard425-60-para-glb.png"
+ ],
+ "flechas": {
+  "inicio": {
+   "preset": "paperboard425",
+   "control": "0.425",
+   "visible": "0,425",
+   "mensaje": "Espesor aplicado: 0,425 mm.",
+   "estado": "Thickness applied: 0.4mm"
+  },
+  "arriba": {
+   "preset": "paperboard425",
+   "control": "0.475",
+   "visible": "0,475",
+   "mensaje": "Espesor aplicado: 0,475 mm.",
+   "estado": "Thickness applied: 0.5mm"
+  },
+  "abajo": {
+   "preset": "paperboard425",
+   "control": "0.425",
+   "visible": "0,425",
+   "mensaje": "Espesor aplicado: 0,425 mm.",
+   "estado": "Thickness applied: 0.4mm"
+  },
+  "ok": true
+ },
+ "estadoParaGlb": {
+  "preset": "paperboard425",
+  "control": "0.425",
+  "visible": "0,425",
+  "mensaje": "Espesor aplicado: 0,425 mm.",
+  "estado": "Thickness applied: 0.4mm"
+ },
+ "erroresConsola": [],
+ "global": "APRUEBA"
+}

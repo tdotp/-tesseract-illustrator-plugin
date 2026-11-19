@@ -1,0 +1,124 @@
+{
+ "archivo": "d81-n0a-paperboard425-60.glb",
+ "paneles": 11,
+ "espesorMedio": {
+  "min": 0.425,
+  "max": 0.425
+ },
+ "extremos": [
+  0.425,
+  0.425
+ ],
+ "res": [
+  {
+   "tapas": [
+    0,
+    1
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    3,
+    4
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    6,
+    7
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    9,
+    10
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    12,
+    13
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    15,
+    16
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    18,
+    19
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    21,
+    22
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    24,
+    25
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    27,
+    28
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  },
+  {
+   "tapas": [
+    30,
+    31
+   ],
+   "media": 0.425,
+   "min": 0.425,
+   "max": 0.425,
+   "paralelismo": 1
+  }
+ ]
+}

@@ -589,3 +589,16 @@ Informe: [`docs/fase2/DEV8_VALIDACION_CEP.md`](docs/fase2/DEV8_VALIDACION_CEP.md
 - **Reservas:** D8-1 (campo de espesor visible 0,42 con 0,425 aplicado; redondeo de `syncMaterialInputs`), abierto sin corregir. Observaciones: GLB de cartón de 1,5–2,5 MB; `glb-clasificar.mjs` no reconoce paneles texturizados (limitación de herramienta); F0 sigue como dependencia.
 - **Rollback:** dev.8 retirada; baterías con slot vacío `ESTADO GLOBAL: CORRECTO`; RC restaurado (36 OK) y confirmado en memoria (`b36f3d89…`). Respaldos `cep-rollback-dev7` y `cep-rollback-dev8` conservados.
 - **Siguiente:** decisión del usuario sobre la promoción de dev.8 (y, si procede, sobre D8-1). Nada más autorizado.
+
+## 47. 3.0.1-dev.8.1: D8-1 corregido y revalidado en Illustrator CEP real (2026-11-19)
+
+Informe: [`docs/fase2/DEV8_D81_CORRECCION.md`](docs/fase2/DEV8_D81_CORRECCION.md) · evidencia: `docs/fase2/evidencia/dev8-d81/`.
+
+- **Autorización:** del usuario, 2026-11-19: exclusivamente la corrección puntual de la precisión del espesor; sin refactorizar módulos ajenos, sin color, sin B3, sin push y sin promover.
+- **Causa:** `syncMaterialInputs` (`src/ui/views.js`) escribía `#thickness-input` con `toFixed(2)`: 0,425 → «0.42». El campo visible mostraba 0,42; «Aplicar» sin editar dejaba 0,42 mm; las flechas daban 0,47; la muestra reaplicaba sin necesidad. De los nueve cartones, solo Paperboard 425 (3 decimales).
+- **Corrección (commit `1f83f82`):** el control conserva el valor exacto cuando 2 decimales lo redondearían (los de 2 decimales se escriben como siempre); flechas redondeadas a 0,001 mm (`ui/scripts/shell.js`). Geometría, Artwork, perforaciones, plegado, GLB y color sin cambios.
+- **Versión y huellas:** `3.0.1-dev.8.1`, producto `955a3b9a…`, dist `e52c37ea…`; huellas de dev.8 (`9cfd48a9…`, `24730220…`) conservadas y comprobadas por una prueba nueva.
+- **Pruebas:** `dev8-d81-espesor.test.mjs` 4/4 (4/4 fallaban antes); producto 231/231; baterías con el RC instalado sin fallos salvo los 4 E1; con el slot vacío, `ESTADO GLOBAL: CORRECTO` sin E1.
+- **CEP real:** identidad `955a3b9a…`; conductor D8-1 **APRUEBA** (9/9 cartones exactos en control y campo visible, aplicar sin editar sin cambios, flechas 0,425 ↔ 0,475, 0 errores); GLB Paperboard 425 tras «Aplicar» sin editar (`de06d53e…`) con 11/11 paneles a 0,425 mm.
+- **Rollback:** dev.8.1 retirada; RC restaurado (36 OK) y confirmado en memoria (`b36f3d89…`). Respaldos `cep-rollback-dev7`, `cep-rollback-dev8` y `cep-rollback-dev81` conservados.
+- **Siguiente:** decisión del usuario sobre la promoción de dev.8.1. Nada más autorizado.

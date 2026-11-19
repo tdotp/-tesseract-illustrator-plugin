@@ -1,0 +1,7 @@
+✖ aislamiento de extensiones CEP: ningún manifiesto instalado declara la identidad experimental; no hay copias tesseract-v3* (nada instalado) (2.562917ms)
+ℹ tests 521
+ℹ pass 520
+ℹ fail 1
+✖ failing tests:
+✖ aislamiento de extensiones CEP: ningún manifiesto instalado declara la identidad experimental; no hay copias tesseract-v3* (nada instalado) (2.562917ms)
+EXPERIMENTAL CON FALLOS

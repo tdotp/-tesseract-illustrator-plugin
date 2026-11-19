@@ -100,7 +100,7 @@ No se repitieron en CEP N0-H, los GLB planos de `glb-huecos` ni los tamaños de 
 
 | Id | Hallazgo | Tipo | Estado |
 |---|---|---|---|
-| **D8-1** | Con Paperboard 425, el campo de espesor visible muestra **0,42** aunque el espesor aplicado es **0,425 mm** (mensaje «Espesor aplicado: 0,425 mm» y GLB 0,4250 mm). Causa: `syncMaterialInputs` del controlador redondea `#thickness-input` a 2 decimales. Si el usuario pulsa después «Aplicar espesor» sin tocar el campo, se aplicaría 0,42 mm. Los demás espesores tienen 2 decimales y no se ven afectados | Defecto menor de UI (presentación) | **Abierto**, no corregido (fuera de la autorización) |
+| **D8-1** | Con Paperboard 425, el campo de espesor visible muestra **0,42** aunque el espesor aplicado es **0,425 mm** (mensaje «Espesor aplicado: 0,425 mm» y GLB 0,4250 mm). Causa: `syncMaterialInputs` del controlador redondea `#thickness-input` a 2 decimales. Si el usuario pulsa después «Aplicar espesor» sin tocar el campo, se aplicaría 0,42 mm. Los demás espesores tienen 2 decimales y no se ven afectados | Defecto menor de UI (presentación) | **Corregido en `3.0.1-dev.8.1`** (commit `1f83f82`, 2026-11-19), revalidado en CEP real: [`DEV8_D81_CORRECCION.md`](DEV8_D81_CORRECCION.md) |
 | D8-2 | La barra de estado muestra el espesor con 1 decimal («Thickness applied: 0.4mm»); comportamiento heredado, no introducido por dev.8 | Observación | Sin cambio |
 | D8-3 | Los GLB de cartón pesan 1,5–2,5 MB (el liso, 55 KB): llevan las texturas incrustadas, reconvertidas a PNG por el exportador | Observación de tamaño | Sin cambio |
 | D8-4 | `glb-clasificar.mjs` no reconoce paneles texturizados (§3) | Limitación de herramienta | Sin cambio; medido aparte |
