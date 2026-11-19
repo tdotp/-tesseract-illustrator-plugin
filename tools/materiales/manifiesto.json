@@ -1,0 +1,87 @@
+{
+ "entradas": {
+  "blanco": {
+   "archivo": "Textura de cartón blanco cálido_.png",
+   "sha256": "ccfea09dae73a9f852059eb769296ec9c68929b9302627753765b658f3beed72",
+   "tamano": [
+    5016,
+    5016
+   ]
+  },
+  "gris": {
+   "archivo": "Textura de cartón reciclado gris cálido.png",
+   "sha256": "2ccf3b7c5149f859d281d5885edba5931b6d4cbf6073b3d213d02bae5a09e5b2",
+   "tamano": [
+    5016,
+    5016
+   ]
+  },
+  "kraft": {
+   "archivo": "Textura mate de cartón corrugado_F.png",
+   "sha256": "7a91fdc1c7e150caf038ad6dde594cde3cb87c6e1279a28b5f26219c4a551641",
+   "tamano": [
+    5016,
+    5016
+   ]
+  },
+  "seccion": {
+   "archivo": "Sección transversal de cartón corrugado_.png",
+   "sha256": "060938d0d3072d07aefe1f9ec02cc9f649740aa394cea1913dbf35926be99057",
+   "tamano": [
+    8688,
+    181
+   ]
+  }
+ },
+ "salidas": {
+  "blanco": {
+   "archivo": "carton-blanco-calido-1024.jpg",
+   "sha256": "fc88a071af810783d75bdee13ae5941fbc6c856fb8ac2e1df28bda6762cf745f",
+   "tamano": [
+    1024,
+    1024
+   ],
+   "bytes": 25473
+  },
+  "gris": {
+   "archivo": "carton-gris-reciclado-1024.jpg",
+   "sha256": "eebbe33e72df4109d338e8147f472e698a32b59bd939e23e6766c80369fb89fa",
+   "tamano": [
+    1024,
+    1024
+   ],
+   "bytes": 215565
+  },
+  "kraft": {
+   "archivo": "carton-kraft-corrugado-1024.jpg",
+   "sha256": "d2b282dbd25263cac10e9b3d00bf8bc9a4ba3162a675f56bb983568182a25d95",
+   "tamano": [
+    1024,
+    1024
+   ],
+   "bytes": 347484
+  },
+  "seccion": {
+   "archivo": "carton-corrugado-seccion-2048x64.jpg",
+   "sha256": "2fae3e6bf22219fdb4bb90c3dafcf2eed04dc53c4469886a5b9c491b6e93a48e",
+   "tamano": [
+    2048,
+    64
+   ],
+   "bytes": 74274
+  }
+ },
+ "seccion": {
+  "x0": 125,
+  "ancho": 8475,
+  "fila0": 9,
+  "fila1": 174,
+  "periodos": 23
+ },
+ "constantes": {
+  "kraftCanalesPorTesela": 36,
+  "periodoPorEspesor": 2.2197,
+  "seccionAnchoPorEspesor": 51.054
+ },
+ "pillow": "12.2.0"
+}

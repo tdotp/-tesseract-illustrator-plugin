@@ -1,0 +1,111 @@
+{
+ "fixture": "ill-real-caja-botanica.dieline.json",
+ "capturas": [
+  ".scratch/dev8/banco/arte-white-60.png",
+  ".scratch/dev8/banco/arte-paperboard425-0.png",
+  ".scratch/dev8/banco/arte-paperboard425-60.png",
+  ".scratch/dev8/banco/arte-paperboard425-90.png",
+  ".scratch/dev8/banco/arte-corrugatedB-0.png",
+  ".scratch/dev8/banco/arte-corrugatedB-60.png",
+  ".scratch/dev8/banco/arte-corrugatedB-90.png",
+  ".scratch/dev8/banco/arte-corrugatedE-60.png",
+  ".scratch/dev8/banco/arte-corrugatedA-60.png",
+  ".scratch/dev8/banco/arte-corrugatedA-60-canal-horizontal.png",
+  ".scratch/dev8/banco/arte-corrugatedA-60-cerca.png"
+ ],
+ "pasos": [
+  {
+   "paso": "inicial (blanco liso)",
+   "preset": "white",
+   "espesor": 0.25,
+   "paneles": 11,
+   "materiales": [
+    "liso:#ece7dd",
+    "liso:#d9d5cc"
+   ],
+   "texturasGPU": 2,
+   "geometrias": 65,
+   "arte": 22
+  },
+  {
+   "paso": "paperboard425",
+   "preset": "paperboard425",
+   "espesor": 0.425,
+   "paneles": 11,
+   "materiales": [
+    "stock-gris:1024x1024|stock-blanco:1024x1024|stock-gris:1024x1024"
+   ],
+   "texturasGPU": 4,
+   "geometrias": 85,
+   "arte": 22
+  },
+  {
+   "paso": "corrugatedB",
+   "preset": "corrugatedB",
+   "espesor": 3.2,
+   "paneles": 11,
+   "materiales": [
+    "stock-kraft:1024x1024|stock-kraft:1024x1024|stock-seccion:2048x64"
+   ],
+   "texturasGPU": 4,
+   "geometrias": 85,
+   "arte": 22
+  },
+  {
+   "paso": "corrugatedE",
+   "preset": "corrugatedE",
+   "espesor": 1.6,
+   "paneles": 11,
+   "materiales": [
+    "stock-kraft:1024x1024|stock-kraft:1024x1024|stock-seccion:2048x64"
+   ],
+   "texturasGPU": 4,
+   "geometrias": 85,
+   "arte": 22
+  },
+  {
+   "paso": "corrugatedA",
+   "preset": "corrugatedA",
+   "espesor": 4.8,
+   "paneles": 11,
+   "materiales": [
+    "stock-kraft:1024x1024|stock-kraft:1024x1024|stock-seccion:2048x64"
+   ],
+   "texturasGPU": 4,
+   "geometrias": 85,
+   "arte": 22
+  },
+  {
+   "paso": "canal horizontal",
+   "preset": "corrugatedA",
+   "espesor": 4.8,
+   "paneles": 11,
+   "materiales": [
+    "stock-kraft:1024x1024|stock-kraft:1024x1024|stock-seccion:2048x64"
+   ],
+   "texturasGPU": 4,
+   "geometrias": 85,
+   "arte": 22,
+   "canal": "true"
+  },
+  {
+   "paso": "vuelta a blanco liso",
+   "preset": "white",
+   "espesor": 4.8,
+   "paneles": 11,
+   "materiales": [
+    "liso:#ece7dd",
+    "liso:#d9d5cc"
+   ],
+   "texturasGPU": 2,
+   "geometrias": 76,
+   "arte": 22
+  }
+ ],
+ "erroresConsola": [],
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+ "gpu": {
+  "webgl2": true,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Max, Unspecified Version)"
+ }
+}

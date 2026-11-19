@@ -44,7 +44,9 @@ test('Chromium 99: sin avisos de esbuild (chrome99) y sin APIs posteriores a la 
 test('control de paridad: la misma configuración sin sustituir el motor = main.js del bundle normal byte a byte; estáticos: los del normal salvo el manifiesto y la capa ui/ (Ebony A2)', () => {
   assert.ok(leer(P.out, 'main.js').equals(leer(N.out, 'main.js')), 'main.js idéntico'); assert.ok(leer(N.out, 'main.js').equals(leer(ROOT, 'dist/main.js')), 'y = dist/main.js (huella vigente)');
   const lista = (d) => fs.readFileSync(path.join(d, 'SHA256SUMS'), 'utf8').trim().split('\n').filter((l) => !/\.\/(main\.js|CSXS\/manifest\.xml)$/.test(l));
-  const sinUI = (l) => l.filter((x) => !/\.\/(index\.html|tokens\.css|app\.css)$/.test(x)); const omitidos = new RegExp(`\\./(${['index.html', ...UI_OMITIDOS].join('|').replace(/\./g, '\\.')})$`);
+  // la capa ui/ (Ebony A2; dev.8: también ui/materiales/, las texturas de los cartones) son los archivos de ui/ salvo ui/scripts/, que entra en main.js
+  const capaUI = new Set(); (function walk(d, rel) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel ? rel + '/' + e.name : e.name; if (e.isDirectory()) { if (r !== 'scripts') walk(path.join(d, e.name), r); } else if (e.name !== '.DS_Store') capaUI.add('./' + r); } })(path.join(ROOT, 'ui'), '');
+  const sinUI = (l) => l.filter((x) => !capaUI.has(x.split(/\s+/)[1])); const omitidos = new RegExp(`\\./(${['index.html', ...UI_OMITIDOS].join('|').replace(/\./g, '\\.')})$`);
   assert.deepEqual(sinUI(lista(X.out)), lista(N.out).filter((x) => !omitidos.test(x))); assert.deepEqual(lista(P.out), lista(N.out), 'sin sustituciones, sin ui/'); assert.equal(N.sums, fs.readFileSync(DIST_PIN, 'utf8'), 'una construcción normal limpia sigue dando la huella vigente');
 });
 test('bundle normal intacto: dist/ = huella vigente y sin ninguna marca experimental; src/ no menciona experimental/ ni el selector', () => {

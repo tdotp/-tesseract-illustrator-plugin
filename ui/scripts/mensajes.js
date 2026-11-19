@@ -1,7 +1,8 @@
 // Ebony A2 — Traducción de los mensajes internos del plugin (en inglés, contrato de controladores y pruebas) a lo que ve el usuario: español, con severidad y sin detalles técnicos.
 // Función pura, sin DOM. null = no se muestra nada. Un mensaje interno desconocido tampoco se muestra: el canal global nunca enseña texto técnico sin traducir.
 
-const num = (n) => Number(n).toFixed(2).replace('.', ',');
+// dev.8: dos decimales, o tres cuando hacen falta (Paperboard 425 µm = 0,425 mm)
+const num = (n) => { const r = Math.round(Number(n) * 1000) / 1000; return (Math.abs(r * 100 - Math.round(r * 100)) < 1e-6 ? r.toFixed(2) : r.toFixed(3)).replace('.', ','); };
 const VER_DIAGNOSTICO = { etiqueta: 'Ver', destino: 'debug' };
 
 const REGLAS = [

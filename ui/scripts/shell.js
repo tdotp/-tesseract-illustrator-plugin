@@ -1,12 +1,12 @@
 // Ebony A2 — Carcasa de presentación: navegación, menú, hoja de exportación, canal global de mensajes y reflejo en español de los nodos reales del plugin.
 // No contiene lógica de negocio: los controles nuevos solo reenvían a los controles reales (src/ui/*, interfaz-cep.js) y leen su estado. Sin datos de demostración.
-import { MATERIAL_PRESETS } from '../../src/config/look.js';
+import { MATERIAL_PRESETS, STOCK_TEXTURES } from '../../src/config/look.js';
 import { pathToFileURL } from '../../src/bridge/cep.js';
 import { traducirEstado, traducirArte, traducirValidacion, traducirProblema, traducirPliegue } from './mensajes.js';
 import { instalarVisor } from './visor.js';
 
 const ICONOS = { info: '#i-info', success: '#i-check', warning: '#i-warning', error: '#i-warning' };
-const NOMBRE_MATERIAL = { white: 'Blanco', kraft: 'Kraft', gray: 'Gris' };
+const NOMBRE_MATERIAL = { white: 'Blanco', kraft: 'Kraft', gray: 'Gris', paperboard320: 'Paperboard 320 µm', paperboard425: 'Paperboard 425 µm', paperboard520: 'Paperboard 520 µm', paperboard620: 'Paperboard 620 µm', corrugatedF: 'Corrugated F', corrugatedE: 'Corrugated E', corrugatedB: 'Corrugated B', corrugatedC: 'Corrugated C', corrugatedA: 'Corrugated A' };
 const MS_MENSAJE_BREVE = 5000;
 const $ = (id) => document.getElementById(id);
 const observar = (nodo, f, opciones = { childList: true, characterData: true, subtree: true }) => { const o = new MutationObserver(f); if (nodo) o.observe(nodo, opciones); return o; };
@@ -173,16 +173,31 @@ export function instalarCarcasa(S, deps) {
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('export-overlay').hidden) cerrarExportacion(); else if (!$('app-menu').hidden) cerrarMenu(); else if (!$('gesture-help').hidden) $('gesture-help-trigger').click(); });
 
   /* ── materiales y espesor: los controles visibles reenvían a los reales ── */
+  // dev.8: los cartones texturizados muestran su textura en la muestra; al elegirlos se aplica su espesor nominal por el sistema de espesor de siempre.
   document.querySelectorAll('[data-material]').forEach((b) => {
-    const preset = MATERIAL_PRESETS[b.dataset.material]; if (preset) b.querySelector('.swatch').style.setProperty('--swatch', preset.shell);
-    b.addEventListener('click', () => { const s = $('material-preset'); s.value = b.dataset.material; s.dispatchEvent(new Event('change', { bubbles: true })); reflejarMaterial(); });
+    const preset = MATERIAL_PRESETS[b.dataset.material]; if (!preset) return; const sw = b.querySelector('.swatch');
+    if (preset.stock) { sw.dataset.textura = preset.stock.frente; sw.style.setProperty('--swatch', `url("${STOCK_TEXTURES[preset.stock.frente].url}"), ${preset.shell}`); } else sw.style.setProperty('--swatch', preset.shell);
+    b.addEventListener('click', () => {
+      const s = $('material-preset'); s.value = b.dataset.material; s.dispatchEvent(new Event('change', { bubbles: true })); reflejarMaterial();
+      if (preset.thicknessMm && Math.abs(Number($('thickness-input').value) - preset.thicknessMm) > 1e-9) aplicarEspesor(preset.thicknessMm);
+    });
   });
-  function reflejarMaterial() { document.querySelectorAll('[data-material]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.material === S.currentMaterialPreset))); }
+  // dev.8: dirección de los canales del corrugado (solo visible con un corrugado); reaplica el preset real para que el material se rehaga.
+  document.querySelectorAll('[data-flute]').forEach((b) => b.addEventListener('click', () => {
+    if (S.currentFluteDirection === b.dataset.flute) return; S.currentFluteDirection = b.dataset.flute;
+    const s = $('material-preset'); s.dispatchEvent(new Event('change', { bubbles: true })); reflejarMaterial();
+  }));
+  function reflejarMaterial() {
+    document.querySelectorAll('[data-material]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.material === S.currentMaterialPreset)));
+    const p = MATERIAL_PRESETS[S.currentMaterialPreset]; $('flute-direction-row').hidden = !(p && p.stock && p.stock.familia === 'corrugated');
+    document.querySelectorAll('[data-flute]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flute === S.currentFluteDirection)));
+  }
   observar($('material-pill'), reflejarMaterial);
   // Espesor: campo con coma decimal y rango completo de 0,1 a 20 mm. El dato y su validación siguen en #thickness-input y en su manejador real.
   const campoEspesor = $('thickness-visible');
-  const reflejarEspesor = () => { if (document.activeElement !== campoEspesor) campoEspesor.value = Number($('thickness-input').value).toFixed(2).replace('.', ','); };
-  const aplicarEspesor = (mm) => { $('thickness-input').value = String(mm); $('apply-thickness-btn').click(); campoEspesor.value = Number($('thickness-input').value).toFixed(2).replace('.', ','); };
+  const mm2 = (v) => { const r = Math.round(Number(v) * 1000) / 1000; return (Math.abs(r * 100 - Math.round(r * 100)) < 1e-6 ? r.toFixed(2) : r.toFixed(3)).replace('.', ','); }; // dev.8: 0,425 mm sin redondear a 0,42
+  const reflejarEspesor = () => { if (document.activeElement !== campoEspesor) campoEspesor.value = mm2($('thickness-input').value); };
+  const aplicarEspesor = (mm) => { $('thickness-input').value = String(mm); $('apply-thickness-btn').click(); campoEspesor.value = mm2($('thickness-input').value); };
   campoEspesor.addEventListener('change', () => aplicarEspesor(parseFloat(campoEspesor.value.replace(',', '.'))));
   campoEspesor.addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); const v = Number($('thickness-input').value) + (e.key === 'ArrowUp' ? 0.05 : -0.05); aplicarEspesor(Math.round(Math.max(0.1, Math.min(20, v)) * 100) / 100); });
 

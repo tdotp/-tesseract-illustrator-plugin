@@ -1,0 +1,37 @@
+// dev.8 — Banco (NO es CEP): bundle de producto dist-experimental en Chrome sin interfaz, DPR 1,25, ventana 601×799, puente CEP simulado
+// (tools/baseline/setup_harness.py). Elige cartones por la interfaz Ebony real, pliega con la barra real y captura el visor; mide materiales,
+// texturas cargadas, espesor y errores de consola.  FIXTURE=<troquel> ARTE=1 SALIDA=<carpeta>
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync, spawn } from 'node:child_process'; import { pathToFileURL } from 'node:url';
+const ROOT = process.cwd(); const { serveDir } = await import(pathToFileURL(path.join(ROOT, 'tests/browser/cdp.mjs')).href); const { listTargets, pickTarget, connect } = await import(pathToFileURL(path.join(ROOT, 'tools/a4/cdp-run.mjs')).href);
+const FIXT = path.resolve(process.env.FIXTURE || 'tests/fixtures/illustrator-real/ill-real-caja-botanica.dieline.json'), OUT = path.resolve(process.env.SALIDA || '.scratch/dev8/banco'); fs.mkdirSync(OUT, { recursive: true });
+const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-dev8-')); execFileSync('python3', ['tools/baseline/setup_harness.py', 'dist-experimental', FIXT, path.join(d, 'p')], { stdio: 'pipe' });
+const PUERTO = 8300 + Math.floor(Math.random() * 600); const s = await serveDir(d); const CH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const ch = spawn(CH, ['--headless=new', `--remote-debugging-port=${PUERTO}`, `--user-data-dir=${path.join(d, 'u')}`, '--no-first-run', '--window-size=601,799', '--force-device-scale-factor=1.25', '--use-angle=metal', '--enable-gpu', `${s.url}/p/index.html`], { stdio: 'ignore', detached: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); await sleep(3500);
+const c = await connect(pickTarget(await listTargets(PUERTO), '/p/index.html')); await c.send('Runtime.enable'); await c.send('Log.enable');
+const errores = []; c.events.push = new Proxy(c.events.push, {}); const ev0 = c.events.length;
+const ev = (js) => c.eval(`(async () => { ${js} })()`);
+const espera = (cond, ms = 60000) => ev(`const t0 = performance.now(); while (!(${cond})) { if (performance.now() - t0 > ${ms}) throw new Error('espera: ${cond.replace(/'/g, '')}'); await new Promise((r) => setTimeout(r, 100)); } return true;`);
+const R = { fixture: path.basename(FIXT), capturas: [], pasos: [] };
+const foto = async (nombre) => { const r = await ev(`const b = document.getElementById('three-viewport').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height };`); const sh = await c.send('Page.captureScreenshot', { format: 'png', clip: { x: r.x, y: r.y, width: r.w, height: r.h, scale: 1 } }); const f = path.join(OUT, nombre + '.png'); fs.writeFileSync(f, Buffer.from(sh.data, 'base64')); R.capturas.push(path.relative(ROOT, f)); };
+await ev(`document.getElementById('extract-btn').click();`); await espera(`/ready|warning/.test(document.getElementById('import-screen').dataset.state)`); await sleep(300);
+await ev(`document.getElementById('continue-3d-btn').click();`); await espera(`/3D ready/.test(document.getElementById('status-area').textContent)`, 90000); await sleep(800);
+if (process.env.ARTE) { await c.send('Runtime.evaluate', { expression: fs.readFileSync(path.join(ROOT, 'tools/baseline/harness_art.js'), 'utf8') }); await ev(`await window.harnessLoadArt();`); await sleep(3000); }
+const estado = () => ev(`const D = window.__dbg, ms = []; D.scene.traverse((o) => { if (o.isMesh && o.userData && o.userData.panelIndex !== undefined) ms.push(o); });
+  const mats = ms.map((m) => Array.isArray(m.material) ? m.material.map((x) => x.map ? x.map.name + ':' + (x.map.image ? x.map.image.naturalWidth + 'x' + x.map.image.naturalHeight : 'sin-imagen') : 'liso') : ['liso:#' + m.material.color.getHexString()]);
+  return { preset: D.preset, espesor: D.thickness, paneles: ms.length, materiales: [...new Set(mats.map((x) => x.join('|')))], texturasGPU: D.renderer.info.memory.textures, geometrias: D.renderer.info.memory.geometries, arte: ms.reduce((s, m) => s + ((m.userData.artOverlays || []).length), 0) };`);
+const plegar = async (g) => { await ev(`const f = document.getElementById('fold-all'); f.value = ${g}; f.dispatchEvent(new Event('input', { bubbles: true }));`); await sleep(700); };
+const material = async (k) => { await ev(`document.querySelector('[data-material="${k}"]').click();`); await sleep(1500); await espera(`window.__dbg.preset === '${k}'`); await ev(`await new Promise((r) => { const t = setInterval(() => { let ok = true; window.__dbg.scene.traverse((o) => { if (o.isMesh && Array.isArray(o.material)) for (const m of o.material) if (m.map && !m.map.image) ok = false; }); if (ok) { clearInterval(t); r(); } }, 100); setTimeout(r, 8000); });`); await sleep(400); };
+const etiqueta = process.env.ARTE ? 'arte' : 'sinarte';
+R.pasos.push({ paso: 'inicial (blanco liso)', ...(await estado()) }); await plegar(60); await foto(`${etiqueta}-white-60`);
+for (const [k, angs] of [['paperboard425', [0, 60, 90]], ['corrugatedB', [0, 60, 90]], ['corrugatedE', [60]], ['corrugatedA', [60]]]) {
+  await material(k); for (const g of angs) { await plegar(g); await foto(`${etiqueta}-${k}-${g}`); } R.pasos.push({ paso: k, ...(await estado()) });
+}
+await ev(`document.querySelector('[data-flute="horizontal"]').click();`); await sleep(1200); await plegar(60); await foto(`${etiqueta}-corrugatedA-60-canal-horizontal`); R.pasos.push({ paso: 'canal horizontal', ...(await estado()), canal: await ev(`return document.querySelector('[data-flute="horizontal"]').getAttribute('aria-pressed')`) });
+// acercamiento a un canto
+await ev(`const ov = document.getElementById('three-overlay'); for (let i = 0; i < 14; i++) ov.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));`); await sleep(600); await foto(`${etiqueta}-corrugatedA-60-cerca`);
+await ev(`document.querySelector('[data-material="white"]').click();`); await sleep(1200); R.pasos.push({ paso: 'vuelta a blanco liso', ...(await estado()) });
+R.erroresConsola = c.events.slice(ev0).filter((e) => (e.method === 'Runtime.exceptionThrown') || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).map((e) => JSON.stringify(e.params).slice(0, 300));
+R.ua = await ev(`return navigator.userAgent`); R.gpu = await ev(`const gl = window.__dbg.renderer.getContext(); const x = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl2: typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext, gpu: x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '' };`);
+fs.writeFileSync(path.join(OUT, `resultado-${etiqueta}.json`), JSON.stringify(R, null, 1)); console.log(JSON.stringify({ pasos: R.pasos, errores: R.erroresConsola.length, gpu: R.gpu }, null, 1));
+await c.close(); try { process.kill(-ch.pid, 'SIGKILL'); } catch { try { ch.kill('SIGKILL'); } catch {} } await s.close(); fs.rmSync(d, { recursive: true, force: true }); process.exit(0);

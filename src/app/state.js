@@ -9,6 +9,8 @@ export function createAppState(){
     /* material */
     currentThicknessMm: DEFAULT_THICKNESS_MM,
     currentMaterialPreset: 'white',
+    /* 3.0.1-dev.8: dirección de los canales de los cartones corrugados respecto al troquel plano (config/look.js STOCK_FLUTE_DIRECTIONS) */
+    currentFluteDirection: 'vertical',
     /* motor (salidas de GeometryEngine; mismas referencias, sin copiar) */
     currentPanelData: null,
     currentAdjEdges: null,

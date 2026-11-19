@@ -90,6 +90,7 @@ describe('F2A-3 · 4. alarma estática: operaciones que mutan en sitio en los co
       t.forEach((l, i) => { for (const m of l.matchAll(/\.(sort|reverse|splice|copyWithin|unshift)\(/g)) ops.push(`${sub}/${f}:${i + 1} ${m[1]}`); }); }
     // picking.js ordena el arreglo NUEVO de impactos del raycaster; D-0 (3.0.1-dev, KI-02): glb-scene.js ordena el arreglo NUEVO `used` de índices de vértices
     // usados por la exportación (local, no son datos del motor). Ninguna toca datos del motor.
-    assert.deepEqual(ops, ['ui/picking.js:36 sort', 'export/glb-scene.js:76 sort']);
+    // dev.8: la misma ordenación de `used` baja a la línea 83 (glb-scene.js gana el reparto por grupos de los paneles de cartón); scene/materials.js no añade ninguna
+    assert.deepEqual(ops, ['ui/picking.js:36 sort', 'export/glb-scene.js:83 sort']);
   });
 });

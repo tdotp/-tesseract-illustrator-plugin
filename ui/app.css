@@ -79,6 +79,9 @@ select{border:1px solid var(--border-subtle);height:30px;border-radius:6px;backg
 .material-swatch[aria-pressed=true]{color:var(--text-primary)}
 .material-swatch[aria-pressed=true] .swatch{outline:2px solid var(--action-primary);outline-offset:2px}
 .material-thickness{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:6px;font-size:12px}
+.material-family{margin-top:8px}.material-family-label{display:block;margin-bottom:4px;font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em}
+.swatch[data-textura]{background:var(--swatch) center/cover}
+.flute-direction{display:flex;gap:12px}.flute-direction [aria-pressed=true]{color:var(--text-primary);text-decoration:underline;text-underline-offset:3px}
 .number-field{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border:1px solid var(--border-subtle);border-radius:6px;background:var(--surface-input)}
 .number-field:focus-within{outline:2px solid var(--focus-ring);outline-offset:2px}
 .numinput{width:58px;background:transparent;border:0;color:var(--text-primary);font-size:12px;padding:0;text-align:right}

@@ -62,6 +62,13 @@ export function createGlbScene(S){
       } else {
         for(var q=0;q<posAttr.count;q++) idxIn.push(q);
       }
+      /* 3.0.1-dev.8: un panel de cartón texturizado (scene/materials.js: dorso, frente y canto por grupos, userData.stockSignature) da una entrada por
+         grupo, con su material; cualquier otra malla, con uno o varios materiales, da exactamente la entrada de siempre */
+      var parts = (obj.material instanceof Array && obj.userData && obj.userData.stockSignature)
+        ? (geom.groups.length ? geom.groups : [{ start:0, count:idxIn.length, materialIndex:0 }]).map(function(gr){ return { idx: idxIn.slice(gr.start, gr.start + gr.count), material: obj.material[gr.materialIndex] }; })
+        : [{ idx: idxIn, material: obj.material }];
+      parts.forEach(function(part){
+      var idxIn = part.idx;
       /* KI-02: fuera los triángulos degenerados (índices repetidos o área nula): no dibujan nada y computeVertexNormals les da normales de longitud 0 */
       var tris = [], faceN = [];
       for(var t=0;t+2<idxIn.length;t+=3){
@@ -98,7 +105,8 @@ export function createGlbScene(S){
         indices: (used.length - 1 < 65535) ? typedArrayFromList(idxOut, Uint16Array) : typedArrayFromList(idxOut, Uint32Array), /* H-07: el máximo es used.length-1, sin Math.max.apply */
         min: min,
         max: max,
-        material: obj.material
+        material: part.material
+      });
       });
     });
     return out;

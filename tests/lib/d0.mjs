@@ -4,11 +4,11 @@
 // una diferencia declarada que no aparezca también falla (las listas se comparan exactas, no como filtros).
 // La comprobación ORIGINAL de F1 («src = referencia», sin excepciones) sigue ejecutándose sin cambios sobre la fuente congelada: tests/run-historico.sh.
 export const HIST_COMMIT = '43125543b4ed54f0eca1d4764e112c6e6baa6666'; // último commit de la línea histórica (fuente congelada de dist-a9)
-export const VERSION_PRODUCTO = '3.0.1-dev.7'; // dev.7: geometría perforada (contrato v1.1 `holes`, motor experimental); dev.1–dev.6 conservan su huella (dev.5 = baseline de interfaz; dev.6 cerrada el 2026-11-11)
+export const VERSION_PRODUCTO = '3.0.1-dev.8'; // dev.8: cartones texturizados (texturas del usuario; materiales, UV de material y exportación por grupos); dev.7: geometría perforada (contrato v1.1 `holes`, motor experimental); dev.1–dev.6 conservan su huella (dev.5 = baseline de interfaz; dev.6 cerrada el 2026-11-11)
 
 // Funciones de F1 cuyo texto cambia en la línea de producto, con su motivo.
 export const D0_FUNCIONES_CAMBIADAS = {
-  createAppState: 'H-05: campo currentDocIdentity',
+  createAppState: 'H-05: campo currentDocIdentity; dev.8: campo currentFluteDirection (dirección de los canales del corrugado)',
   createFolding: 'KI-24: declara y devuelve buildChildrenOfMap',
   applyFolding: 'KI-24: usa buildChildrenOfMap; dev.7 (D4): la etiqueta se ancla en puntoEtiqueta (el centroide de siempre salvo que caiga en una región interior)',
   shapeFromVerts: 'dev.7: anillos interiores opcionales (holes de PanelModel v1.1) como Shape.holes; sin ellos, la forma de siempre',
@@ -19,8 +19,8 @@ export const D0_FUNCIONES_CAMBIADAS = {
   buildArtworkExportScript: 'H-02: try/finally en exportArtboardByIndex; KI-37: comprobación del PNG escrito',
   applyMaterialPreset: 'KI-24: sin escena no rehace pliegues; dev.6 (C1): el preset se aplica sin reconstruir el modelo',
   refreshArtwork: 'H-03 (generación, liberación) y H-05 (documento)',
-  createGlbScene: 'H-06: escala en la fábrica',
-  buildExportSceneMeshes: 'KI-02, H-06 y H-07',
+  createGlbScene: 'H-06: escala en la fábrica; dev.8: contiene buildExportSceneMeshes',
+  buildExportSceneMeshes: 'KI-02, H-06 y H-07; dev.8: una malla con varios materiales (cartón texturizado) da una entrada por grupo; con un material, la de siempre',
   buildGLBBlobFromCurrentView: 'H-06: generador y asset.extras',
   createActions: 'H-03: funciones privadas nuevas',
   createController: 'H-05: identidad del documento; dev.6 (C2): recibe captureFoldView y restoreFoldView',
@@ -28,6 +28,8 @@ export const D0_FUNCIONES_CAMBIADAS = {
   pickPanelFromEvent: 'dev.6 (B1): Shift+clic no cambia de pestaña',
   createFoldControls: 'dev.6 (C2): devuelve captureFoldView y restoreFoldView',
   createGlbBuilder: 'H-06: generador y asset.extras',
+  createMaterials: 'dev.8: caché de texturas de los cartones y funciones nuevas',
+  refreshPanelMaterials: 'dev.8: con un cartón texturizado aplica sus materiales; con un preset liso, lo de siempre (restaurando UV, grupos y material si venía de un cartón)',
 };
 // Funciones nuevas de la línea de producto (nombre → módulo).
 export const D0_FUNCIONES_NUEVAS = {
@@ -35,9 +37,14 @@ export const D0_FUNCIONES_NUEVAS = {
   artFailure: 'app/actions.js', loadSideTexture: 'app/actions.js', disposeTextures: 'app/actions.js', texturesOf: 'app/actions.js', replaceArtState: 'app/actions.js', current: 'app/actions.js',
   buildFromExtraction: 'ui/controller.js',
   dentroDeAnillo: 'scene/three-utils.js', enMaterial: 'scene/three-utils.js', holguraEtiqueta: 'scene/three-utils.js', puntoEtiqueta: 'scene/three-utils.js',
+  getStockTexture: 'scene/materials.js', releaseStockTextures: 'scene/materials.js', stockTileMm: 'scene/materials.js', bakeStockUVs: 'scene/materials.js', surface: 'scene/materials.js',
+  makeStockMaterial: 'scene/materials.js', applyStockToMesh: 'scene/materials.js', restorePlainMesh: 'scene/materials.js', disposeMeshMaterials: 'scene/materials.js',
   foldTreeKey: 'ui/fold-controls.js', captureFoldView: 'ui/fold-controls.js', restoreFoldView: 'ui/fold-controls.js', withDocIdentity: 'host/doc-identity.js', unwrapDocIdentity: 'host/doc-identity.js', sameDocument: 'host/doc-identity.js',
 };
 export const D0_MODULOS_NUEVOS = ['host/doc-identity.js'];
+// dev.8: cartones texturizados. Presets NUEVOS de MATERIAL_PRESETS en src/config/look.js (lista exacta y en orden); las tres entradas de F1 (white, kraft, gray)
+// siguen siendo idénticas a tests/golden/constants.golden.json. La prueba de constantes de src/ los quita y exige que estén todos o ninguno (fuente congelada).
+export const D0_MATERIAL_PRESETS_NUEVOS = ['paperboard320', 'paperboard425', 'paperboard520', 'paperboard620', 'corrugatedF', 'corrugatedE', 'corrugatedB', 'corrugatedC', 'corrugatedA'];
 export const D0_IMPORTS_NUEVOS = { 'app/actions.js': ['../host/doc-identity.js'], 'ui/controller.js': ['../host/doc-identity.js'], 'fold/folding.js': ['../scene/three-utils.js'] };
 // Sustitución textual exacta de H-02 en el script de arte (la prueba exige texto = baseline con ESTA sustitución y ninguna otra).
 export const D0_ARTE_H02 = {

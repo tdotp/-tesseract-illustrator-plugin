@@ -8,7 +8,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)); const sha = (f) => 
 // D-0 (2026-11-01): dist-a9 queda CERRADA como huella histórica de F1 (build.test la reproduce desde el src/ del commit congelado HIST_COMMIT y la
 // batería histórica entera corre con tests/run-historico.sh). La huella vigente del bundle normal de la línea de producto es una huella NUEVA por versión.
 export const DIST_PIN_HISTORICO = path.join(ROOT, 'tests/golden/dist-a9.SHA256SUMS');
-export const DIST_PIN = path.join(ROOT, 'tests/golden/dist-3.0.1-dev.7.SHA256SUMS'); // dev.7: src/scene y src/fold cambian (geometría perforada); dist-3.0.1-dev.1 y dist-3.0.1-dev.6 se conservan como huellas cerradas
+export const DIST_PIN = path.join(ROOT, 'tests/golden/dist-3.0.1-dev.8.SHA256SUMS'); // dev.8: src/scene/materials.js, config/look.js, app/state.js y export/glb-scene.js cambian (cartones texturizados); dist-3.0.1-dev.1, -dev.6 y -dev.7 se conservan como huellas cerradas
 function distOk() { const d = path.join(ROOT, 'dist'), sums = path.join(d, 'SHA256SUMS'); try { if (fs.readFileSync(sums, 'utf8') !== fs.readFileSync(DIST_PIN, 'utf8')) return false;
   return fs.readFileSync(sums, 'utf8').split('\n').filter(Boolean).every((l) => { const [h, f] = l.split(/\s+/); return fs.existsSync(path.join(d, f)) && sha(path.join(d, f)) === h; }) && fs.existsSync(path.join(d, 'BUILD_INFO.json')); } catch { return false; } }
 export async function ensureDist() { const lock = path.join(ROOT, '.dist.lock');

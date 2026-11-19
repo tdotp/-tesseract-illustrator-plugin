@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } 
 
 export const A7_REF = '2939dbc';
 // Los 26 campos de dominio que pasan a S (D-A7-2). lastData, problems y los widgets DOM se quedan en main.js; labelCache y creaseLinesGroup son privados de su módulo.
-export const STATE_FIELDS = ['currentThicknessMm', 'currentMaterialPreset', 'currentPanelData', 'currentAdjEdges', 'currentBasePanelIndex', 'baseSelectionConfirmed',
+export const STATE_FIELDS = ['currentThicknessMm', 'currentMaterialPreset', 'currentFluteDirection', 'currentPanelData', 'currentAdjEdges', 'currentBasePanelIndex', 'baseSelectionConfirmed',
   'foldTree', 'foldSigns', 'foldAngles', 'foldCenter', 'selectedFoldEdgeIdx', 'foldRoot', 'panelGroupMap', 'panelLabelSprites',
   'renderer3d', 'scene3d', 'camera3d', 'raycaster3d', 'pointer3d', 'orbitState', 'panelMeshes', 'foldData', 'creasePickables', 'creaseVisuals', 'foldBridgeGroup', 'currentArtState'];
 export const refMain = () => execFileSync('git', ['-C', ROOT, 'show', `${A7_REF}:src/main.js`], { encoding: 'utf8' });

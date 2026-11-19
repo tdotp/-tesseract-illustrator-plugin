@@ -1,6 +1,8 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **ESTADO MÁS RECIENTE (2026-11-11): dev.7 CERRADA, APROBADA CON RESERVAS (§44, [`docs/fase2/DEV7_CIERRE.md`](docs/fase2/DEV7_CIERRE.md)); RC instalado; nada autorizado después.**
+> **ESTADO MÁS RECIENTE (2026-11-19): `3.0.1-dev.8` (cartones texturizados con las texturas del usuario) implementada y validada EN BANCO; validación CEP real preparada y pendiente de autorización; RC instalado (§45, [`docs/fase2/DEV8_MATERIALES_INFORME.md`](docs/fase2/DEV8_MATERIALES_INFORME.md)).**
+>
+> **(anterior) dev.7 CERRADA, APROBADA CON RESERVAS (§44, [`docs/fase2/DEV7_CIERRE.md`](docs/fase2/DEV7_CIERRE.md)).**
 >
 > **(anterior) F2/F3 resueltos con herramientas (F2 binario FALLA conservado; geométrico EQUIVALENTE); dev.7 pendiente de la revisión visual B2/D1 y de la aceptación del criterio F2 por el usuario; ver §43 y [`docs/fase2/DEV7_RESOLUCION_F2_F3.md`](docs/fase2/DEV7_RESOLUCION_F2_F3.md). Antes: validación CEP real de dev.7 EJECUTADA; RC restaurado. Ver §42 y [`docs/fase2/DEV7_VALIDACION_CEP.md`](docs/fase2/DEV7_VALIDACION_CEP.md). El punto de recuperación autocontenido sigue siendo [`docs/HANDOFF_DEV7_PRE_CEP.md`](docs/HANDOFF_DEV7_PRE_CEP.md) (contexto, huellas, scripts, rollback).**
 >
@@ -563,3 +565,15 @@ Cierre: [`docs/fase2/DEV7_CIERRE.md`](docs/fase2/DEV7_CIERRE.md).
 - **Reservas R7-1…R7-6:** F2 binario entre entornos (causa no demostrada); KI-40 (bloquea la promoción del experimental); empates nominales de la base por defecto; legacy con KI-05, KI-06, KI-41 y puentes con un carril fuera del material; fragilidad del instrumento; GPU en CEP sin medir. R-c de dev.6, cubierta.
 - **Estado:** RC `3.0.0-rc.1` instalado; dev.7 no instalada; motor predeterminado legacy; experimental no promovido. Sin push, merge ni deploy.
 - **Siguiente:** nada autorizado. Una versión de producto nueva, la promoción del experimental o una validación CEP necesitan autorización expresa.
+
+## 45. 3.0.1-dev.8: cartones texturizados, en banco (2026-11-19)
+
+Informe: [`docs/fase2/DEV8_MATERIALES_INFORME.md`](docs/fase2/DEV8_MATERIALES_INFORME.md) · evidencia de banco: `docs/fase2/evidencia/dev8-banco/`.
+
+- **Encargo del usuario:** integrar su biblioteca de texturas (`Archivo 2.zip`: blanco cálido, gris reciclado, kraft corrugado, sección corrugada) en el selector de materiales, con espesor, cantos y GLB, sin tocar geometría, perforaciones, arte ni plegado. Sin Holospot, sin B3, sin actualizar three.
+- **Materiales:** Paperboard 320/425/520/620 µm (blanco / gris / gris) y Corrugated F/E/B/C/A (kraft / kraft / sección), con su espesor aplicado por el sistema de siempre. Los presets lisos white, kraft y gray no cambian.
+- **Técnica:** capa en `src/scene/materials.js`: grupos frente, dorso y canto sobre la misma `ExtrudeGeometry`; UV de material en el atributo `uv`, restaurados al volver a liso; arte en sus overlays, intacto. Canto corrugado con u = posición·normal al canal / (51,054·e), v = z/e. **Dirección del canal vertical u horizontal: resuelta** (`S.currentFluteDirection`, fila «Canal»). Texturas 1024² y 2048×64, generadas por `tools/materiales/generar-texturas.py`; originales intactos y verificados.
+- **GLB:** modo liso byte a byte igual; los paneles de cartón dan una primitiva por superficie con su textura. El contrato de las demás mallas no cambia.
+- **Pruebas:** `dev8-materiales.test.mjs` 11/11; producto 226/226; baterías completas sin fallos salvo los 4 E1 del RC instalado. Banco Chrome: 0 errores, arte conservado y del mismo color, texturas liberadas.
+- **Huellas nuevas:** producto `9cfd48a9…`, dist `247302208…`. Las de dev.7 y anteriores, conservadas y comprobadas.
+- **Pendiente:** validación en Illustrator CEP real (scripts `cep-dev8-*` preparados en `.scratch/ebony/`, respaldo `cep-rollback-dev8`) con autorización fechada; F0 (gestión de color) sigue como dependencia separada (texturas de cartón en `LinearEncoding` a propósito).
