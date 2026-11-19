@@ -1,0 +1,15 @@
+== restaurar-rc-dev8 · modo=ensayo · respaldo=.scratch/ebony/cep-rollback-dev8 · 2026-11-19T14:02:02Z
+OK    Illustrator cerrado (inicio)
+OK    slot vacío
+OK    respaldo cep-rollback-dev8 árbol
+OK    respaldo cep-rollback-dev8 main.js
+OK    respaldo cep-rollback-dev8 manifest
+OK    respaldo cep-rollback-dev8 .debug
+OK    respaldo cep-rollback-dev8 permisos
+OK    respaldo cep-rollback-dev8 SHA256SUMS interno
+OK    respaldo cep-rollback-dev8 rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback-dev8 idéntico a cep-rollback-dev7/tesseract-v3-experimental
+OK    snapshot inicial del respaldo presente
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+ENSAYO CORRECTO: el respaldo es restaurable. No se escribió nada.

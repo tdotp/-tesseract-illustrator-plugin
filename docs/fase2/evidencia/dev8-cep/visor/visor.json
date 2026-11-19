@@ -1,0 +1,111 @@
+{
+ "dev8-n0b-paperboard425-60-frente.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-paperboard425-60-dorso.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-paperboard425-60-frente-sinarte.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-paperboard425-60-dorso-sinarte.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-paperboard425-60-canto-esquina.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-paperboard425-60-canto-esquina2.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10554289409005521
+ },
+ "dev8-n0b-corrugatedB-60-frente.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0b-corrugatedB-60-dorso.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0b-corrugatedB-60-frente-sinarte.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0b-corrugatedB-60-dorso-sinarte.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0b-corrugatedB-60-canto-esquina.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0b-corrugatedB-60-canto-esquina2.png": {
+  "mallas": 12,
+  "materiales": 6,
+  "conTextura": 6,
+  "tam": 0.10612403725802416
+ },
+ "dev8-n0a-sombra-60-frente.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "dev8-n0a-sombra-60-dorso.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "dev8-n0a-sombra-60-frente-sinarte.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "dev8-n0a-sombra-60-dorso-sinarte.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "dev8-n0a-sombra-60-canto-esquina.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "dev8-n0a-sombra-60-canto-esquina2.png": {
+  "mallas": 31,
+  "materiales": 3,
+  "conTextura": 0,
+  "tam": 0.23066205058877828
+ },
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+}

@@ -1,0 +1,40 @@
+{
+ "nota": "Limitación de la herramienta (dev.7, F3): cualquier malla con textura se clasifica como arte; los paneles de cartón texturizados de dev.8 no estaban previstos. No es un defecto del GLB.",
+ "resumen": {
+  "panel": {
+   "mallas": 0,
+   "conFallos": 0,
+   "abiertas": 0,
+   "uniones": 0,
+   "repetidas": 0
+  },
+  "arte": {
+   "mallas": 10,
+   "conFallos": 10,
+   "abiertas": 72,
+   "uniones": 0,
+   "repetidas": 0
+  },
+  "puente": {
+   "mallas": 2,
+   "conFallos": 2,
+   "abiertas": 12,
+   "uniones": 0,
+   "repetidas": 0
+  },
+  "otra": {
+   "mallas": 0,
+   "conFallos": 0,
+   "abiertas": 0,
+   "uniones": 0,
+   "repetidas": 0
+  },
+  "paredInterior": {
+   "paneles": 0,
+   "triangulos": 0,
+   "orientacionMal": 0,
+   "huecos": 0,
+   "huecosSinPared": 0
+  }
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "doc": "N0-B",
+ "arte": true,
+ "fecha": "2026-11-19T13:19:30.223Z",
+ "pasos": [
+  {
+   "paso": "inicial",
+   "preset": "white",
+   "pildora": "White board",
+   "espesorVisible": "0,25",
+   "espesorReal": "0.25",
+   "pulsado": [
+    "white"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": "Modelo listo: 2 paneles, 1 pliegues.",
+   "plegado": "0",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "paperboard320",
+   "preset": "paperboard320",
+   "pildora": "Paperboard 320 µm",
+   "espesorVisible": "0,32",
+   "espesorReal": "0.32",
+   "pulsado": [
+    "paperboard320"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 0.3mm",
+   "mensaje": "Espesor aplicado: 0,32 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "paperboard425",
+   "preset": "paperboard425",
+   "pildora": "Paperboard 425 µm",
+   "espesorVisible": "0,42",
+   "espesorReal": "0.42",
+   "pulsado": [
+    "paperboard425"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 0.4mm",
+   "mensaje": "Espesor aplicado: 0,425 mm.",
+   "plegado": "90",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "paperboard520",
+   "preset": "paperboard520",
+   "pildora": "Paperboard 520 µm",
+   "espesorVisible": "0,52",
+   "espesorReal": "0.52",
+   "pulsado": [
+    "paperboard520"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 0.5mm",
+   "mensaje": "Espesor aplicado: 0,52 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "paperboard620",
+   "preset": "paperboard620",
+   "pildora": "Paperboard 620 µm",
+   "espesorVisible": "0,62",
+   "espesorReal": "0.62",
+   "pulsado": [
+    "paperboard620"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 0.6mm",
+   "mensaje": "Espesor aplicado: 0,62 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "corrugatedF",
+   "preset": "corrugatedF",
+   "pildora": "Corrugated F",
+   "espesorVisible": "0,80",
+   "espesorReal": "0.80",
+   "pulsado": [
+    "corrugatedF"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 0.8mm",
+   "mensaje": "Espesor aplicado: 0,80 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "corrugatedE",
+   "preset": "corrugatedE",
+   "pildora": "Corrugated E",
+   "espesorVisible": "1,60",
+   "espesorReal": "1.60",
+   "pulsado": [
+    "corrugatedE"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 1.6mm",
+   "mensaje": "Espesor aplicado: 1,60 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "corrugatedB",
+   "preset": "corrugatedB",
+   "pildora": "Corrugated B",
+   "espesorVisible": "3,20",
+   "espesorReal": "3.20",
+   "pulsado": [
+    "corrugatedB"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 3.2mm",
+   "mensaje": "Espesor aplicado: 3,20 mm.",
+   "plegado": "90",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "corrugatedC",
+   "preset": "corrugatedC",
+   "pildora": "Corrugated C",
+   "espesorVisible": "4,00",
+   "espesorReal": "4.00",
+   "pulsado": [
+    "corrugatedC"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 4.0mm",
+   "mensaje": "Espesor aplicado: 4,00 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "corrugatedA",
+   "preset": "corrugatedA",
+   "pildora": "Corrugated A",
+   "espesorVisible": "4,80",
+   "espesorReal": "4.80",
+   "pulsado": [
+    "corrugatedA"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Thickness applied: 4.8mm",
+   "mensaje": "Espesor aplicado: 4,80 mm.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "canal horizontal",
+   "preset": "corrugatedB",
+   "pildora": "Corrugated B",
+   "espesorVisible": "3,20",
+   "espesorReal": "3.20",
+   "pulsado": [
+    "corrugatedB"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "horizontal"
+   ],
+   "estado": "Material preset applied: Corrugated B",
+   "mensaje": "Material aplicado: Corrugated B.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "canal vertical",
+   "preset": "corrugatedB",
+   "pildora": "Corrugated B",
+   "espesorVisible": "3,20",
+   "espesorReal": "3.20",
+   "pulsado": [
+    "corrugatedB"
+   ],
+   "canalVisible": true,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Material preset applied: Corrugated B",
+   "mensaje": "Material aplicado: Corrugated B.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  },
+  {
+   "paso": "vuelta a blanco liso",
+   "preset": "white",
+   "pildora": "White board",
+   "espesorVisible": "3,20",
+   "espesorReal": "3.20",
+   "pulsado": [
+    "white"
+   ],
+   "canalVisible": false,
+   "canal": [
+    "vertical"
+   ],
+   "estado": "Material preset applied: White board",
+   "mensaje": "Material aplicado: Blanco.",
+   "plegado": "60",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "texturas": []
+  }
+ ],
+ "capturas": [
+  "N0-B-white-60.png",
+  "N0-B-paperboard320-60.png",
+  "N0-B-paperboard425-0.png",
+  "N0-B-paperboard425-60.png",
+  "N0-B-paperboard425-90.png",
+  "N0-B-paperboard520-60.png",
+  "N0-B-paperboard620-60.png",
+  "N0-B-corrugatedF-60.png",
+  "N0-B-corrugatedE-60.png",
+  "N0-B-corrugatedB-0.png",
+  "N0-B-corrugatedB-60.png",
+  "N0-B-corrugatedB-90.png",
+  "N0-B-corrugatedC-60.png",
+  "N0-B-corrugatedA-60.png",
+  "N0-B-corrugatedB-60-canal-horizontal.png",
+  "N0-B-corrugatedB-60-horizontal-cerca.png",
+  "N0-B-corrugatedB-60-vertical-cerca.png",
+  "N0-B-vuelta-white-60.png"
+ ],
+ "motorActivo": true,
+ "arteEstado": {
+  "pildora": "Layers",
+  "estado": "Artwork loaded from layers. Mapping uses full artboard coordinates."
+ },
+ "erroresConsola": [],
+ "entorno": {
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.84 AdobeCEP/12.1.1 Safari/537.36",
+  "dpr": 1.25,
+  "ventana": [
+   601,
+   701
+  ]
+ }
+}

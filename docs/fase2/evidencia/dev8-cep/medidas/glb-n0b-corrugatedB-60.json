@@ -1,0 +1,34 @@
+{
+ "fecha": "2026-11-19T13:29:25.390Z",
+ "nombre": "dev8-n0b-corrugatedB-60.glb",
+ "cancelar": false,
+ "manual": true,
+ "hoja": {
+  "captura": "tests/results/ebony-cep-dev8/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/dev8-n0b-corrugatedB-60.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/dev8-n0b-corrugatedB-60.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev8-n0b-corrugatedB-60.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep-dev8/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/dev8-n0b-corrugatedB-60.glb",
+  "bytes": 2487964,
+  "sha256": "11147b6567eaaa5e56a482075f2ea2c9c3118f3fc31684044084d3538105006d",
+  "errores": 0
+ },
+ "iguales": [],
+ "erroresConsola": []
+}

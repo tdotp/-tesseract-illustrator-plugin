@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#eceae6}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./env/node_modules/three/build/three.module.js","three/addons/":"./env/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), W = 900, H = 640;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.NeutralToneMapping; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0xeceae6); const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const d = new THREE.DirectionalLight(0xffffff, 1.2); d.position.set(0.3, 0.5, 0.4); sc.add(d);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.0001, 10);
+window.info = null;
+new GLTFLoader().load(q.get('f'), (g) => {
+  if (q.get('sinArte')) g.scene.traverse((o) => { if (o.isMesh && o.material.map && o.material.map.image && o.material.map.image.height > 1024) o.visible = false; });
+  sc.add(g.scene); const b = new THREE.Box3().setFromObject(g.scene), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
+  if (q.get('t')) { const t = q.get('t').split(',').map(Number), sz = b.getSize(new THREE.Vector3()); c.set(b.min.x + t[0]*sz.x, b.min.y + t[1]*sz.y, b.min.z + t[2]*sz.z); }
+  const v = (q.get('v') || '1,0.8,1').split(',').map(Number), k = Number(q.get('k') || 1.6);
+  cam.position.copy(c).add(new THREE.Vector3(...v).normalize().multiplyScalar(s * k)); cam.lookAt(c); cam.updateProjectionMatrix();
+  const mats = new Set(); let tex = 0; g.scene.traverse((o) => { if (o.isMesh) mats.add(o.material); }); mats.forEach((m) => { if (m.map) tex++; });
+  r.render(sc, cam); window.info = { mallas: g.scene.getObjectsByProperty('isMesh', true).length, materiales: mats.size, conTextura: tex, tam: s };
+}, undefined, (e) => { window.info = { error: String(e) }; });
+</script></body></html>

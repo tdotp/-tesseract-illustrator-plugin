@@ -1,0 +1,21 @@
+import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
+const V = process.argv[2], PORT = 8900 + Math.floor(Math.random() * 90), HP = PORT + 100;
+const srv = spawn('python3', ['-m', 'http.server', String(HP), '--bind', '127.0.0.1'], { cwd: V, stdio: 'ignore' });
+const ch = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${path.join(V, 'u')}`, '--no-first-run', '--use-angle=metal', '--enable-gpu', 'about:blank'], { stdio: 'ignore' });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let ws; for (let i = 0; i < 50; i++) { try { const l = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json(); const p = l.find((t) => t.type === 'page'); if (p) { ws = new WebSocket(p.webSocketDebuggerUrl); break; } } catch {} await wait(200); }
+await new Promise((r) => ws.addEventListener('open', r)); let id = 0; const pend = {};
+ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } });
+const cdp = (method, params = {}) => new Promise((r) => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+await cdp('Emulation.setDeviceMetricsOverride', { width: 900, height: 640, deviceScaleFactor: 1, mobile: false });
+const vistas = [['frente', '0.9,1.3,1', 1.5, ''], ['dorso', '0.9,-1.1,1.1', 1.5, ''], ['frente-sinarte', '0.9,1.3,1', 1.5, '&sinArte=1'], ['dorso-sinarte', '0.9,-1.1,1.1', 1.5, '&sinArte=1'], ['canto-esquina', '1,0.5,0.7', 0.22, '&sinArte=1&t=0,0,1'], ['canto-esquina2', '-1,0.5,0.7', 0.22, '&sinArte=1&t=1,0,1']];
+const out = {};
+for (const f of ['dev8-n0b-paperboard425-60.glb', 'dev8-n0b-corrugatedB-60.glb', 'dev8-n0a-sombra-60.glb']) for (const [n, v, k, x] of vistas) {
+  await cdp('Page.navigate', { url: `http://127.0.0.1:${HP}/visor.html?f=${f}&v=${v}&k=${k}${x}` }); let info = null;
+  for (let i = 0; i < 100 && !info; i++) { await wait(150); const r = await cdp('Runtime.evaluate', { expression: 'JSON.stringify(window.info)', returnByValue: true }); info = JSON.parse(r.result.result.value || 'null'); }
+  await wait(300); const s = await cdp('Page.captureScreenshot', { format: 'png' }); const nombre = f.replace('.glb', '') + '-' + n + '.png';
+  fs.writeFileSync(path.join(V, 'capturas', nombre), Buffer.from(s.result.data, 'base64')); out[nombre] = info;
+}
+const cons = await cdp('Runtime.evaluate', { expression: 'navigator.userAgent', returnByValue: true }); out.userAgent = cons.result.result.value;
+console.log(JSON.stringify(out, null, 1)); fs.writeFileSync(path.join(V, 'capturas', 'visor.json'), JSON.stringify(out, null, 1));
+ws.close(); ch.kill(); srv.kill(); process.exit(0);

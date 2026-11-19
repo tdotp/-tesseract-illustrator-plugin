@@ -1,0 +1,186 @@
+{
+ "dev8-n0b-paperboard425-60": {
+  "mallas": [
+   {
+    "malla": 0,
+    "textura": "gris",
+    "tinte": 0.949,
+    "tipo": "tapa",
+    "triangulos": 8,
+    "areaMm2": 2900,
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "malla": 1,
+    "textura": "blanco",
+    "tinte": 0.949,
+    "tipo": "tapa",
+    "triangulos": 8,
+    "areaMm2": 2900,
+    "normal": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "malla": 2,
+    "textura": "gris",
+    "tinte": 0.949,
+    "tipo": "canto",
+    "triangulos": 16,
+    "areaMm2": 110.5
+   },
+   {
+    "malla": 5,
+    "textura": "gris",
+    "tinte": 0.863,
+    "tipo": "tapa",
+    "triangulos": 2,
+    "areaMm2": 3000,
+    "normal": [
+     0.866,
+     -0.5,
+     0
+    ]
+   },
+   {
+    "malla": 6,
+    "textura": "blanco",
+    "tinte": 0.863,
+    "tipo": "tapa",
+    "triangulos": 2,
+    "areaMm2": 3000,
+    "normal": [
+     -0.866,
+     0.5,
+     0
+    ]
+   },
+   {
+    "malla": 7,
+    "textura": "gris",
+    "tinte": 0.863,
+    "tipo": "canto",
+    "triangulos": 8,
+    "areaMm2": 93.5
+   }
+  ],
+  "espesores": [
+   {
+    "mallas": [
+     0,
+     1
+    ],
+    "espesorMm": 0.425
+   },
+   {
+    "mallas": [
+     5,
+     6
+    ],
+    "espesorMm": 0.425
+   }
+  ],
+  "perimetroCantoMm": [
+   260,
+   220
+  ]
+ },
+ "dev8-n0b-corrugatedB-60": {
+  "mallas": [
+   {
+    "malla": 0,
+    "textura": "kraft",
+    "tinte": 0.949,
+    "tipo": "tapa",
+    "triangulos": 8,
+    "areaMm2": 2900,
+    "normal": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "malla": 1,
+    "textura": "kraft",
+    "tinte": 0.949,
+    "tipo": "tapa",
+    "triangulos": 8,
+    "areaMm2": 2900,
+    "normal": [
+     0,
+     1,
+     0
+    ]
+   },
+   {
+    "malla": 2,
+    "textura": "seccion",
+    "tinte": 0.949,
+    "tipo": "canto",
+    "triangulos": 16,
+    "areaMm2": 832
+   },
+   {
+    "malla": 5,
+    "textura": "kraft",
+    "tinte": 0.863,
+    "tipo": "tapa",
+    "triangulos": 2,
+    "areaMm2": 3000,
+    "normal": [
+     0.866,
+     -0.5,
+     0
+    ]
+   },
+   {
+    "malla": 6,
+    "textura": "kraft",
+    "tinte": 0.863,
+    "tipo": "tapa",
+    "triangulos": 2,
+    "areaMm2": 3000,
+    "normal": [
+     -0.866,
+     0.5,
+     0
+    ]
+   },
+   {
+    "malla": 7,
+    "textura": "seccion",
+    "tinte": 0.863,
+    "tipo": "canto",
+    "triangulos": 8,
+    "areaMm2": 704
+   }
+  ],
+  "espesores": [
+   {
+    "mallas": [
+     0,
+     1
+    ],
+    "espesorMm": 3.2
+   },
+   {
+    "mallas": [
+     5,
+     6
+    ],
+    "espesorMm": 3.2
+   }
+  ],
+  "perimetroCantoMm": [
+   260,
+   220
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # dev.8: cartones texturizados (texturas del usuario)
 
-**Fecha:** 2026-11-19 · **Versión:** `3.0.1-dev.8` · **Estado:** implementada y validada **en banco**. **Validación en Illustrator CEP real: pendiente de autorización.**
+**Fecha:** 2026-11-19 · **Versión:** `3.0.1-dev.8` · **Estado:** implementada y validada **en banco**. **Validación en Illustrator CEP real: ejecutada el 2026-11-19, APRUEBA con reservas** ([`DEV8_VALIDACION_CEP.md`](DEV8_VALIDACION_CEP.md)); RC restaurado; promoción pendiente de decisión del usuario.
 
 **Base:** `main` @ `bd07c96` (dev.7 cerrada, aprobada con reservas). Ni el RC ni dev.8 están instalados.
 
@@ -217,7 +217,7 @@ c1c6fc39425123a48309281f5f3284df7c7498128cc2c2791efe760366a44b91  cep-dev8-comun
 
 | # | Punto |
 |---|---|
-| L1 | **Validación en Illustrator CEP real:** pendiente de autorización |
+| L1 | **Validación en Illustrator CEP real:** ejecutada el 2026-11-19, APRUEBA con reservas (D8-1 espesor visible 0,42 con 0,425 aplicado): [`DEV8_VALIDACION_CEP.md`](DEV8_VALIDACION_CEP.md) |
 | L2 | **Gestión de color (F0, incidencia previa, sin corregir):** el visor sale en lineal sin recodificar. Las texturas de cartón se cargan **a propósito** en `LinearEncoding` para verse con los valores de la imagen, igual que los colores lisos. El arte sigue oscurecido como antes (sin cambios por esta integración). Cuando se corrija F0, hay que pasar estas texturas a sRGB. **Dependencia separada** |
 | L3 | **Proporción de la onda:** es la de la imagen (paso = 2,22·espesor) para todos los corrugados. Los pasos reales varían (F ≈ 3,0·e; A ≈ 1,85·e). Se prefirió no deformar la imagen; una escala por tipo de canal sería un ajuste posterior |
 | L4 | **Puentes de bisagra:** color liso (`hinge`) sin textura cuando no hay arte, como antes |

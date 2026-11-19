@@ -577,3 +577,15 @@ Informe: [`docs/fase2/DEV8_MATERIALES_INFORME.md`](docs/fase2/DEV8_MATERIALES_IN
 - **Pruebas:** `dev8-materiales.test.mjs` 11/11; producto 226/226; baterías completas sin fallos salvo los 4 E1 del RC instalado. Banco Chrome: 0 errores, arte conservado y del mismo color, texturas liberadas.
 - **Huellas nuevas:** producto `9cfd48a9…`, dist `247302208…`. Las de dev.7 y anteriores, conservadas y comprobadas.
 - **Pendiente:** validación en Illustrator CEP real (scripts `cep-dev8-*` preparados en `.scratch/ebony/`, respaldo `cep-rollback-dev8`) con autorización fechada; F0 (gestión de color) sigue como dependencia separada (texturas de cartón en `LinearEncoding` a propósito).
+
+## 46. 3.0.1-dev.8: validación en Illustrator CEP real, APRUEBA con reservas (2026-11-19)
+
+Informe: [`docs/fase2/DEV8_VALIDACION_CEP.md`](docs/fase2/DEV8_VALIDACION_CEP.md) · evidencia: `docs/fase2/evidencia/dev8-cep/`.
+
+- **Autorización:** del usuario, fechada el 2026-11-19: instalación temporal, validación y rollback; sin cambios de arquitectura, color ni motores; sin promoción ni push.
+- **Entorno:** Illustrator **31.0.0** (actualizado desde 30.8.2), CEP 12.1.1, Chromium 99. Identidad `9cfd48a9…` en memoria.
+- **Resultados:** 9/9 materiales en N0-A y en N0-B con arte real y experimental activo (espesores, fila Canal y dirección, plegado 0/60/90°, Front/Back, ventana); 0 errores. GLB Paperboard 425 (`38a0fba9…`) y Corrugated B (`11147b65…`) conformes, espesores 0,4250 y 3,2000 mm medidos, y correctos en three.js 0.170 `GLTFLoader`.
+- **Frente a dev.7:** `estado` 13/13 y `huecos` N0-B 10/10 idénticos; GLB sombra `cd799b59…` byte a byte. Sin regresión.
+- **Reservas:** D8-1 (campo de espesor visible 0,42 con 0,425 aplicado; redondeo de `syncMaterialInputs`), abierto sin corregir. Observaciones: GLB de cartón de 1,5–2,5 MB; `glb-clasificar.mjs` no reconoce paneles texturizados (limitación de herramienta); F0 sigue como dependencia.
+- **Rollback:** dev.8 retirada; baterías con slot vacío `ESTADO GLOBAL: CORRECTO`; RC restaurado (36 OK) y confirmado en memoria (`b36f3d89…`). Respaldos `cep-rollback-dev7` y `cep-rollback-dev8` conservados.
+- **Siguiente:** decisión del usuario sobre la promoción de dev.8 (y, si procede, sobre D8-1). Nada más autorizado.

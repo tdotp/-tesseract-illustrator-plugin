@@ -1,0 +1,19 @@
+// dev.8 CEP — medición de los paneles de cartón en un GLB texturizado, sin la regla «texturizado = arte» de glb-clasificar.
+// Por malla con textura de cartón (índices de imagen 0 y 1): tipo (tapa plana o canto), área; espesor = distancia entre tapas de normales opuestas.
+import fs from 'node:fs'; import { parseGLB, readAccessor } from '../../tests/lib/glb.mjs';
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], L=(a)=>Math.hypot(...a);
+const out = {};
+for (const [n, nombres] of [['dev8-n0b-paperboard425-60', {0:'gris', 1:'blanco'}], ['dev8-n0b-corrugatedB-60', {0:'kraft', 1:'seccion'}]]) {
+  const g = parseGLB(fs.readFileSync(process.argv[2] + '/' + n + '.glb')), J = g.json; const mallas = [], planos = [], espesores = [];
+  J.meshes.forEach((m, mi) => { const p = m.primitives[0], mat = J.materials[p.material], t = mat.pbrMetallicRoughness.baseColorTexture; if (!t || t.index > 1) return;
+    const P = readAccessor(g, p.attributes.POSITION).data, I = readAccessor(g, p.indices).data, V = (i) => [P[3*i]*1000, P[3*i+1]*1000, P[3*i+2]*1000];
+    let area = 0, n0 = null, planar = true, d0 = 0;
+    for (let k = 0; k < I.length; k += 3) { const a = V(I[k]), b = V(I[k+1]), c = V(I[k+2]), x = cr(sub(b,a), sub(c,a)), A = L(x)/2; area += A; const u = x.map((v)=>v/L(x)); if (!n0) { n0 = u; d0 = dot(u, a); } else if (Math.abs(Math.abs(dot(u, n0)) - 1) > 1e-4) planar = false; }
+    const info = { malla: mi, textura: nombres[t.index], tinte: +mat.pbrMetallicRoughness.baseColorFactor[0].toFixed(3), tipo: planar ? 'tapa' : 'canto', triangulos: I.length / 3, areaMm2: +area.toFixed(2) };
+    if (planar) { info.normal = n0.map((x) => +x.toFixed(3)); planos.push({ ...info, d: d0 }); }
+    mallas.push(info); });
+  for (let i = 0; i < planos.length; i++) for (let j = i + 1; j < planos.length; j++) { const a = planos[i], b = planos[j]; if (dot(a.normal, b.normal) < -0.9999) espesores.push({ mallas: [a.malla, b.malla], espesorMm: +Math.abs(a.d + b.d).toFixed(4) }); }
+  const T = n.includes('paperboard') ? 0.425 : 3.2;
+  out[n] = { mallas, espesores, perimetroCantoMm: mallas.filter((m) => m.tipo === 'canto').map((m) => +(m.areaMm2 / T).toFixed(2)) };
+}
+console.log(JSON.stringify(out, null, 1));
