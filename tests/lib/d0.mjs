@@ -4,7 +4,7 @@
 // una diferencia declarada que no aparezca también falla (las listas se comparan exactas, no como filtros).
 // La comprobación ORIGINAL de F1 («src = referencia», sin excepciones) sigue ejecutándose sin cambios sobre la fuente congelada: tests/run-historico.sh.
 export const HIST_COMMIT = '43125543b4ed54f0eca1d4764e112c6e6baa6666'; // último commit de la línea histórica (fuente congelada de dist-a9)
-export const VERSION_PRODUCTO = '3.0.1-dev.8'; // dev.8: cartones texturizados (texturas del usuario; materiales, UV de material y exportación por grupos); dev.7: geometría perforada (contrato v1.1 `holes`, motor experimental); dev.1–dev.6 conservan su huella (dev.5 = baseline de interfaz; dev.6 cerrada el 2026-11-11)
+export const VERSION_PRODUCTO = '3.0.1-dev.8.1'; // dev.8.1: corrección D8-1 (el control de espesor conserva 0,425 mm); dev.8: cartones texturizados (texturas del usuario; materiales, UV de material y exportación por grupos); dev.7: geometría perforada (contrato v1.1 `holes`, motor experimental); dev.1–dev.6 conservan su huella (dev.5 = baseline de interfaz; dev.6 cerrada el 2026-11-11)
 
 // Funciones de F1 cuyo texto cambia en la línea de producto, con su motivo.
 export const D0_FUNCIONES_CAMBIADAS = {
@@ -29,6 +29,7 @@ export const D0_FUNCIONES_CAMBIADAS = {
   createFoldControls: 'dev.6 (C2): devuelve captureFoldView y restoreFoldView',
   createGlbBuilder: 'H-06: generador y asset.extras',
   createMaterials: 'dev.8: caché de texturas de los cartones y funciones nuevas',
+  syncMaterialInputs: 'dev.8 (D8-1): el control de espesor conserva el valor exacto cuando 2 decimales lo redondearían (0,425); con 2 decimales, el texto de siempre',
   refreshPanelMaterials: 'dev.8: con un cartón texturizado aplica sus materiales; con un preset liso, lo de siempre (restaurando UV, grupos y material si venía de un cartón)',
 };
 // Funciones nuevas de la línea de producto (nombre → módulo).

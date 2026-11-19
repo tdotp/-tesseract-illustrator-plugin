@@ -55,7 +55,9 @@ export function createViews(S, deps){
     });
   }
 
-  function syncMaterialInputs(){ if(thicknessInput) thicknessInput.value=String(S.currentThicknessMm.toFixed(2)); syncMaterialPresetUI(); }
+  /* dev.8 (D8-1): con 2 decimales se escribe como siempre («0.25», «3.20»); si eso perdiera precisión (0,425 → «0.42»), el valor exacto, para que
+     volver a aplicar sin editar no cambie el espesor */
+  function syncMaterialInputs(){ if(thicknessInput){ var mm=S.currentThicknessMm, dos=mm.toFixed(2); thicknessInput.value=(parseFloat(dos)===mm) ? dos : String(mm); } syncMaterialPresetUI(); }
 
   function setArtStatus(message,pill){
     if(artStatus) artStatus.textContent = message;

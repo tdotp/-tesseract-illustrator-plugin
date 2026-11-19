@@ -199,7 +199,7 @@ export function instalarCarcasa(S, deps) {
   const reflejarEspesor = () => { if (document.activeElement !== campoEspesor) campoEspesor.value = mm2($('thickness-input').value); };
   const aplicarEspesor = (mm) => { $('thickness-input').value = String(mm); $('apply-thickness-btn').click(); campoEspesor.value = mm2($('thickness-input').value); };
   campoEspesor.addEventListener('change', () => aplicarEspesor(parseFloat(campoEspesor.value.replace(',', '.'))));
-  campoEspesor.addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); const v = Number($('thickness-input').value) + (e.key === 'ArrowUp' ? 0.05 : -0.05); aplicarEspesor(Math.round(Math.max(0.1, Math.min(20, v)) * 100) / 100); });
+  campoEspesor.addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); const v = Number($('thickness-input').value) + (e.key === 'ArrowUp' ? 0.05 : -0.05); aplicarEspesor(Math.round(Math.max(0.1, Math.min(20, v)) * 1000) / 1000); }); // D8-1: sin perder el tercer decimal (0,425 → 0,475)
 
   /* ── vista 2D real: lienzo a la resolución de su marco y trazos con la paleta aprobada ── */
   function ajustarLienzo2D() {
