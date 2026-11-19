@@ -188,9 +188,21 @@ Las tres en secuencia, el 2026-11-19, con el RC en el slot. Registros en `.scrat
 | Ensayo | Resultado |
 |---|---|
 | `probar-baterias-dev8.sh` | **12/12** |
-| `probar-rechazos-dev8.sh` | Pendiente de repetir tras el commit: P1 exige un repositorio limpio |
+| `probar-rechazos-dev8.sh` | **26/26** tras el commit `13b6d49` (P1 exige un repositorio limpio); slot, extensiones y respaldos sin cambios; no se creó `cep-rollback-dev8` |
 
 En la derivación de los scripts se corrigió un error propio: las referencias a la validación anterior apuntaban a `cep-rollback-dev8` en vez de a `cep-rollback-dev7`.
+
+**Huellas de los scripts locales de dev.8** (`.scratch/ebony/`, sin versionar):
+
+```
+c1c6fc39425123a48309281f5f3284df7c7498128cc2c2791efe760366a44b91  cep-dev8-comun.sh
+85dfacac65d2ae1b36c7fac4def0f44993f3c5be95bc594c91e40e6b38cd1a9b  cep-dev8-paso1.sh
+13c240b48ca031b5e99050ff050eca7fd57e314672f7ee03d047c27cb191a39e  cep-dev8-retirar.sh
+7342ea6491cdb334e52a1e4f572764288d3c0ae3a50ca0125acf4ec6d957a22b  restaurar-rc-dev8.sh
+6c045f4ed35c34e0004e240b8fa43fcc1be30f6b41178f6923466dad551ec68e  baterias-vacio-dev8.sh
+4452f142e3a43c75f2705926e108a8fa4d1799806035429b9685c32a387217bc  ensayos-dev8/probar-rechazos-dev8.sh
+2f252e990a3ecd19fd0a4a1660d035f294869f7a79ebdfd4856c4c6a208a118a  ensayos-dev8/probar-baterias-dev8.sh
+```
 
 ## 10. Compatibilidad CEP y Chromium 99
 
@@ -216,11 +228,11 @@ En la derivación de los scripts se corrigió un error propio: las referencias a
 
 ## 12. Commit y rollback
 
-- **Commit local:** ver HANDOFF §45. Sin push.
+- **Commits locales:** `13b6d49` (implementación, pruebas, texturas y documentación) y este registro de los ensayos. Sin push.
 - **Rollback del código:**
 
   ```bash
-  git revert <commit>
+  git revert 13b6d49
   ```
 
   O bien volver a `bd07c96`. dev.7 y sus huellas siguen intactas.
