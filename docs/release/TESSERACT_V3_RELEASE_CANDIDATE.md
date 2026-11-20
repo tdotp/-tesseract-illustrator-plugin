@@ -1,5 +1,7 @@
 # Tesseract V3 — Release candidate 3.0.0-rc.1
 
+> **Sustituido el 2026-11-19 por [`3.0.1-rc.1`](TESSERACT_V3_RC_3.0.1-rc.1.md)** (`main.js` `955a3b9a…`). Este RC queda respaldado y restaurable: procedimiento en ese documento, §6. Registro: [`REGISTRO_DE_VERSIONES.md`](REGISTRO_DE_VERSIONES.md).
+
 Fecha: 2026-10-28 · Base: `ec5f5d81f735b23b11f8dcc2da674fbc29c3e4e3` (cierre de la Entrega 2) · Autorización: usuario, 2026-10-28 («Entrega final: estabilización y preparación para producción»). **No autoriza** publicación estable, distribución a terceros, reemplazo del Tesseract original, desinstalar TesserArt_Validator, cambios en repositorios ajenos, preferencias de seguridad ni F2B.
 Etiquetas: [MEDIDO] · [CONFIRMADO] · [INFERENCIA] · [NO VERIFICADO]. **[REAL]** = observado en Adobe Illustrator 30.8.2 real (CEP 12.1.1, Chromium 99.0.4844.84, macOS), por DevTools remoto del panel o por AppleScript / Eventos del Sistema. Nada [REAL] procede de mocks ni de Chrome headless.
 

@@ -1,0 +1,40 @@
+// dev.8 — Validación CEP REAL de los cartones (puerto 8089, panel tesseract-v3-experimental). Solo usa los controles reales del panel:
+// extracción y construcción, «Actualizar arte», muestras de material, fila «Canal», barra de plegado general; captura el visor y registra el DOM,
+// las texturas pedidas (Resource Timing) y los errores de consola. No lee estado interno (el bundle de producto no lo expone).
+//   DOC=N0-B ARTE=1 SALIDA=<carpeta> node .scratch/dev8/cep-materiales.mjs
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const ROOT = process.cwd(); const { listTargets, pickTarget, connect } = await import(pathToFileURL(path.join(ROOT, 'tools/a4/cdp-run.mjs')).href);
+const OUT = path.resolve(process.env.SALIDA || '.scratch/dev8/cep'), DOC = process.env.DOC || 'N0-B'; fs.mkdirSync(path.join(OUT, 'capturas'), { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+{ const r = await connect(pickTarget(await listTargets(8089), 'tesseract-v3-experimental')); await r.send('Page.reload', { ignoreCache: true }).catch(() => {}); await r.close(); await sleep(3500); }
+const c = await connect(pickTarget(await listTargets(8089), 'tesseract-v3-experimental')); await c.send('Runtime.enable'); await c.send('Log.enable').catch(() => {}); await c.send('Page.enable').catch(() => {});
+const ev0 = c.events.length; const ev = (js) => c.eval(`(async () => { ${js} })()`);
+const espera = (cond, ms = 90000) => ev(`const t0 = performance.now(); while (!(${cond})) { if (performance.now() - t0 > ${ms}) throw new Error('espera agotada'); await new Promise((r) => setTimeout(r, 100)); } return true;`);
+const R = { doc: DOC, arte: !!process.env.ARTE, fecha: new Date().toISOString(), pasos: [], capturas: [] };
+/* panel completo: en CEP el recorte por coordenadas CSS sale desplazado */ const foto = async (n) => { const s = await c.send('Page.captureScreenshot', { format: 'png' }); const f = path.join(OUT, 'capturas', `${DOC}-${n}.png`); fs.writeFileSync(f, Buffer.from(s.data, 'base64')); R.capturas.push(path.basename(f)); };
+const dom = () => ev(`const $ = (i) => document.getElementById(i); return { preset: $('material-preset').value, pildora: $('material-pill').textContent, espesorVisible: $('thickness-visible').value, espesorReal: $('thickness-input').value,
+  pulsado: [...document.querySelectorAll('[data-material][aria-pressed=true]')].map((b) => b.dataset.material), canalVisible: !$('flute-direction-row').hidden, canal: [...document.querySelectorAll('[data-flute][aria-pressed=true]')].map((b) => b.dataset.flute),
+  estado: $('status-area').textContent.trim().slice(0, 120), mensaje: ($('global-message-text') || {}).textContent, plegado: $('fold-all').value, meta: ($('fold-meta') || {}).textContent,
+  texturas: performance.getEntriesByType('resource').filter((e) => /materiales\\//.test(e.name)).map((e) => e.name.split('/').pop()).filter((v, i, a) => a.indexOf(v) === i) };`);
+const plegar = async (g) => { await ev(`const f = document.getElementById('fold-all'); f.value = ${g}; f.dispatchEvent(new Event('input', { bubbles: true }));`); await sleep(900); };
+const material = async (k) => { await ev(`document.querySelector('[data-material="${k}"]').click();`); await espera(`document.getElementById('material-preset').value === '${k}' && !/Rebuild|Scanning/.test(document.getElementById('status-area').textContent)`); await sleep(2500); };
+if (process.env.ACTIVO) R.motorActivo = await c.eval(`__tessMotorExperimental.activar('ACTIVAR-EXPERIMENTAL')`); // perforaciones: solo con el motor experimental (activación explícita, como preparar --activo)
+// 1. extracción y construcción reales
+await ev(`if (document.getElementById('three-view').style.display !== 'none') { document.getElementById('back-btn').click(); await new Promise((r) => setTimeout(r, 300)); } document.getElementById('extract-btn').click();`);
+await espera(`/ready|warning/.test(document.getElementById('import-screen').dataset.state)`); await sleep(400);
+await ev(`document.getElementById('continue-3d-btn').click();`); await espera(`/3D ready|3D error|failed/.test(document.getElementById('status-area').textContent)`); await sleep(1500);
+if (process.env.ARTE) { await espera(`!/Scanning/.test(document.getElementById('art-source-pill').textContent)`, 120000); await sleep(1500); R.arteEstado = await ev(`return { pildora: document.getElementById('art-source-pill').textContent, estado: document.getElementById('art-status').textContent }`); }
+R.pasos.push({ paso: 'inicial', ...(await dom()) }); await plegar(60); await foto('white-60');
+const MATS = (process.env.MATS || 'paperboard320,paperboard425,paperboard520,paperboard620,corrugatedF,corrugatedE,corrugatedB,corrugatedC,corrugatedA').split(',');
+const ANG = { paperboard425: [0, 60, 90], corrugatedB: [0, 60, 90] };
+for (const k of MATS) { await material(k); for (const g of (ANG[k] || [60])) { await plegar(g); await foto(`${k}-${g}`); } R.pasos.push({ paso: k, ...(await dom()) }); }
+if (MATS.includes('corrugatedB')) { await material('corrugatedB'); await plegar(60);
+  await ev(`document.querySelector('[data-flute="horizontal"]').click();`); await sleep(2500); await foto('corrugatedB-60-canal-horizontal'); R.pasos.push({ paso: 'canal horizontal', ...(await dom()) });
+  await ev(`const ov = document.getElementById('three-overlay'); for (let i = 0; i < 12; i++) ov.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true }));`); await sleep(800); await foto('corrugatedB-60-horizontal-cerca');
+  await ev(`document.querySelector('[data-flute="vertical"]').click();`); await sleep(2500); await foto('corrugatedB-60-vertical-cerca'); R.pasos.push({ paso: 'canal vertical', ...(await dom()) });
+  await ev(`document.getElementById('fit-view').click();`); await sleep(800); }
+await material('white'); await plegar(60); await foto('vuelta-white-60'); R.pasos.push({ paso: 'vuelta a blanco liso', ...(await dom()) });
+R.erroresConsola = c.events.slice(ev0).filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).map((e) => JSON.stringify(e.params).slice(0, 400));
+R.entorno = await ev(`return { ua: navigator.userAgent, dpr: devicePixelRatio, ventana: [innerWidth, innerHeight] }`);
+fs.writeFileSync(path.join(OUT, `materiales-${DOC}${R.arte ? '-arte' : ''}.json`), JSON.stringify(R, null, 1)); await c.close();
+console.log(JSON.stringify({ pasos: R.pasos.map((p) => [p.paso, p.preset, p.espesorVisible, p.espesorReal, p.pulsado.join(), p.canalVisible, p.canal.join(), p.texturas.length]), errores: R.erroresConsola, arte: R.arteEstado }, null, 0));

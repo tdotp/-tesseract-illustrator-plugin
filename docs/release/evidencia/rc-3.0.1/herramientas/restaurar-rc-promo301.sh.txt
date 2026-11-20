@@ -1,0 +1,30 @@
+#!/bin/bash
+# PROMOCIÓN 3.0.1-rc.1 (autorización del usuario, 2026-11-19): derivado en UN solo paso de restaurar-rc-dev81.sh con sustituciones explícitas: respaldo nuevo cep-rollback-promo301, cep-rollback-dev81 añadido a los respaldos previos (referencia), nombres de registro rc301. Sin otros cambios de lógica.
+# dev.8.1 (corrección D8-1): derivado de restaurar-rc-dev8.sh (ejecutado el 2026-11-19) en UN solo paso con sustituciones explícitas; respaldo nuevo cep-rollback-promo301.
+# Restauración del RC tras la validación de dev.8 (R3). Envuelve restaurar-rc.sh (el que restauró el RC el 2026-11-03, -05 y -09, sin cambios)
+# con: Illustrator cerrado (comprobación anclada, dos veces), slot vacío, respaldo dev.8 verificado y comparado con el de la validación de dev.6 (2026-11-10),
+# y verify-isolation.sh con la ruta ABSOLUTA del RC empaquetado (con una relativa da una falsa alarma).
+#   bash .scratch/ebony/restaurar-rc-promo301.sh --ensayo [--respaldo=<carpeta>]   solo lectura; --respaldo solo se admite en ensayo
+#   bash .scratch/ebony/restaurar-rc-promo301.sh --autorizado-por-usuario=AAAA-MM-DD
+set -u -o pipefail
+source "$(cd "$(dirname "$0")" && pwd -P)/cep-promo301-comun.sh"
+MODO=""; AUT=""; R="$CEP8_RESPALDO"
+for a in "$@"; do case "$a" in --ensayo) MODO=ensayo;; --autorizado-por-usuario=*) MODO=real; AUT="${a#*=}";; --respaldo=*) R="$(cd "${a#*=}" 2>/dev/null && pwd -P)" || { echo "respaldo inexistente: ${a#*=}"; exit 2; };; *) echo "opción desconocida: $a"; exit 2;; esac; done
+[ -n "$MODO" ] || { echo "uso: restaurar-rc-promo301.sh --ensayo [--respaldo=DIR] | --autorizado-por-usuario=AAAA-MM-DD"; exit 2; }
+[ "$MODO" = real ] && { cep8_exigir_fecha "$AUT"; [ "$R" = "$CEP8_RESPALDO" ] || { echo "ALTO: --respaldo solo se admite en ensayo"; exit 2; }; }
+cd "$CEP8_ROOT" || exit 2
+echo "== restaurar-rc-dev8 · modo=$MODO · respaldo=${R#$CEP8_ROOT/} · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+cep8_exigir_illustrator_cerrado "inicio"
+if [ -e "$CEP8_SLOT" ]; then if [ "$MODO" = ensayo ]; then echo "AVISO: el slot está ocupado ($(cep8_sha "$CEP8_SLOT/main.js" | cut -c1-16)); una restauración real se rechazaría hasta retirarlo"; else cep8_mal "el slot no está vacío"; fi; else cep8_ok "slot vacío"; fi
+[ -d "$R" ] && cep8_verificar_respaldo "$R" "${CEP8_RESPALDOS_PREVIOS[6]}/tesseract-v3-experimental" || cep8_mal "no existe el respaldo $R"
+[ -f "$R/snapshot-inicial.txt" ] && cep8_ok "snapshot inicial del respaldo presente" || cep8_mal "falta $R/snapshot-inicial.txt"
+cep8_verificar_protegidas
+if [ "$cep8_fallos" != 0 ]; then echo "ALTO: $cep8_fallos comprobaciones fallidas. No se restauró nada."; echo "Último recurso (con autorización): reconstruir el RC desde git archive 7258524 o release/tesseract-v3-3.0.0-rc.1/."; exit 4; fi
+[ "$MODO" = ensayo ] && { echo "ENSAYO CORRECTO: el respaldo es restaurable. No se escribió nada."; exit 0; }
+cep8_exigir_illustrator_cerrado "justo antes de restaurar"
+ROLLBACK="$R" bash "$CEP8_EBONY/restaurar-rc.sh"; rcR=$?
+TESS_DIST_EXP_DIR="$CEP8_ROOT/release/tesseract-v3-3.0.0-rc.1/extension" "$CEP8_ROOT/tools/verify-isolation.sh" --experimental-instalado > "$R/aislamiento-final.txt" 2>&1; rcV=$?
+cep8_fallos=0; cep8_igual "restaurar-rc.sh" "$rcR" 0; cep8_igual "verify-isolation.sh --experimental-instalado (ruta absoluta)" "$rcV" 0
+cep8_verificar_rc_en "$CEP8_SLOT" "slot restaurado"; cep8_verificar_protegidas
+[ "$cep8_fallos" = 0 ] && { echo "RESTAURACIÓN CORRECTA. Siguiente: el usuario reabre el panel; identidad --esperado=$CEP8_RC_MAIN"; exit 0; }
+echo "RESTAURACIÓN CON FALLOS ($cep8_fallos). Detenerse; último recurso con autorización: git archive 7258524 o release/tesseract-v3-3.0.0-rc.1/."; exit 5

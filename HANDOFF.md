@@ -602,3 +602,14 @@ Informe: [`docs/fase2/DEV8_D81_CORRECCION.md`](docs/fase2/DEV8_D81_CORRECCION.md
 - **CEP real:** identidad `955a3b9a…`; conductor D8-1 **APRUEBA** (9/9 cartones exactos en control y campo visible, aplicar sin editar sin cambios, flechas 0,425 ↔ 0,475, 0 errores); GLB Paperboard 425 tras «Aplicar» sin editar (`de06d53e…`) con 11/11 paneles a 0,425 mm.
 - **Rollback:** dev.8.1 retirada; RC restaurado (36 OK) y confirmado en memoria (`b36f3d89…`). Respaldos `cep-rollback-dev7`, `cep-rollback-dev8` y `cep-rollback-dev81` conservados.
 - **Siguiente:** decisión del usuario sobre la promoción de dev.8.1. Nada más autorizado.
+
+## 48. Promoción de 3.0.1-dev.8.1 a RC: 3.0.1-rc.1 (2026-11-19)
+
+Documento: [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md) · evidencia: `docs/release/evidencia/rc-3.0.1/` · registro: [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md).
+
+- **Autorización:** del usuario, 2026-11-19: promoción controlada de dev.8.1 a RC; sin código funcional, F0, B3 ni push.
+- **RC vigente:** **3.0.1-rc.1**, desde `1f83f82`, `main.js` **`955a3b9a…`**, zip `251f8593…` (`build-rc.mjs --verify` reproducible). **Instalado** en `tesseract-v3-experimental` (árbol `6628de5b…`) con el instalador oficial a través de `.scratch/ebony/cep-promo301-paso1.sh`. Antes, ensayo de rechazos 26/26.
+- **Illustrator 31.0.0:** fingerprint en memoria correcto, 0 errores de consola. Nueve cartones con su espesor exacto (aplicar sin editar no lo cambia). Fila Canal y dirección horizontal/vertical correctas. Idéntico a la validación de dev.8 salvo la corrección D8-1.
+- **RC anterior (3.0.0-rc.1, `b36f3d89…`):** sustituido; respaldo verificado en `.scratch/ebony/cep-rollback-promo301`. Rollback ensayado: `cep-promo301-retirar.sh` + `restaurar-rc-promo301.sh` (documento, §6).
+- **Ojo para las baterías:** con 3.0.1-rc.1 en el slot siguen apareciendo los **4 fallos E1 esperados** (aislamiento: «V3 no instalado»), igual que con el RC anterior. Con el slot vacío deben ser 0.
+- **Siguiente:** nada autorizado. Reservas en el documento, §7: sin firma, F0, D8-2, KI-40.

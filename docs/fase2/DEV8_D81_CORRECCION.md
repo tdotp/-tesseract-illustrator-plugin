@@ -6,7 +6,7 @@
 
 ## Veredicto
 
-**D8-1 queda CORREGIDO y verificado en banco y en Illustrator CEP real.** Los nueve cartones conservan su espesor nominal exacto en la interfaz; aplicar sin editar no lo altera; el GLB de control mide 0,425 mm en sus 11 paneles. RC restaurado y confirmado en memoria (§5). **dev.8.1 no se promueve:** la decisión queda pendiente del usuario.
+**D8-1 queda CORREGIDO y verificado en banco y en Illustrator CEP real.** Los nueve cartones conservan su espesor nominal exacto en la interfaz; aplicar sin editar no lo altera; el GLB de control mide 0,425 mm en sus 11 paneles. RC restaurado y confirmado en memoria (§5). **dev.8.1 no se promovió en esta entrega.** Después, con autorización del usuario del mismo día, se promovió a **`3.0.1-rc.1`**: [`../release/TESSERACT_V3_RC_3.0.1-rc.1.md`](../release/TESSERACT_V3_RC_3.0.1-rc.1.md).
 
 ## 1. Diagnóstico (requisito 1)
 

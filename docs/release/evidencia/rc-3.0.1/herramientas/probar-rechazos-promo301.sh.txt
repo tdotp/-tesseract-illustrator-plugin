@@ -1,0 +1,58 @@
+#!/bin/bash
+# PROMOCIÓN 3.0.1-rc.1 (autorización del usuario, 2026-11-19): derivado en UN solo paso de ensayos-dev81/probar-rechazos-dev81.sh con sustituciones explícitas: respaldo nuevo cep-rollback-promo301, cep-rollback-dev81 añadido a los respaldos previos (referencia), nombres de registro rc301. Sin otros cambios de lógica.
+# dev.8.1: derivado en un solo paso de ensayos-dev8/probar-rechazos-dev8.sh (scripts cep-promo301-*, respaldo nuevo cep-rollback-promo301; la referencia previa pasa a cep-rollback-dev81).
+# Pruebas no destructivas de R1 y R3. Nunca se ejecuta un modo real con estado alterado: los rechazos se prueban en --ensayo
+# o sobre copias del RC en el scratchpad, sourceando las funciones comunes.
+set -u
+SP="${TMPDIR:-/tmp}/ensayos-promo301-r13"; mkdir -p "$SP"; REPO="~/Documents/Antigravity/Tesseract/Tesseract v3"; E="$REPO/.scratch/ebony"
+U="$HOME/Library/Application Support/Adobe/CEP/extensions"; SLOT="$U/tesseract-v3-experimental"
+arbol() { (cd "$1" && find . -type f ! -name .DS_Store -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -d' ' -f1); }
+ESTADO0="$(arbol "$SLOT") $(stat -f %Sp "$SLOT") $(ls "$U" | tr '\n' ,) $(ls "$E" | grep -c rollback)"
+pasan=0; fallan=0
+espera() { local n="$1" eo="$2" pat="$3"; shift 3; local o; o=$("$@" 2>&1); local rc=$?
+  if [ "$rc" = "$eo" ] && echo "$o" | grep -Eq "$pat"; then pasan=$((pasan+1)); printf '%-46s salida=%s → PASA   (%s)\n' "$n" "$rc" "$(echo "$o" | grep -E "$pat" | head -1 | cut -c1-90)";
+  else fallan=$((fallan+1)); printf '%-46s salida=%s → NO PASA\n' "$n" "$rc"; echo "$o" | tail -5 | sed 's/^/      /'; fi; }
+# ── Ensayos reales (solo lectura) ──
+espera "P1 paso1 --ensayo (estado actual)"            0 'ENSAYO CORRECTO'           bash "$E/cep-promo301-paso1.sh" --ensayo
+espera "P2 paso1 sin argumentos"                        2 '^uso:'                       bash "$E/cep-promo301-paso1.sh"
+espera "P3 paso1 fecha inválida"                        3 'falta la fecha'              bash "$E/cep-promo301-paso1.sh" --autorizado-por-usuario=10-11-2026
+espera "P4 paso1 opción desconocida"                    2 'opción desconocida'          bash "$E/cep-promo301-paso1.sh" --ensayo --forzar
+mkdir "$E/cep-rollback-promo301" && { espera "P5 paso1 --ensayo con respaldo dev81 existente" 4 'ya existe .*cep-rollback-promo301' bash "$E/cep-promo301-paso1.sh" --ensayo; rmdir "$E/cep-rollback-promo301"; }
+espera "R1 retirar --ensayo con el RC en el slot"       4 'el slot no es dev.8.1'         bash "$E/cep-promo301-retirar.sh" --ensayo
+espera "R2 retirar fecha inválida"                      3 'falta la fecha'              bash "$E/cep-promo301-retirar.sh" --autorizado-por-usuario=ayer
+espera "S1 restaurar --ensayo sin respaldo dev81"        4 'no existe el respaldo'       bash "$E/restaurar-rc-promo301.sh" --ensayo
+espera "S2 restaurar --ensayo --respaldo=dev8"          0 'ENSAYO CORRECTO'             bash "$E/restaurar-rc-promo301.sh" --ensayo --respaldo="$E/cep-rollback-dev81"
+espera "S3 restaurar real con --respaldo (rechazo)"     2 'solo se admite en ensayo'    bash "$E/restaurar-rc-promo301.sh" --autorizado-por-usuario=2026-11-10 --respaldo="$E/cep-rollback-dev81"
+# ── Illustrator abierto (proceso simulado con la ruta exacta del ejecutable principal) ──
+FAKE="$SP/fake/Adobe Illustrator.app/Contents/MacOS"; mkdir -p "$FAKE"; printf '#!/bin/bash\nsleep 120\n' > "$FAKE/Adobe Illustrator"; chmod +x "$FAKE/Adobe Illustrator"
+nohup "$FAKE/Adobe Illustrator" >/dev/null 2>&1 & sleep 1
+espera "I1 paso1 --ensayo con Illustrator abierto"      3 'ALTO \(inicio\): Illustrator' bash "$E/cep-promo301-paso1.sh" --ensayo
+espera "I2 retirar --ensayo con Illustrator abierto"    3 'ALTO \(inicio\): Illustrator' bash "$E/cep-promo301-retirar.sh" --ensayo
+espera "I3 restaurar --ensayo con Illustrator abierto"  3 'ALTO \(inicio\): Illustrator' bash "$E/restaurar-rc-promo301.sh" --ensayo --respaldo="$E/cep-rollback-dev81"
+espera "I4 guarda «antes de retirar el RC» (función)"   3 'ALTO \(antes de retirar el RC\)' bash -c "source '$E/cep-promo301-comun.sh'; cep8_exigir_illustrator_cerrado 'antes de retirar el RC'; echo NO-DEBERIA"
+espera "I5 restaurar-rc.sh original (patrón amplio)"    3 'RECHAZADO: Illustrator'      env ROLLBACK="$E/cep-rollback-dev81" bash "$E/restaurar-rc.sh"
+pkill -f "$SP/fake/Adobe Illustrator.app"; sleep 1
+espera "I6 guarda con Illustrator cerrado"              0 'OK    Illustrator cerrado'   bash -c "source '$E/cep-promo301-comun.sh'; cep8_exigir_illustrator_cerrado 'control'"
+# ── Funciones de verificación sobre copias del RC (scratchpad) ──
+C="$SP/copias"; rm -rf "$C"; mkdir -p "$C"; ditto "$E/cep-rollback-dev81/tesseract-v3-experimental" "$C/rc-ok"
+V() { bash -c "source '$E/cep-promo301-comun.sh'; cep8_verificar_rc_en '$1' copia; echo fallos=\$cep8_fallos; [ \$cep8_fallos = 0 ]"; }
+espera "V1 copia exacta del RC"                         0 'fallos=0'                    V "$C/rc-ok"
+ditto "$C/rc-ok" "$C/rc-main"; printf '\n' >> "$C/rc-main/main.js"
+espera "V2 main.js alterado (1 byte)"                   1 'FALLA copia main.js'         V "$C/rc-main"
+ditto "$C/rc-ok" "$C/rc-perm"; chmod 755 "$C/rc-perm"
+espera "V3 permisos 755 en lugar de 700"                1 'FALLA copia permisos'        V "$C/rc-perm"
+ditto "$C/rc-ok" "$C/rc-debug"; rm "$C/rc-debug/.debug"
+espera "V4 sin .debug"                                  1 'FALLA copia .debug'          V "$C/rc-debug"
+ditto "$C/rc-ok" "$C/rc-extra"; echo x > "$C/rc-extra/extra.txt"
+espera "V5 archivo añadido"                             1 'FALLA copia árbol'           V "$C/rc-extra"
+espera "V6 carpeta inexistente"                         1 'FALLA copia: no existe'      V "$C/no-existe"
+mkdir -p "$C/resp-tar"; ditto "$C/rc-ok" "$C/resp-tar/tesseract-v3-experimental"; (cd "$C/resp-tar" && tar -cf rc.tar tesseract-v3-experimental && echo "0000  rc.tar" > rc.tar.sha256)
+espera "V7 respaldo con rc.tar.sha256 incorrecto"       1 'FALLA respaldo resp-tar rc.tar' bash -c "source '$E/cep-promo301-comun.sh'; cep8_verificar_respaldo '$C/resp-tar' ''; echo fallos=\$cep8_fallos; [ \$cep8_fallos = 0 ]"
+espera "V8 respaldo distinto de la referencia (diff -r)" 1 'difiere de'                 bash -c "source '$E/cep-promo301-comun.sh'; cep8_verificar_respaldo '$E/cep-rollback-dev81' '$C/rc-extra'; [ \$cep8_fallos = 0 ]"
+# ── Repositorio sucio (expresión exacta del paso 1, en un clon temporal) ──
+git clone -q --no-hardlinks "$REPO" "$C/clon" && touch "$C/clon/src/no-versionado.js"
+espera "G1 cambio sin confirmar en src/ (clon)"         1 'SUCIO'                       bash -c "cd '$C/clon' && [ -z \"\$(git status --porcelain -- src ui panel reference experimental tools/build tests/golden)\" ] && echo LIMPIO || { echo SUCIO; exit 1; }"
+rm -rf "$C"
+ESTADO1="$(arbol "$SLOT") $(stat -f %Sp "$SLOT") $(ls "$U" | tr '\n' ,) $(ls "$E" | grep -c rollback)"
+[ "$ESTADO0" = "$ESTADO1" ] && { pasan=$((pasan+1)); echo "Z  slot, extensiones y respaldos sin cambios       → PASA ($ESTADO1)"; } || { fallan=$((fallan+1)); echo "Z → NO PASA: $ESTADO0 ≠ $ESTADO1"; }
+echo "RESULTADO: $pasan pasan, $fallan no pasan"; [ "$fallan" = 0 ]

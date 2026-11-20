@@ -1,0 +1,8 @@
+Tesseract V3 3.0.1-rc.1 — release candidate PARA EVALUACIÓN (no estable; no distribuir).
+Commit de origen: 1f83f82236b314012ccfc81d44c84f733ef10336
+Identidad CEP: com.tato.tesseract.v3.experimental.panel · menú «Tesseract V3 (experimental)» · versión de manifiesto 3.0.1
+Instalar / desinstalar (macOS, desde el repositorio, con autorización con fecha):
+  tools/a4/a4-experimental.sh install --autorizado-por-usuario=AAAA-MM-DD
+  tools/a4/a4-experimental.sh uninstall --autorizado-por-usuario=AAAA-MM-DD
+Arranca en modo SOMBRA (resultado = legacy). Activar el motor experimental: barra del panel → «Activar experimental» → «Confirmar».
+Documentación: docs/release/TESSERACT_V3_RELEASE_CANDIDATE.md

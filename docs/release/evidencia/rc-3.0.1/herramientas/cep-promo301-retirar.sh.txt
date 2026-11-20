@@ -1,0 +1,30 @@
+#!/bin/bash
+# PROMOCIÓN 3.0.1-rc.1 (autorización del usuario, 2026-11-19): derivado en UN solo paso de cep-dev81-retirar.sh con sustituciones explícitas: respaldo nuevo cep-rollback-promo301, cep-rollback-dev81 añadido a los respaldos previos (referencia), nombres de registro rc301. Sin otros cambios de lógica.
+# dev.8.1 (corrección D8-1): derivado de cep-dev8-retirar.sh (ejecutado el 2026-11-19) en UN solo paso con sustituciones explícitas; respaldo nuevo cep-rollback-promo301.
+# Retirada de 3.0.1-dev.8 del slot tesseract-v3-experimental (R3). Solo retira dev.8 EXACTA: nunca el RC ni otra cosa.
+#   bash .scratch/ebony/cep-promo301-retirar.sh --ensayo                              solo lectura
+#   bash .scratch/ebony/cep-promo301-retirar.sh --autorizado-por-usuario=AAAA-MM-DD   retirada real
+# Antes de borrar exige: Illustrator cerrado (dos veces: al empezar y justo antes del borrado), slot = dev.8 y respaldo del RC verificado.
+set -u -o pipefail
+source "$(cd "$(dirname "$0")" && pwd -P)/cep-promo301-comun.sh"
+MODO=""; AUT=""
+for a in "$@"; do case "$a" in --ensayo) MODO=ensayo;; --autorizado-por-usuario=*) MODO=real; AUT="${a#*=}";; *) echo "opción desconocida: $a"; exit 2;; esac; done
+[ -n "$MODO" ] || { echo "uso: cep-promo301-retirar.sh --ensayo | --autorizado-por-usuario=AAAA-MM-DD"; exit 2; }
+[ "$MODO" = real ] && cep8_exigir_fecha "$AUT"
+cd "$CEP8_ROOT" || exit 2
+echo "== cep-dev8-retirar · modo=$MODO${AUT:+ · autorización $AUT} · $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+cep8_exigir_illustrator_cerrado "inicio"
+[ -d "$CEP8_SLOT" ] || { echo "ALTO: el slot está vacío; no hay nada que retirar"; exit 4; }
+cep8_igual "slot main.js (dev.8.1)" "$(cep8_sha "$CEP8_SLOT/main.js")" "$CEP8_DEV8_MAIN"
+cep8_igual "slot manifest (dev.8.1)" "$(cep8_sha "$CEP8_SLOT/CSXS/manifest.xml")" "$CEP8_DEV8_MANIFEST"
+[ "$(grep -v '  ./.debug$' "$CEP8_SLOT/SHA256SUMS" 2>/dev/null)" = "$(cat "$CEP8_GOLDEN")" ] && cep8_ok "slot = golden dev.8 salvo .debug" || cep8_mal "el slot no es dev.8.1 (¿es el RC?): no se retira"
+[ -d "$CEP8_RESPALDO" ] && cep8_verificar_respaldo "$CEP8_RESPALDO" "${CEP8_RESPALDOS_PREVIOS[6]}/tesseract-v3-experimental" || cep8_mal "no existe el respaldo $CEP8_RESPALDO"
+cep8_verificar_protegidas
+if [ "$cep8_fallos" != 0 ]; then echo "ALTO: $cep8_fallos comprobaciones fallidas. No se borró nada."; exit 4; fi
+[ "$MODO" = ensayo ] && { echo "ENSAYO CORRECTO: dev.8 se podría retirar. No se borró nada."; exit 0; }
+cep8_exigir_illustrator_cerrado "justo antes de retirar dev.8"
+"$CEP8_INSTALADOR" uninstall --autorizado-por-usuario="$AUT" > "$CEP8_RESPALDO/uninstall-rc301.txt" 2>&1; rc=$?
+grep -E "borrado|RECHAZ|DESINSTALACIÓN" "$CEP8_RESPALDO/uninstall-rc301.txt" | cut -c1-150
+[ -e "$CEP8_SLOT" ] && { echo "ALTO: dev.8 sigue en el slot (salida $rc)"; exit 5; }
+cep8_verificar_protegidas; [ "$cep8_fallos" = 0 ] || { echo "ALTO: cambió una extensión protegida"; exit 6; }
+echo "RETIRADA CORRECTA (salida del instalador $rc): slot vacío. Siguiente: bash .scratch/ebony/baterias-vacio-dev81.sh"
