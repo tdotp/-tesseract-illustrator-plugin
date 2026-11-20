@@ -2,7 +2,7 @@
 
 Fingerprint = sha256 del `main.js` del bundle experimental (el que carga el slot `tesseract-v3-experimental`). Las huellas de la línea `3.0.1-dev.*` están en `tests/golden/producto-<versión>.SHA256SUMS`. Nada de esta lista es una publicación estable, ni está firmado ni distribuido.
 
-## Release candidates
+## 1. Release candidates
 
 | RC | Fecha | Estado | Commit de origen | Fingerprint `main.js` | Paquete (zip sha256) | Documento |
 |---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Reproducir y verificar un paquete:
 node tools/build/build-rc.mjs --commit <commit> --version <rc> --verify
 ```
 
-## Línea de desarrollo 3.0.1-dev
+## 2. Línea de desarrollo 3.0.1-dev
 
 | Versión | Fingerprint `main.js` | Estado |
 |---|---|---|
@@ -25,3 +25,18 @@ node tools/build/build-rc.mjs --commit <commit> --version <rc> --verify
 | 3.0.1-dev.7 | `6dfcd1a4…` | Validada en CEP real; cerrada, aprobada con reservas (2026-11-11) |
 | 3.0.1-dev.8 | `9cfd48a9…` | Cartones texturizados; CEP real APRUEBA con reservas (2026-11-19); sustituida por dev.8.1 (D8-1) |
 | **3.0.1-dev.8.1** | `955a3b9a…` | Corrección D8-1 (`1f83f82`), revalidada en CEP real (2026-11-19); **promovida a 3.0.1-rc.1** |
+
+## 3. Etiquetas y publicación en GitHub
+
+Etiquetas anotadas creadas el 2026-11-19. Antes no existía ninguna, ni local ni remota. Cada una apunta a la **fuente del paquete** del RC: el commit que reconstruye su zip byte a byte con `build-rc.mjs --verify`, comprobado al crearlas. El cierre documental se indica en el mensaje de la etiqueta.
+
+| Etiqueta | Commit (fuente del paquete) | Cierre documental | Comprobación |
+|---|---|---|---|
+| `v3.0.0-rc.1` | `7258524024aa20a0f987c6c72d6228849917a368` | `4312554` (handoff de auditoría) | `build-rc --commit 7258524 --verify` → zip `8f4edc7d…` |
+| `v3.0.1-rc.1` | `1f83f82236b314012ccfc81d44c84f733ef10336` | `81257f9` (promoción) | `build-rc --commit 1f83f82 --version 3.0.1-rc.1 --verify` → zip `251f8593…` |
+
+No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones se identifican por sus goldens y sus commits.
+
+**GitHub Releases:** no se crearon. Los paquetes no están firmados, solo cargan en modo debug y su distribución no está autorizada. Tampoco se suben ZIPs ni binarios.
+
+**Publicación del historial:** destino `tdotp/tesseract-v3-audit`, rama nueva `main`; la rama `audit/f2a2` (`e246cee`, antecesora de `main`) se conserva. Estado: ver [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §7 y `HANDOFF.md` §49.

@@ -613,3 +613,15 @@ Documento: [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT
 - **RC anterior (3.0.0-rc.1, `b36f3d89…`):** sustituido; respaldo verificado en `.scratch/ebony/cep-rollback-promo301`. Rollback ensayado: `cep-promo301-retirar.sh` + `restaurar-rc-promo301.sh` (documento, §6).
 - **Ojo para las baterías:** con 3.0.1-rc.1 en el slot siguen apareciendo los **4 fallos E1 esperados** (aislamiento: «V3 no instalado»), igual que con el RC anterior. Con el slot vacío deben ser 0.
 - **Siguiente:** nada autorizado. Reservas en el documento, §7: sin firma, F0, D8-2, KI-40.
+
+## 49. Handoff para chat nuevo, propuesta B3 y etiquetas de los RC (2026-11-19)
+
+- **Handoff transferible:** [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md). Empezar por ahí en un chat nuevo.
+- **B3 / Tesseract Studio:** [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md). Es **PROPUESTA, NO APROBADO**: síntesis del handoff del usuario, pendiente del documento de visión original. B3 no se ha iniciado.
+- **Etiquetas anotadas:** `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`, las fuentes de los paquetes, verificadas con `build-rc --verify`. Detalle en [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) §3.
+- **Auditoría previa a la publicación:**
+  - Sin secretos, tokens, claves ni certificados en el historial.
+  - Sin `.scratch/`, `release/`, ZIPs, `.zxp` ni respaldos de extensiones versionados.
+  - La ruta personal del usuario aparece en 133 archivos; 132 ya son públicos en `audit/f2a2` y 1 es nuevo (`docs/HANDOFF_DEV7_PRE_CEP.md`).
+  - El correo de autor es local (`…@Mac-Studio-de-Gerardo.local`).
+  - El `LICENSE` es propietario y confidencial, y el repositorio destino es **público**: la publicación espera la decisión del usuario.
