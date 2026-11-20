@@ -9,5 +9,5 @@
 | Node.js | v24.12.0 | MIT | Entorno de ejecución de pruebas y build | No | — |
 | Google Chrome | del sistema | Propietaria (herramienta de prueba local) | Navegador de pruebas headless | No | — |
 
-El código propio es propietario (ver `LICENSE`). No se distribuye código de Adobe (el panel usa `window.__adobe_cep__` directamente; no incluye `CSInterface.js`).
+El código propio de Tesseract V3 se licencia bajo **PolyForm Shield 1.0.0** (ver `LICENSE`, desde el 2026-11-20; antes era propietario). Lo derivado de Tesseract v0.9.0-beta (`reference/legacy-baseline/`, `panel/`) procede de código MIT del mismo autor (© 2026 Tatto_Posada; texto en la historia de `v0.9.0-beta`). No se distribuye código de Adobe (el panel usa `window.__adobe_cep__` directamente; no incluye `CSInterface.js`).
 Verificación de dependencias: el bundle `dist/main.js` solo contiene código de `panel/main.js`; `dist/libs/` contiene únicamente three.js r132 y OrbitControls.

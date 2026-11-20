@@ -58,4 +58,6 @@ No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones 
 
 **Consolidación (2026-11-20):** `tesseract-v3-audit` pasa a **privado** (archivo de respaldo). El repositorio oficial será `tdotp/-tesseract-illustrator-plugin`. La integración con ambas historias está preparada en local; publicarla espera la decisión de licencia de V3. Las etiquetas `v3.*` se publicarán allí sin cambios. Ver [`../CONSOLIDACION_REPOSITORIOS.md`](../CONSOLIDACION_REPOSITORIOS.md).
 
+**Licencia (decidida el 2026-11-20):** V3 pasa de propietaria a **PolyForm Shield 1.0.0** (aplicada en local, sin publicar). Los RC ya etiquetados (`v3.0.0-rc.1`, `v3.0.1-rc.1`) llevan en su commit el `LICENSE` propietario de su fecha, que no se reescribe; v0.9.0-beta sigue siendo MIT.
+
 **Estado de firma y distribución:** los RC no están firmados, solo cargan con `PlayerDebugMode=1`, y no hay distribución autorizada ni GitHub Releases. `3.0.1-rc.1` **no** es una versión estable.

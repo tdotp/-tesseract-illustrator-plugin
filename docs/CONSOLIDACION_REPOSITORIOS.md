@@ -17,7 +17,7 @@
 | Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
 | Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
 | `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
-| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Licencias incompatibles: el oficial es MIT y V3 es propietario. Requiere la decisión expresa del titular (§5) |
+| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El push espera la autorización expresa, las confirmaciones del §5.1 y las baterías completas (§6.1) |
 | `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
 
 ## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
@@ -147,13 +147,39 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 - **El único obstáculo es la licencia propietaria de V3**, que solo puede cambiar su titular.
 - Publicar ahora V3 en el repositorio oficial MIT produciría un repositorio incoherente: raíz propietaria dentro de un proyecto MIT. Por eso, como indica el encargo, **la integración queda preparada y el push al `main` oficial se detuvo**.
 
-**Necesario para abrir V3** (decisión del titular; nada aplicado):
+**Necesario para abrir V3** (lista del 2026-11-20, antes de la decisión; estado actualizado en el §5.1):
 1. Confirmar la titularidad: «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son la misma persona. Si TesserArt es una sociedad, necesita su autorización.
 2. Elegir la licencia. **MIT** sería coherente con v0.9 y con las dependencias.
 3. Sustituir `LICENSE`. Actualizar `package.json` (`license`, `private`, descripción), `third_party/THIRD_PARTY_NOTICES.md` y el README §5.
 4. Confirmar los derechos de las cuatro texturas originales, o licenciarlas aparte (p. ej. CC BY 4.0).
 5. Decidir la licencia de la documentación y de las evidencias.
 6. Añadir el aviso MIT de three.js a `OrbitControls.js`, o retirarlo (KI-16: está cargado y sin uso). Retirarlo es un cambio de código y necesita su propia autorización.
+
+### 5.1 Decisión de licencia (2026-11-20)
+
+**Decisión del usuario:** *«lo que quieres prohibir es vender o revender el plugin en sí… PolyForm Shield»*. La intención: que la gente pueda descargarlo, usarlo, también en trabajos pagados, y modificarlo, pero que nadie lo venda ni comercialice.
+
+**Aplicado en local (sin publicar):**
+- `LICENSE`: texto oficial de **PolyForm Shield 1.0.0**, sin modificar. Fuente: `polyformproject/polyform-licenses`, archivo `PolyForm-Shield-1.0.0.md` (último cambio `9443b50`, 2020-06-16); sha256 del texto `56328093…`. Las reglas de PolyForm prohíben modificarlo. Se añadieron dos líneas previstas por la propia licencia:
+  - `Required Notice: Copyright 2026 Gerardo Calambas - Tatto / TesserArt (…)`;
+  - `Licensor Line of Business: Tesseract, plugin de plegado 3D…`. Sin esta línea, si el titular dejara de ofrecer Tesseract, otros podrían competir con él (cláusula «Discontinued Products»).
+- `package.json`: `"license": "SEE LICENSE IN LICENSE"` y la descripción. `private: true` se mantiene: solo evita publicarlo en npm.
+- `third_party/THIRD_PARTY_NOTICES.md` y `README.md` §5: licencia, resumen en español y v0.9.0-beta como MIT.
+- **Alcance:** todo V3, incluidas las texturas y la documentación. Se descartó CC BY-NC 4.0 para texturas y documentación: prohibiría usarlas en trabajos pagados, lo contrario de la decisión.
+
+**Matices que el usuario debe conocer:**
+- La licencia prohíbe ofrecer cualquier producto que **compita**, **aunque sea gratis**. Un fork modificado publicado como sustituto de Tesseract también está prohibido. Las modificaciones para uso propio o para trabajos de clientes están permitidas.
+- No es «open source» según la OSI: es *source-available*.
+- v0.9.0-beta sigue siendo MIT y eso es irrevocable para quien ya la tiene.
+- El paquete CEP no incluye hoy el archivo de licencia. Al distribuir V3 habría que incluirlo, lo que es un cambio de build y requiere autorización.
+
+**Pendiente antes de publicar:**
+1. Autorización expresa del push al repositorio oficial.
+2. Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular; si TesserArt es una sociedad, su autorización.
+3. Confirmar los derechos sobre las cuatro texturas originales.
+4. Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs` (§6.1).
+5. Repetir las baterías completas sobre la integración final.
+6. Recomendado: revisión por un abogado del país del titular.
 
 ## 6. Verificaciones previas a integrar en `main`
 
@@ -190,7 +216,9 @@ Ejecutadas en un *worktree* temporal del candidato de integración: Illustrator 
 
   Actualizar esa prueba al nuevo modelo (remotos autorizados y autor único por persona) es un cambio de pruebas que **requiere autorización** y se decide junto con la licencia.
 
-**Antes de publicar:** completar o repetir las tres baterías sobre la integración final. Criterio de aceptación: los mismos resultados que en dev.8.1, con solo los fallos E1 conocidos y la guarda de git ya actualizada o aceptada expresamente.
+**Interrupción:** la ejecución se quedó colgada en `tests/browser/a8.test.mjs` durante unas 17 horas, sin Chrome activo; lo probable es que el equipo entrara en reposo. Se detuvo el 2026-11-20 a las 18:19 UTC. El registro está en `.scratch/consolidacion/baterias-candidato-bd6c300-interrumpidas.log`.
+
+**Antes de publicar:** repetir las tres baterías sobre la integración final, con el equipo sin reposo. Criterio de aceptación: los mismos resultados que en dev.8.1, con solo los fallos E1 conocidos y la guarda de git ya actualizada o aceptada expresamente.
 
 ## 7. Estado final de repositorios y remotos
 
@@ -202,7 +230,7 @@ Ejecutadas en un *worktree* temporal del candidato de integración: Illustrator 
 
 ## 8. Para completar la consolidación (solo con autorización del titular)
 
-1. Aplicar la decisión de licencia del §5 en `main` de V3, en un commit propio y revisado.
+1. ~~Aplicar la decisión de licencia~~: hecho en local (§5.1). Falta resolver los pendientes del §5.1.
 2. Regenerar el commit de integración con el mismo procedimiento del §4 y repetir las verificaciones del §6.
 3. Publicar sin `--force`:
 

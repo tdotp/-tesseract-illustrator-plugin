@@ -61,7 +61,7 @@ Plugin CEP de Adobe Illustrator para packaging:
 
 | Elemento | Estado |
 |---|---|
-| **Repositorio oficial de Tesseract** | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), público, MIT. Contiene v0.9.0-beta: `main` = `c14540e`, rama `legacy/v0.9`, etiqueta `v0.9.0-beta` y su Release con ZIP. **V3 todavía no está publicado ahí:** la integración está preparada y detenida por la licencia ([`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5) |
+| **Repositorio oficial de Tesseract** | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), público, MIT. Contiene v0.9.0-beta: `main` = `c14540e`, rama `legacy/v0.9`, etiqueta `v0.9.0-beta` y su Release con ZIP. **V3 todavía no está publicado ahí:** la integración está preparada en local. La licencia de V3 ya está decidida y aplicada en local (**PolyForm Shield 1.0.0**); el push espera la autorización y los pendientes de [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5.1 |
 | Repositorio local | `Tesseract v3/`, rama `main`, árbol limpio. Por delante de `origin/main` con la documentación de la consolidación (sin publicar). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` |
 | Respaldo de V3 | [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit), **privado** desde el 2026-11-20 (fue público del 2026-10-28 al 2026-11-20). Rama predeterminada `main` = `02c5ecf`. Es un archivo: no se desarrolla ahí |
 | `audit/f2a2` remoto | `e246cee` (2026-11-01). Rama histórica de las auditorías, antecesora de `main`; **no se toca** |
@@ -229,12 +229,12 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
   - usar `--force`, `--mirror`, `reset --hard`, `--allow-unrelated-histories` o reescribir el historial;
   - borrar o mover `audit/f2a2` o `legacy/v0.9`, o modificar las etiquetas (`v0.9.0-beta`, `v3.*`);
   - cambiar la visibilidad de cualquiera de los dos repositorios, o borrar alguno;
-  - publicar V3 en el repositorio oficial **antes** de que el titular decida la licencia, o cambiar `LICENSE` sin esa decisión;
+  - publicar V3 en el repositorio oficial sin autorización expresa del push, o cambiar `LICENSE` (PolyForm Shield 1.0.0, decidida el 2026-11-20);
   - cambiar `origin` al repositorio oficial antes de completar la consolidación;
   - hacer push a `tesseract-v3-audit`, que ahora es un archivo.
 - **Commits:** añadir trailers de coautoría de IA.
 
-**Pendiente de decisión del usuario:** la licencia de V3 y el cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
+**Pendiente:** la autorización del push al repositorio oficial y los puntos del §5.1 de la consolidación. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
 
 ## 12. Cómo trabajar en un chat nuevo
 

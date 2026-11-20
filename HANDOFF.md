@@ -664,3 +664,14 @@ Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPO
 - **Licencias:** ninguna dependencia de terceros impide abrir V3; el obstáculo es su licencia propietaria. **El push al oficial se detuvo**, como indica el encargo, hasta que el titular decida.
 - **`tesseract-v3-audit` → PRIVADO** (verificado con la API); contenido intacto. `origin` sigue apuntando a él; el oficial está como remoto `oficial`.
 - **Sin cambios:** código funcional, motores, RC instalado (`6628de5b…`, `main.js` `955a3b9a…`). B3 no iniciado.
+
+## 52. Decisión de licencia: PolyForm Shield 1.0.0 (2026-11-20)
+
+- **Decisión del usuario:** que se pueda usar, también en trabajos pagados, y modificar, pero no vender ni comercializar Tesseract. Licencia elegida: **PolyForm Shield 1.0.0**.
+- **Aplicado en local, sin publicar:**
+  - `LICENSE` con el texto oficial sin modificar, más `Required Notice` y `Licensor Line of Business`;
+  - `package.json` (`SEE LICENSE IN LICENSE`);
+  - `third_party/THIRD_PARTY_NOTICES.md` y README §5.
+- **Detalle y pendientes:** [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §5.1. Pendientes: autorización del push, titularidad, texturas, guarda de git, baterías completas y revisión legal recomendada.
+- **Baterías sobre el candidato:** interrumpidas tras unas 17 h colgadas en `a8.test.mjs` (equipo probablemente en reposo). Hay que repetirlas.
+- **Sin cambios:** código funcional, motores, RC instalado. B3 no iniciado.

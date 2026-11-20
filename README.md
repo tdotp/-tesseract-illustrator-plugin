@@ -89,11 +89,16 @@ Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.m
 
 | Parte | Licencia |
 |---|---|
-| **v0.9.0-beta** (historial hasta `c14540e`, y `historico/tesseract-v0.9.0-beta/` cuando se integre) | **MIT** © 2026 Tatto_Posada |
-| **Tesseract V3** (todo lo demás) | **Propietaria** según [`LICENSE`](LICENSE) (© 2026 Gerardo Calambas - Tatto / TesserArt) |
-| Terceros | three.js r132 y OrbitControls (MIT), esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
+| **Tesseract V3** (este repositorio, salvo lo indicado abajo) | **[PolyForm Shield 1.0.0](LICENSE)**. Required Notice: Copyright 2026 Gerardo Calambas - Tatto / TesserArt |
+| **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada. Esa versión sigue siendo MIT para siempre |
+| Terceros | three.js r132 y OrbitControls (MIT); esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
 
-**La intención es que Tesseract sea un proyecto abierto.** El cambio de licencia de V3 **no está hecho**: necesita una decisión expresa del titular. La auditoría de lo necesario está en [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md), §5.
+**Qué significa PolyForm Shield, en resumen.** No es asesoría legal; el texto que vale es [`LICENSE`](LICENSE), en inglés.
+- **Puedes:** descargarlo, usarlo gratis para cualquier fin, también en trabajos profesionales y para clientes; modificarlo; y compartirlo.
+- **No puedes:** ofrecer un producto que **compita** con Tesseract. Eso incluye venderlo o revenderlo, y también publicar una versión modificada, de pago **o gratuita**, presentada como sustituto de Tesseract.
+- **Al compartir** cualquier copia, incluye el texto de la licencia (o su URL) y la línea `Required Notice`.
+
+Es una licencia de **código disponible** (*source-available*), no «open source» en el sentido de la OSI, porque restringe la competencia comercial.
 
 ## 6. Documentación
 
@@ -103,7 +108,7 @@ Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.m
 | [`HANDOFF.md`](HANDOFF.md) | Bitácora técnica completa y límites de modificación |
 | [`docs/PLAN_MAESTRO_V3.md`](docs/PLAN_MAESTRO_V3.md) | Plan rector de V3 |
 | [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) | Versiones, fingerprints y etiquetas |
-| [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y licencias |
+| [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y decisión de licencia |
 | [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md) | B3 / Tesseract Studio: **propuesta, no iniciada** |
 | `docs/fase0/`, `docs/fase1/`, `docs/fase2/`, `docs/ui/` | Informes históricos de cada fase (se conservan completos) |
 
