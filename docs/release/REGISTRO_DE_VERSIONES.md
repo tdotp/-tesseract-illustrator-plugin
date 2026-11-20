@@ -39,4 +39,9 @@ No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones 
 
 **GitHub Releases:** no se crearon. Los paquetes no están firmados, solo cargan en modo debug y su distribución no está autorizada. Tampoco se suben ZIPs ni binarios.
 
-**Publicación del historial:** destino `tdotp/tesseract-v3-audit`, rama nueva `main`; la rama `audit/f2a2` (`e246cee`, antecesora de `main`) se conserva. Estado: ver [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §7 y `HANDOFF.md` §49.
+**Publicación del historial (2026-11-19):** el usuario decidió publicar en `tdotp/tesseract-v3-audit` **manteniéndolo público**, aunque la licencia es propietaria.
+- Rama nueva `main` = `7ca287f`, sin `--force`, 62 commits por delante de `audit/f2a2`.
+- `audit/f2a2` (`e246cee`, antecesora de `main`) se conserva y sigue como rama predeterminada.
+- Ambas etiquetas publicadas; los SHAs remotos coinciden con los locales (`git ls-remote origin`).
+- Sin Releases.
+- Detalle: [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §7 y `HANDOFF.md` §49.

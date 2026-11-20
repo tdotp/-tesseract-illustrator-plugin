@@ -624,4 +624,5 @@ Documento: [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT
   - Sin `.scratch/`, `release/`, ZIPs, `.zxp` ni respaldos de extensiones versionados.
   - La ruta personal del usuario aparece en 133 archivos; 132 ya son públicos en `audit/f2a2` y 1 es nuevo (`docs/HANDOFF_DEV7_PRE_CEP.md`).
   - El correo de autor es local (`…@Mac-Studio-de-Gerardo.local`).
-  - El `LICENSE` es propietario y confidencial, y el repositorio destino es **público**: la publicación espera la decisión del usuario.
+  - El `LICENSE` es propietario y confidencial, y el repositorio destino es **público**. El usuario decidió publicar y mantenerlo público.
+- **Publicado en GitHub (2026-11-19):** `tdotp/tesseract-v3-audit`, rama nueva `main` = `7ca287f` (sin `--force`), más las etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`. `audit/f2a2` = `e246cee` sin cambios y sigue como rama predeterminada. Sin Releases. El repositorio del plugin anterior no se tocó.

@@ -120,20 +120,21 @@ Resumen en [`propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](propuestas/B3_STUDI
 
 | Repositorio | Visibilidad | Estado | Papel |
 |---|---|---|---|
-| `tdotp/tesseract-v3-audit` | **pública** | Rama predeterminada y única `audit/f2a2` = `e246ceeb0ed29ae2ad79482ea6a79ab1f69157b0` (2026-11-01, validación de KI-37). Sin tags ni releases | Destino previsto para V3. `e246cee` **es antecesor** de `main` local, que lleva 61 commits más: historias compatibles, sin divergencia |
+| `tdotp/tesseract-v3-audit` | **pública** | Rama predeterminada y única `audit/f2a2` = `e246ceeb0ed29ae2ad79482ea6a79ab1f69157b0` (2026-11-01, validación de KI-37). Sin tags ni releases | Destino previsto para V3. `e246cee` **es antecesor** de `main` local, que lleva 62 commits más: historias compatibles, sin divergencia |
 | `tdotp/-tesseract-illustrator-plugin` | pública | `main` (versión anterior del plugin) | **No se toca** |
 
 La rama local `audit/f2a2` (`2a00433`) está atrasada respecto a la remota. No se usa para publicar.
 
-**Plan de publicación:**
-- Publicar el `main` local como **rama nueva `main`** en `tdotp/tesseract-v3-audit`, sin `--force`, conservando `audit/f2a2`.
-- Publicar las etiquetas verificadas.
-- No publicar binarios ni ZIPs.
+**Bloqueo de privacidad (resuelto):** el `LICENSE` del proyecto dice «PROPRIETARY AND CONFIDENTIAL» y el repositorio destino es **público**. El 2026-11-19 el usuario decidió expresamente **publicar y mantenerlo público** («Push, keep public»).
 
-**Bloqueo de privacidad:**
-- El `LICENSE` del proyecto dice «PROPRIETARY AND CONFIDENTIAL».
-- El repositorio destino es **público**.
-- Publicar ahí exige la confirmación expresa del usuario, o hacerlo privado con su autorización.
+**Publicación realizada (2026-11-19)** [verificado con `git ls-remote origin` y `gh api`]:
+- Remoto local `origin` = `https://github.com/tdotp/tesseract-v3-audit.git`.
+- `main` local publicado como **rama nueva `main`**, sin `--force`: `7ca287fc8a1f68210241dfefdef80df0ddcb91e8`. GitHub compara `e246cee...main` como *ahead* 62, *behind* 0.
+- Etiquetas publicadas: `v3.0.0-rc.1` (objeto `fd574bf`) → `7258524`; `v3.0.1-rc.1` (objeto `96cc26c`) → `1f83f82`.
+- `audit/f2a2` sigue en `e246cee` y sigue siendo la rama predeterminada; no se cambió.
+- Sin GitHub Releases (0), sin binarios ni ZIPs.
+- El commit que registra este resultado se publicó después como avance rápido de `main`.
+- `tdotp/-tesseract-illustrator-plugin` no se tocó (`main` = `c14540e`).
 
 El resultado de la publicación se registra en [`release/REGISTRO_DE_VERSIONES.md`](release/REGISTRO_DE_VERSIONES.md) §3.
 
