@@ -171,10 +171,26 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 
 Ejecutadas en un *worktree* temporal del candidato de integración: Illustrator cerrado y el RC en el slot, así que se esperan los 4 fallos de aislamiento E1 conocidos.
 
-**Pendiente de registrar.**
-- Las tres baterías (`run-all`, `run-experimental` y `run-historico`) se lanzaron el 2026-11-20 sobre el candidato `integracion/candidato-pruebas`. Seguían en curso al cerrar la sesión.
-- Antes de publicar hay que **revisar su resultado o repetirlas** sobre la integración final.
-- Criterio de aceptación: los mismos resultados que en la línea base de dev.8.1, con solo los 4 fallos E1 conocidos.
+**Resultado parcial.** Las baterías siguían en curso al cerrar la sesión del 2026-11-20.
+
+| Bloque | Resultado |
+|---|---|
+| `run-all`, aislamiento y build | Ejecutados |
+| `run-all`, Node | 657 correctas y 5 fallidas (ver abajo) |
+| `run-all`, navegador | Primeros bloques en verde: 52/52 y 13/13 |
+| `run-all`, producto | Sin resultado al cerrar la sesión |
+| `run-experimental`, `run-historico` | Sin resultado al cerrar la sesión |
+
+**Fallos de Node:**
+- **3 E1 conocidos** (RC en el slot): dry-run del instalador, residuos del instalador y `verify-isolation.sh`.
+- **«el bundle usa solo APIs web… (inventario informativo)»**: intermitente. Pasa al repetirlo aislado.
+- **«git: la historia local tiene un único autor y ningún trailer de coautoría»** (`tests/node/isolation.test.mjs`). Es una **guarda de gobierno, no una regresión funcional**:
+  - en `main` ya falla desde el 2026-11-19, porque exige «no debe haber remotos» y ahora existen `origin` y `oficial`;
+  - en la integración, además, la historia del oficial añade el nombre de autor `Tatto_Posada` (cuenta de GitHub del propio usuario).
+
+  Actualizar esa prueba al nuevo modelo (remotos autorizados y autor único por persona) es un cambio de pruebas que **requiere autorización** y se decide junto con la licencia.
+
+**Antes de publicar:** completar o repetir las tres baterías sobre la integración final. Criterio de aceptación: los mismos resultados que en dev.8.1, con solo los fallos E1 conocidos y la guarda de git ya actualizada o aceptada expresamente.
 
 ## 7. Estado final de repositorios y remotos
 
