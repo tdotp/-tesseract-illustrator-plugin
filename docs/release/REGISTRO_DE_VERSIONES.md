@@ -44,4 +44,8 @@ No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones 
 - `audit/f2a2` (`e246cee`, antecesora de `main`) se conserva y sigue como rama predeterminada.
 - Ambas etiquetas publicadas; los SHAs remotos coinciden con los locales (`git ls-remote origin`).
 - Sin Releases.
-- Detalle: [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §7 y `HANDOFF.md` §49.
+- Detalle: [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §2 y `HANDOFF.md` §49–§50.
+
+**Rama predeterminada (2026-11-20):** cambiada de `audit/f2a2` a **`main`** a petición del usuario, verificado con la API de GitHub. `audit/f2a2` no se borró ni se movió (`e246cee`). Las etiquetas no cambiaron.
+
+**Estado de firma y distribución:** los RC no están firmados, solo cargan con `PlayerDebugMode=1`, y no hay distribución autorizada ni GitHub Releases. `3.0.1-rc.1` **no** es una versión estable.
