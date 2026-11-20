@@ -1,36 +1,136 @@
-# Tesseract V3
+# Tesseract
 
-Proyecto de trabajo de la versión 3 del plugin de Adobe Illustrator Tesseract (panel CEP + three.js).
+**Fold engine for packaging prototypes** · Plugin CEP para Adobe Illustrator: lee un troquel desde Illustrator, lo pliega en 3D con espesor, proyecta el arte Front/Back y exporta GLB.
 
-**Estado actual (2026-11-20):**
-- **Repositorio:** [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit), público por decisión del usuario; rama predeterminada **`main`**, con el historial completo. `audit/f2a2` se conserva como rama histórica. Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`; sin GitHub Releases.
-- **Para retomar el trabajo:** [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md), sección «Lee esto primero».
-- **Pendientes:** F0 (gestión de color del visor), D8-2 (decimales de la barra de estado) y KI-40 (uniones en T del motor experimental).
-- **B3 (Tesseract Studio):** no iniciado; solo propuesta.
+Creado y dirigido por Gerardo Calambas (tatto_posada).
 
-Release candidate vigente **`3.0.1-rc.1`** (`main.js` `955a3b9a…`, etiqueta `v3.0.1-rc.1`), validado en Illustrator 31.0.0 e instalado en el slot `tesseract-v3-experimental`; es para evaluación: no es estable, no está firmado y solo carga en modo debug. Detalle: [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md) · versiones: [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) · propuesta B3: [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md).
+> **Estado (2026-11-20):** versión vigente **`3.0.1-rc.1`**, una *release candidate* para evaluación. No es estable, no está firmada y solo carga en modo debug de CEP. **B3 / Tesseract Studio es un proyecto futuro, NO iniciado.**
 
-**Estado histórico (2026-10-23, superado):** Fase 0 completada. Fase 1: A0, A1, A2 y A3 entregados y **aprobados** (PC1–PC3). **Nivel 0 (validación en Illustrator real, sin instalar nada) preparado y pendiente de ejecución:** `docs/fase1/NIVEL0_GUIA.md`. **Nada está instalado en CEP.** A4 y la refactorización estructural **no iniciados ni autorizados**. Para retomar el trabajo (otro agente/chat): `HANDOFF.md`. Documento rector: `docs/PLAN_MAESTRO_V3.md`.
+---
+
+## 1. Qué hace
+
+- **Extrae el troquel** de Illustrator:
+  - geometría desde las capas `Cuts` y `Creases`;
+  - arte desde `Front`/`Back` o `Tiro`/`Retiro`, como capas o como mesas de trabajo.
+- **Construye el modelo 3D** con espesor real por panel, incluidas ventanas y perforaciones.
+- **Plegado interactivo:** panel base, pliegue por pliegue o «Plegado general».
+- **Artwork** Front/Back proyectado sobre las caras y exportado con alta resolución.
+- **Materiales** (desde 3.0.1-dev.8):
+  - Paperboard 320/425/520/620 µm;
+  - Corrugated F/E/B/C/A de 0,8 a 4,8 mm, con canto de flauta y orientación del canal;
+  - texturas propias del autor.
+- **Exportación GLB** según la regla *what you see is what you export*: postura, pliegue, arte, espesor y material actuales.
+
+**Integración con Illustrator:**
+- es un panel CEP (CEP 12, Chromium 99, three.js r132);
+- Illustrator sigue siendo el **único editor vectorial**;
+- validado en Illustrator 30.8.2 y 31.0.0 sobre macOS.
+
+## 2. Galería (capturas reales del panel en Illustrator)
+
+| Corrugado B a +60° (`3.0.1-rc.1`) | Paperboard 425 a +60° (`3.0.1-rc.1`) |
+|---|---|
+| ![Corrugado B plegado a 60 grados](docs/release/evidencia/rc-3.0.1/cep/capturas/N0-A-corrugatedB-60.png) | ![Paperboard 425 plegado a 60 grados](docs/release/evidencia/rc-3.0.1/cep/capturas/N0-A-paperboard425-60.png) |
+
+| Interfaz con etiquetas (dev.6) | Inspector de Artwork (dev.5) |
+|---|---|
+| ![Panel con etiquetas de paneles y pliegues](docs/ui/evidencia/dev6-cep/capturas/dev6-601x701-601x701-etiquetas.png) | ![Inspector de artwork](docs/ui/evidencia/a2-dev5-cep/capturas/visor-inspector-artwork.png) |
+
+Más evidencias de validación en `docs/release/evidencia/`, `docs/fase2/evidencia/` y `docs/ui/evidencia/`.
+
+## 3. Evolución y versiones
+
+| Versión | Fecha | Qué es | Dónde está |
+|---|---|---|---|
+| **v0.9.0-beta** | 2026-03 | Primera beta pública: extracción de dielines, plegado 3D, base, creases, presets White/Kraft/Gray, espesor, arte Front/Back, textura 4K, GLB. Licencia **MIT** | Etiqueta `v0.9.0-beta` → `c14540e` (fuente en git) y el ZIP publicado en el GitHub Release del mismo nombre. **Ver la nota abajo** |
+| V3, Fases 0–1 | 2026-10 | Auditoría, aislamiento, corrección de la fuga de GPU, caracterización, build IIFE, modularización (`src/`) con texto idéntico | Historial de V3 (`docs/fase0/`, `docs/fase1/`) |
+| V3, Fase 2 | 2026-10 | Oráculo geométrico exacto, motor experimental (en sombra), integración aislada | `docs/fase2/` |
+| **3.0.0-rc.1** | 2026-10-28 | Primer RC de V3 | Etiqueta `v3.0.0-rc.1` → `7258524` |
+| 3.0.1-dev.1 … dev.8.1 | 2026-11 | Robustez (D-0), interfaz Ebony, huecos y ventanas, cartones texturizados, corrección D8-1 | Historial y `docs/release/REGISTRO_DE_VERSIONES.md` |
+| **3.0.1-rc.1** | 2026-11-19 | RC vigente | Etiqueta `v3.0.1-rc.1` → `1f83f82` |
+
+**Nota sobre v0.9.0-beta.** El ZIP del Release (19 descargas) se subió el 2026-03-16, después del commit `c14540e`. Su `main.js` añade la exportación de arte a 4K y el filtrado con mipmaps y anisotropía; **esos cambios no están en el commit**. El resto de archivos es idéntico.
+
+El código exacto distribuido se conserva:
+- en el propio Release;
+- en `reference/legacy-baseline/`, la copia congelada con huellas del plugin instalado.
+
+El manifiesto de ambos dice `ExtensionBundleVersion="0.1.0"`; la versión publicada es `0.9.0-beta`. Detalle en [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).
+
+**Cómo recuperar cada versión:**
+
+```bash
+git checkout v0.9.0-beta        # fuente de la beta (tal como se versionó)
+```
+
+```bash
+git checkout v3.0.0-rc.1        # fuente del primer RC de V3
+```
+
+```bash
+node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify   # reconstruye el paquete del RC vigente
+```
+
+## 4. Estado actual y limitaciones
+
+**RC `3.0.1-rc.1`:** `main.js` `955a3b9a…`. Instalado y validado en Illustrator 31.0.0. Detalle en [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md).
+
+**Limitaciones conocidas:**
+- **F0:** la gestión de color del visor oscurece el arte en pantalla. El GLB no está afectado.
+- **D8-2:** la barra de estado muestra el espesor con un decimal.
+- **KI-40:** uniones en T en el motor experimental. El motor predeterminado es el legacy.
+
+Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
+
+**Firma y distribución:** el paquete no está firmado y solo carga con `PlayerDebugMode=1`. No hay distribución pública de V3 ni GitHub Releases de V3.
+
+## 5. Licencias
+
+| Parte | Licencia |
+|---|---|
+| **v0.9.0-beta** (historial hasta `c14540e`, y `historico/tesseract-v0.9.0-beta/` cuando se integre) | **MIT** © 2026 Tatto_Posada |
+| **Tesseract V3** (todo lo demás) | **Propietaria** según [`LICENSE`](LICENSE) (© 2026 Gerardo Calambas - Tatto / TesserArt) |
+| Terceros | three.js r132 y OrbitControls (MIT), esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
+
+**La intención es que Tesseract sea un proyecto abierto.** El cambio de licencia de V3 **no está hecho**: necesita una decisión expresa del titular. La auditoría de lo necesario está en [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md), §5.
+
+## 6. Documentación
+
+| Documento | Para qué |
+|---|---|
+| [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) | **Empezar aquí** (sección «Lee esto primero») |
+| [`HANDOFF.md`](HANDOFF.md) | Bitácora técnica completa y límites de modificación |
+| [`docs/PLAN_MAESTRO_V3.md`](docs/PLAN_MAESTRO_V3.md) | Plan rector de V3 |
+| [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) | Versiones, fingerprints y etiquetas |
+| [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y licencias |
+| [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md) | B3 / Tesseract Studio: **propuesta, no iniciada** |
+| `docs/fase0/`, `docs/fase1/`, `docs/fase2/`, `docs/ui/` | Informes históricos de cada fase (se conservan completos) |
+
+## 7. Estructura
 
 | Carpeta | Contenido |
 |---|---|
-| `docs/PLAN_MAESTRO_V3.md`, `docs/KNOWN_ISSUES.md`, `docs/fase1/` | Plan rector, registro de defectos conocidos e informes de entrega de la Fase 1 |
-| `reference/`, `panel/` | Baseline congelado (solo lectura, con huellas) y copia de trabajo aislada |
-| `docs/fase0/` | Informe de auditoría y entregables de la Fase 0 (empieza por `00_INFORME_AUDITORIA.md`) |
-| `docs/fase0/08_DECISIONES_D1_D8.md`, `09_ESTIMACION_FASE1_REVISADA.md` | Decisiones pendientes con alternativas y el desglose de esfuerzo revisado |
-| `tests/` | Batería de caracterización (`tests/run-all.sh`), golden masters, fixtures reales y sintéticos |
-| `tools/build/`, `tools/install.sh` | Build del bundle IIFE (`node tools/build/build.mjs` → `dist/`) e instalador **solo dry-run** (`docs/fase1/A3_BUILD_Y_ROLLBACK.md`) |
-| `tools/illustrator/` | Scripts `.jsx` para validar en Illustrator real sin instalar nada |
-| `tools/baseline/` | Scripts reproducibles de medición y sus resultados (`results/`); `glb_units_test/` = kit de calibración de unidades GLB |
+| `src/` | Fuente del bundle de producto (módulos ES → IIFE con esbuild) |
+| `panel/` | Estáticos del paquete CEP (manifiesto, HTML, CSS, three.js r132) |
+| `ui/` | Interfaz Ebony y activos de materiales (`ui/materiales/`) |
+| `experimental/` | Motor geométrico experimental (opcional, en sombra) |
+| `reference/legacy-baseline/` | Copia congelada (solo lectura, con huellas) del plugin v0.9.0-beta instalado |
+| `tests/` | Baterías de producto, experimental e histórica; goldens y fixtures |
+| `tools/` | Build, instalación controlada, scripts de Illustrator y CDP |
+| `third_party/` | Avisos y licencias de terceros |
+| `docs/` | Documentación (ver el §6) |
 
-## Referencias (fuera de esta carpeta, solo lectura)
+**Pruebas:**
 
-- Base actual del proyecto: `../tesseract-instalado-copia/` (idéntica al plugin instalado en `/Library/Application Support/Adobe/CEP/extensions/tesseract`).
-- Material de observación: `../tesseract-web/` (implementación web anterior, propietaria).
-- Notas de diseño previas: `../TESSERACT_MEJORA/`.
+```bash
+tests/run-all.sh
+```
 
-## Restricciones vigentes
+Después, `tests/run-experimental.sh` y `tests/run-historico.sh`. Con el RC instalado en el slot aparecen 4 fallos de aislamiento (E1) conocidos.
 
-- No se modifica la extensión instalada ni los repos de referencia.
-- Illustrator es el único editor vectorial; se conserva CEP/Chromium y three.js.
-- Sin atribución de IA en commits (autor único); sin push sin autorización expresa del usuario para cada publicación (remoto `origin` = `tdotp/tesseract-v3-audit` desde 2026-11-19).
+## 8. Restricciones del proyecto
+
+- Illustrator es el único editor vectorial. Se conservan CEP/Chromium y three.js r132.
+- Ningún cambio de código funcional, del motor geométrico, del renderizador ni de la exportación sin autorización del autor.
+- Commits de autor único, sin trailers de coautoría de IA. Sin push, firma ni distribución sin autorización expresa.

@@ -2,6 +2,14 @@
 
 Fingerprint = sha256 del `main.js` del bundle experimental (el que carga el slot `tesseract-v3-experimental`). Las huellas de la línea `3.0.1-dev.*` están en `tests/golden/producto-<versión>.SHA256SUMS`. Nada de esta lista es una publicación estable, ni está firmado ni distribuido.
 
+## 0. Versión original
+
+| Versión | Fecha | Fuente en git | Paquete distribuido | Licencia |
+|---|---|---|---|---|
+| **0.9.0-beta** (manifiesto: `0.1.0`) | 2026-03-16 | Etiqueta `v0.9.0-beta` y rama `legacy/v0.9` → `c14540e` en [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin) | GitHub Release «Tesseract v0.9.0 Beta» (`tesseract-v0.9.0-beta.zip`, sha256 `0c5504a0…`). Su `main.js` (`719942d1…`) **no** coincide con el del commit (`ba741b03…`): añade arte a 4K y mipmaps. Esa versión distribuida es la congelada en `reference/legacy-baseline/` | MIT |
+
+Detalle en [`../CONSOLIDACION_REPOSITORIOS.md`](../CONSOLIDACION_REPOSITORIOS.md) §3.
+
 ## 1. Release candidates
 
 | RC | Fecha | Estado | Commit de origen | Fingerprint `main.js` | Paquete (zip sha256) | Documento |
@@ -47,5 +55,7 @@ No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones 
 - Detalle: [`../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](../HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) §2 y `HANDOFF.md` §49–§50.
 
 **Rama predeterminada (2026-11-20):** cambiada de `audit/f2a2` a **`main`** a petición del usuario, verificado con la API de GitHub. `audit/f2a2` no se borró ni se movió (`e246cee`). Las etiquetas no cambiaron.
+
+**Consolidación (2026-11-20):** `tesseract-v3-audit` pasa a **privado** (archivo de respaldo). El repositorio oficial será `tdotp/-tesseract-illustrator-plugin`. La integración con ambas historias está preparada en local; publicarla espera la decisión de licencia de V3. Las etiquetas `v3.*` se publicarán allí sin cambios. Ver [`../CONSOLIDACION_REPOSITORIOS.md`](../CONSOLIDACION_REPOSITORIOS.md).
 
 **Estado de firma y distribución:** los RC no están firmados, solo cargan con `PlayerDebugMode=1`, y no hay distribución autorizada ni GitHub Releases. `3.0.1-rc.1` **no** es una versión estable.

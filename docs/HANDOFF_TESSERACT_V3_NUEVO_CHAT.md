@@ -1,6 +1,6 @@
 # HANDOFF — Tesseract V3: estado actual y continuidad
 
-**Versión definitiva:** 2026-11-20. Sustituye a la del 2026-11-19.
+**Versión definitiva:** 2026-11-20, actualizada el mismo día tras la **consolidación de repositorios** ([`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md)). Sustituye a la del 2026-11-19.
 
 **Propósito:** que un agente en un chat nuevo continúe **sin depender de conversaciones anteriores**: qué existe, qué se validó, qué queda abierto y qué **NO** está autorizado.
 
@@ -14,7 +14,7 @@
 
 ### 0.1 Orden de lectura
 
-1. **Este documento**, completo.
+1. **Este documento**, completo, y [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) (repositorio oficial, versión original v0.9.0-beta, licencias).
 2. [`release/TESSERACT_V3_RC_3.0.1-rc.1.md`](release/TESSERACT_V3_RC_3.0.1-rc.1.md): el RC vigente, su identidad, la validación y el **rollback (§6)**.
 3. [`release/REGISTRO_DE_VERSIONES.md`](release/REGISTRO_DE_VERSIONES.md): versiones, fingerprints, etiquetas y publicación.
 4. [`../HANDOFF.md`](../HANDOFF.md): §2 (límites de modificación) y §45–§50 (estado reciente). El resto de `HANDOFF.md` es historia; no hace falta leerlo entero.
@@ -30,11 +30,13 @@ Ejecutar en la raíz del repositorio (`Tesseract v3/`) y comparar con lo esperad
 
 | Comprobación | Comando | Esperado |
 |---|---|---|
-| Rama y limpieza | `git status -sb` | `## main...origin/main`, sin cambios ni archivos sin seguimiento |
-| Sincronización | `git fetch origin && git rev-parse HEAD origin/main` | Los dos SHAs iguales. HEAD es el commit que añadió esta versión del handoff o uno posterior autorizado; su padre es `3b1d4ef` |
-| Remoto | `git remote -v` | `origin` → `https://github.com/tdotp/tesseract-v3-audit.git` |
-| Rama predeterminada | `gh api repos/tdotp/tesseract-v3-audit --jq .default_branch` | `main` |
-| Rama histórica | `git ls-remote origin refs/heads/audit/f2a2` | `e246ceeb0ed29ae2ad79482ea6a79ab1f69157b0` |
+| Rama y limpieza | `git status -sb` | Rama `main`, sin cambios ni archivos sin seguimiento. `main` va **por delante** de `origin/main` (`02c5ecf`) con los commits de la consolidación, que no se publicaron (§2) |
+| Historia | `git log --oneline -3` | HEAD es el commit de documentación de la consolidación o uno posterior autorizado; desciende de `02c5ecf` |
+| Remotos | `git remote -v` | `origin` → `tdotp/tesseract-v3-audit` (**privado**, archivo de respaldo); `oficial` → `tdotp/-tesseract-illustrator-plugin` (repositorio oficial, MIT) |
+| Visibilidad | `gh api repos/tdotp/tesseract-v3-audit --jq .visibility` y lo mismo con `-tesseract-illustrator-plugin` | `private` y `public` |
+| Repositorio oficial | `git ls-remote oficial` | `main`, `legacy/v0.9` y la etiqueta `v0.9.0-beta`, todas en `c14540e`, **mientras no se autorice la integración** |
+| Integración preparada | `git log --format='%h %p' -1 integracion/consolidacion-oficial` | Commit de dos padres: `c14540e` y `main` de V3 (sin publicar) |
+| Respaldo de auditoría | `git ls-remote origin` | `main` = `02c5ecf`, `audit/f2a2` = `e246cee`, etiquetas RC |
 | Etiquetas | `git rev-parse v3.0.0-rc.1^{commit} v3.0.1-rc.1^{commit}` | `7258524…` y `1f83f82…` |
 | RC instalado | `shasum -a 256 ~/Library/Application\ Support/Adobe/CEP/extensions/tesseract-v3-experimental/main.js` | `955a3b9a33f7fa4af48167d440f621b03be3a48cfa7f41b44d611ff42d77ed0b` |
 | Respaldo de rollback | `ls .scratch/ebony/cep-rollback-promo301/` | Existe, con `rc.tar` y `huellas.txt`. **No viaja en un clon** |
@@ -59,15 +61,14 @@ Plugin CEP de Adobe Illustrator para packaging:
 
 | Elemento | Estado |
 |---|---|
-| Repositorio local | `Tesseract v3/`, rama `main`, árbol limpio, sincronizado con `origin/main` |
-| GitHub | [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit), **público** por decisión expresa del usuario («Push, keep public», 2026-11-19), aunque el `LICENSE` del proyecto es propietario y confidencial |
-| Rama predeterminada | **`main`** desde el 2026-11-20. Antes era `audit/f2a2` |
-| `main` remoto | Historial completo de V3 (180+ commits), sin reescrituras. Publicado el 2026-11-19 como rama nueva (`7ca287f`), con avances rápidos después (`3b1d4ef` y el commit de este handoff) |
-| `audit/f2a2` remoto | `e246cee` (2026-11-01). Rama histórica de las auditorías; es antecesora de `main` y **no se toca** |
+| **Repositorio oficial de Tesseract** | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), público, MIT. Contiene v0.9.0-beta: `main` = `c14540e`, rama `legacy/v0.9`, etiqueta `v0.9.0-beta` y su Release con ZIP. **V3 todavía no está publicado ahí:** la integración está preparada y detenida por la licencia ([`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5) |
+| Repositorio local | `Tesseract v3/`, rama `main`, árbol limpio. Por delante de `origin/main` con la documentación de la consolidación (sin publicar). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` |
+| Respaldo de V3 | [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit), **privado** desde el 2026-11-20 (fue público del 2026-10-28 al 2026-11-20). Rama predeterminada `main` = `02c5ecf`. Es un archivo: no se desarrolla ahí |
+| `audit/f2a2` remoto | `e246cee` (2026-11-01). Rama histórica de las auditorías, antecesora de `main`; **no se toca** |
+| Respaldos locales completos | `~/Documents/Antigravity/Tesseract/respaldos-git/2026-11-20/` (bundles y mirrors verificados de ambos repositorios y del clon local) |
 | `audit/f2a2` local | `2a00433`, desfasada. No se usa |
-| Etiquetas | `v3.0.0-rc.1` → `7258524`; `v3.0.1-rc.1` → `1f83f82` (anotadas, publicadas) |
+| Etiquetas | `v3.0.0-rc.1` → `7258524`; `v3.0.1-rc.1` → `1f83f82` (anotadas; publicadas en `tesseract-v3-audit`, pendientes en el oficial). En el oficial: `v0.9.0-beta` → `c14540e` |
 | GitHub Releases | Ninguna. No se suben ZIPs ni binarios |
-| Otro repositorio | `tdotp/-tesseract-illustrator-plugin` (público, MIT, plugin anterior): **no se toca y nunca recibe V3** |
 | Autoría | Autor único; **sin trailers de coautoría de IA** en los commits |
 
 **Historia de la publicación**, con el estado de cada fecha:
@@ -76,7 +77,7 @@ Plugin CEP de Adobe Illustrator para packaging:
 |---|---|
 | Hasta el 2026-11-19 | Repositorio local sin remoto. Las ramas de auditoría se publicaban por URL |
 | 2026-11-19 | Se configura `origin`, se publica `main` y las dos etiquetas |
-| 2026-11-20 | `main` pasa a ser la rama predeterminada |
+| 2026-11-20 | `main` pasa a ser la rama predeterminada de `tesseract-v3-audit`. Ese mismo día: consolidación preparada; `tesseract-v3-audit` pasa a privado; `legacy/v0.9` se crea en el repositorio oficial |
 
 ## 3. Documentos rectores
 
@@ -187,7 +188,9 @@ node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify
 - **Decisiones abiertas:** D-B3-1 a D-B3-9 (documento B3, §G.2).
 - **El documento de visión original del usuario no se encontró.** Si el usuario lo aporta, sustituye a la reconstrucción.
 
-## 10. Privacidad del repositorio público (resumen)
+## 10. Privacidad (resumen)
+
+La auditoría se hizo cuando `tesseract-v3-audit` era público. Desde el 2026-11-20 es privado. Sus conclusiones valen para cualquier publicación futura de V3 en el repositorio oficial, y lo que ya fue público pudo quedar en cachés.
 
 Auditoría del 2026-11-20: **sin bloqueos**.
 
@@ -224,10 +227,14 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
 - **Git y GitHub:**
   - hacer push sin autorización expresa de cada publicación;
   - usar `--force`, `--mirror`, `reset --hard`, `--allow-unrelated-histories` o reescribir el historial;
-  - borrar o mover `audit/f2a2`, o modificar las etiquetas;
-  - cambiar la visibilidad del repositorio;
-  - publicar V3 en `tdotp/-tesseract-illustrator-plugin`.
+  - borrar o mover `audit/f2a2` o `legacy/v0.9`, o modificar las etiquetas (`v0.9.0-beta`, `v3.*`);
+  - cambiar la visibilidad de cualquiera de los dos repositorios, o borrar alguno;
+  - publicar V3 en el repositorio oficial **antes** de que el titular decida la licencia, o cambiar `LICENSE` sin esa decisión;
+  - cambiar `origin` al repositorio oficial antes de completar la consolidación;
+  - hacer push a `tesseract-v3-audit`, que ahora es un archivo.
 - **Commits:** añadir trailers de coautoría de IA.
+
+**Pendiente de decisión del usuario:** la licencia de V3 y el cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
 
 ## 12. Cómo trabajar en un chat nuevo
 
@@ -235,4 +242,4 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
 2. Resumir al usuario qué está disponible de verdad y qué es solo una propuesta.
 3. Pedir la autorización que haga falta y hacer **solo** el alcance pedido. Este handoff no es un permiso permanente.
 4. Mantener pruebas, goldens, histórico, evidencias anonimizadas y procedimientos de rollback.
-5. Al cerrar una intervención: documentarla en `HANDOFF.md` (§51 en adelante) y en el registro de versiones si corresponde. Commit sin trailers. Push solo si el usuario lo autoriza.
+5. Al cerrar una intervención: documentarla en `HANDOFF.md` (§52 en adelante) y en el registro de versiones si corresponde. Commit sin trailers. Push solo si el usuario lo autoriza.

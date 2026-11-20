@@ -1,0 +1,203 @@
+# Consolidación de repositorios de Tesseract
+
+**Fecha:** 2026-11-20.
+**Encargo del usuario:** un único repositorio oficial con toda la evolución de Tesseract, de v0.9 a V3, con su historia verificable.
+
+| Papel | Repositorio |
+|---|---|
+| Oficial | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin) |
+| Respaldo, pasa a privado | [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit) |
+
+## 0. Resumen
+
+| Paso | Estado |
+|---|---|
+| Respaldos completos de ambos repositorios y del clon local | **Hecho y verificado:** restauración con referencias idénticas, `fsck` limpio |
+| Versión original identificada | **v0.9.0-beta**: etiqueta existente `v0.9.0-beta` → `c14540e` y GitHub Release con ZIP. Con una discrepancia documentada entre fuente y ZIP (§3) |
+| Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
+| Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
+| `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
+| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Licencias incompatibles: el oficial es MIT y V3 es propietario. Requiere la decisión expresa del titular (§5) |
+| `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
+
+## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
+
+| | `-tesseract-illustrator-plugin` | `tesseract-v3-audit` |
+|---|---|---|
+| Visibilidad | pública | pública, y privada desde el 2026-11-20 |
+| Licencia detectada | MIT | NOASSERTION (texto propietario) |
+| Ramas | `main` = `c14540e` | `main` = `02c5ecf`, `audit/f2a2` = `e246cee` |
+| Etiquetas | `v0.9.0-beta` → `c14540e` (ligera) | `v3.0.0-rc.1` (objeto `fd574bf`) → `7258524`; `v3.0.1-rc.1` (objeto `96cc26c`) → `1f83f82` (anotadas) |
+| Releases | 1: «Tesseract v0.9.0 Beta», con `tesseract-v0.9.0-beta.zip` (244 275 B, 19 descargas) | 0 |
+| Commits | 4 (`74550b9`, `07d10f5`, `f99a60d`, `c14540e`; 2026-03-16) | 181 |
+| Ascendencia común | **Ninguna**: historias independientes (`git merge-base` vacío) | |
+| Colisión de etiquetas | No: `v0.9.0-beta` frente a `v3.*` | |
+
+## 2. Respaldos
+
+Ubicación local, fuera de cualquier repositorio: `~/Documents/Antigravity/Tesseract/respaldos-git/2026-11-20/`.
+
+**Contenido:**
+
+| Archivo | Qué es |
+|---|---|
+| `plugin-original.git` y `.bundle` | Mirror de `-tesseract-illustrator-plugin` |
+| `tesseract-v3-audit.git` y `.bundle` | Mirror de `tesseract-v3-audit`, con las etiquetas anotadas |
+| `tesseract-v3-local.bundle` | Todas las referencias del clon local, incluida `audit/f2a2` local = `2a00433` |
+| `release-assets/` | ZIP del Release v0.9.0-beta y metadatos de releases |
+| `*.refs.txt`, `SHA256SUMS.txt`, `LEEME.txt` | Referencias, huellas e instrucciones |
+
+**Verificación:**
+- `git bundle verify` correcto;
+- clon desde cada bundle con `fsck --full` sin errores;
+- referencias restauradas idénticas a las de origen;
+- etiquetas anotadas conservadas como objetos `tag`.
+
+Restaurar:
+
+```bash
+git clone --mirror <archivo>.bundle destino.git
+```
+
+## 3. Versión original: identificación
+
+| Evidencia | Valor |
+|---|---|
+| Etiqueta git (existente, ligera) | `v0.9.0-beta` → `c14540e` |
+| GitHub Release | «Tesseract v0.9.0 Beta» (2026-03-16): primera beta pública |
+| `GITHUB_SETUP.md` del propio repositorio | `git tag -a v0.9.0-beta -m "Tesseract beta funcional"` |
+| `CSXS/manifest.xml` | `ExtensionBundleId="com.tato.tesseract"`, `ExtensionBundleVersion="0.1.0"` (número técnico no actualizado) |
+| Licencia | MIT, © 2026 Tatto_Posada |
+
+**Conclusión:** la versión publicada es **0.9.0-beta**. El manifiesto mantiene un número técnico 0.1.0 que nunca se actualizó. No se modificó nada retroactivamente.
+
+**Discrepancia entre la fuente y el ZIP publicado** (hecho verificado, no corregido):
+- El commit `c14540e` se hizo el 2026-03-15, hora local. El 2026-03-16 a las 15:39, `main.js` recibió dos cambios: exportación de arte con el lado mayor a 4096 px (escala 100–800 %), y mipmaps y anisotropía en las texturas. Ese build se subió al Release a las 21:02 UTC.
+- Por tanto, **el ZIP no coincide con el commit** en `main.js` (`719942d1…` frente a `ba741b03…`). Los demás archivos son idénticos.
+- El código exacto distribuido se conserva en tres lugares:
+  1. el ZIP del Release (respaldado en el §2);
+  2. el plugin instalado en `/Library/Application Support/Adobe/CEP/extensions/tesseract`;
+  3. `reference/legacy-baseline/` de V3, una copia congelada con huellas que ya forma parte de la historia de V3.
+
+**Preservación aplicada:**
+- La etiqueta `v0.9.0-beta` existente **no se tocó**. No se creó otra anotada porque ya existe una para esa versión, y duplicarla con otro nombre confundiría.
+- Se creó la rama **`legacy/v0.9`** → `c14540e` en el repositorio oficial. Era el único cambio sin riesgo: no modifica nada existente.
+- Las descargas `tarball` de `legacy/v0.9` y de `v0.9.0-beta` desde GitHub coinciden byte a byte con `git archive c14540e`.
+
+**Características de v0.9.0-beta** (README y notas del Release):
+- extracción de dielines (`Cuts`/`Creases`);
+- vista previa 3D;
+- panel base y plegado por creases;
+- presets White/Kraft/Gray;
+- espesor;
+- arte Front/Back o Tiro/Retiro, con textura 4K (solo en el ZIP);
+- exportación GLB «lo que ves es lo que exportas».
+
+## 4. Integración preparada (sin publicar)
+
+**Rama local:** `integracion/consolidacion-oficial`. Es un commit de integración con **dos padres**:
+
+| Padre | Commit | Línea |
+|---|---|---|
+| 1 | `c14540e` | Línea del repositorio oficial |
+| 2 | `main` de V3 | Toda la historia de V3 |
+
+**Por qué es seguro:**
+- Ningún commit se reescribe. Las etiquetas `v0.9.0-beta`, `v3.0.0-rc.1` y `v3.0.1-rc.1` siguen resolviendo a sus commits originales.
+- Actualizar el `main` oficial a este commit sería un **avance rápido** (`c14540e` es ancestro), sin `--force`.
+
+**Árbol:**
+- el árbol de V3 tal cual;
+- más el árbol completo de `c14540e` en **`historico/tesseract-v0.9.0-beta/`**, idéntico al de `c14540e` (mismo objeto tree).
+
+**Por qué no un merge ordinario:**
+- habría puesto el plugin 0.9 (`main.js`, `CSXS/`, `index.html`…) en la raíz junto a V3;
+- habría generado conflictos de `LICENSE`, `README.md` y `.gitignore`;
+- según el encargo, los conflictos importantes no se resuelven automáticamente.
+
+La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas de resolución.
+
+**Reubicación documentada:** en el árbol integrado, los archivos de v0.9 están en `historico/tesseract-v0.9.0-beta/`. En su historia original (`c14540e`, `legacy/v0.9`, `v0.9.0-beta`) siguen en la raíz.
+
+**Duplicidades:**
+- `historico/tesseract-v0.9.0-beta/` (fuente versionada de la beta) y `reference/legacy-baseline/` (lo que se distribuyó e instaló) comparten la mayoría de archivos, pero **no son duplicados**: `main.js` difiere, y cada uno documenta un hecho distinto.
+- `reference/legacy-baseline/` está fijado por huellas y goldens de V3. **No se eliminó nada.**
+
+**Documentación:** el `README.md` se reescribió como README central del proyecto. El README anterior de V3 y el de v0.9 siguen en la historia, y el de v0.9 también en `historico/`.
+
+## 5. Auditoría de licencias y titularidad
+
+| Componente | Titular / origen | Licencia | ¿Impide abrir V3? |
+|---|---|---|---|
+| v0.9.0-beta | Tatto_Posada (usuario de GitHub `tdotp`) | MIT | No |
+| Código de V3 (`src/`, `experimental/`, `ui/`, `tools/`, `tests/`) | «Gerardo Calambas - Tatto / TesserArt» según `LICENSE`. Autor único en git. Desarrollo asistido por IA | Propietaria («PROPRIETARY AND CONFIDENTIAL»); `package.json`: `UNLICENSED`, `private: true` | **Sí, mientras no se cambie**; depende solo del titular |
+| `reference/legacy-baseline/`, `panel/` | Derivados del plugin 0.9 (mismo autor) | MIT de origen | No, si se conserva el aviso MIT |
+| `LICENSE` de V3 | Copiado de `tesseract-web` (mismo titular) | Propietaria | Es el texto a sustituir |
+| three.js r132 (`three.min.js`) | Three.js Authors | MIT (cabecera presente) | No |
+| `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera | No (conviene añadir el aviso) |
+| esbuild 0.28.2 | Evan Wallace | MIT; solo herramienta de build, no se distribuye | No |
+| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | Sin licencia declarada | **Confirmar origen y derechos** antes de publicarlas con licencia abierta |
+| `linkedin_logo.svg` | Marca de LinkedIn | Marca registrada, no es una licencia de código | No; uso de enlace al perfil, según las normas de marca de LinkedIn |
+| Documentación y evidencias | Usuario | Propietaria (bajo `LICENSE`) | Decidir si van con la misma licencia o con CC BY 4.0 |
+| Código de Adobe | — | — | No se incluye `CSInterface.js`; el panel usa `window.__adobe_cep__` |
+| Holospot | — | — | No incluido; solo referencia de la propuesta B3 |
+
+**Conclusión:**
+- Ninguna dependencia de terceros impide publicar V3 como código abierto.
+- **El único obstáculo es la licencia propietaria de V3**, que solo puede cambiar su titular.
+- Publicar ahora V3 en el repositorio oficial MIT produciría un repositorio incoherente: raíz propietaria dentro de un proyecto MIT. Por eso, como indica el encargo, **la integración queda preparada y el push al `main` oficial se detuvo**.
+
+**Necesario para abrir V3** (decisión del titular; nada aplicado):
+1. Confirmar la titularidad: «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son la misma persona. Si TesserArt es una sociedad, necesita su autorización.
+2. Elegir la licencia. **MIT** sería coherente con v0.9 y con las dependencias.
+3. Sustituir `LICENSE`. Actualizar `package.json` (`license`, `private`, descripción), `third_party/THIRD_PARTY_NOTICES.md` y el README §5.
+4. Confirmar los derechos de las cuatro texturas originales, o licenciarlas aparte (p. ej. CC BY 4.0).
+5. Decidir la licencia de la documentación y de las evidencias.
+6. Añadir el aviso MIT de three.js a `OrbitControls.js`, o retirarlo (KI-16: está cargado y sin uso). Retirarlo es un cambio de código y necesita su propia autorización.
+
+## 6. Verificaciones previas a integrar en `main`
+
+| # | Verificación | Resultado |
+|---|---|---|
+| 1 | Historia original accesible | `c14540e` es el primer padre del commit de integración. `legacy/v0.9` y `v0.9.0-beta` están en GitHub, y sus descargas son idénticas a `c14540e` |
+| 2 | Commits de V3 conservados | Todos los commits de V3 son ancestros del commit de integración, sin reescritura (mismos SHAs) |
+| 3 | Etiquetas RC | `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`; objetos de etiqueta `fd574bf` y `96cc26c` sin cambios |
+| 4 | Archivos funcionales de `3.0.1-rc.1` | Árboles idénticos a `1f83f82` en `src`, `ui`, `panel`, `experimental`, `tools`, `tests`, `reference`, `third_party`, `LICENSE`, `package.json` y `pnpm-lock.yaml`. El bundle reconstruido desde la integración da `main.js` `955a3b9a…`, el fingerprint validado |
+| 5 | Secretos y archivos sensibles | 0 patrones de secretos en todo el historial integrado; 0 archivos `.env`, `.p12`, `.pem`, `.key`, `.zip` o `.zxp`; `historico/` sin rutas personales |
+| 6 | Pruebas | Ver el §6.1 |
+| 7 | RC instalado | Árbol del slot `6628de5b…` (`drwx------`), igual antes y después. `main.js` `955a3b9a…` |
+
+### 6.1 Pruebas sobre la integración
+
+Ejecutadas en un *worktree* temporal del candidato de integración: Illustrator cerrado y el RC en el slot, así que se esperan los 4 fallos de aislamiento E1 conocidos.
+
+**Pendiente de registrar.**
+- Las tres baterías (`run-all`, `run-experimental` y `run-historico`) se lanzaron el 2026-11-20 sobre el candidato `integracion/candidato-pruebas`. Seguían en curso al cerrar la sesión.
+- Antes de publicar hay que **revisar su resultado o repetirlas** sobre la integración final.
+- Criterio de aceptación: los mismos resultados que en la línea base de dev.8.1, con solo los 4 fallos E1 conocidos.
+
+## 7. Estado final de repositorios y remotos
+
+| | Estado |
+|---|---|
+| `tdotp/-tesseract-illustrator-plugin` | Público, MIT. `main` = `c14540e` (**sin cambios**), `legacy/v0.9` = `c14540e` (nueva), `v0.9.0-beta` (sin cambios), Release v0.9.0-beta intacto |
+| `tdotp/tesseract-v3-audit` | **Privado**. `main` = `02c5ecf`, `audit/f2a2` = `e246cee`, etiquetas RC intactas. Archivo de respaldo; no se borró ni se vació |
+| Clon local | `origin` = `tesseract-v3-audit` (sin cambios); `oficial` = `-tesseract-illustrator-plugin` (nuevo). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` (sin publicar) |
+
+## 8. Para completar la consolidación (solo con autorización del titular)
+
+1. Aplicar la decisión de licencia del §5 en `main` de V3, en un commit propio y revisado.
+2. Regenerar el commit de integración con el mismo procedimiento del §4 y repetir las verificaciones del §6.
+3. Publicar sin `--force`:
+
+   ```bash
+   git push oficial <commit-de-integración>:refs/heads/main
+   ```
+
+   ```bash
+   git push oficial refs/tags/v3.0.0-rc.1 refs/tags/v3.0.1-rc.1
+   ```
+
+4. Verificar con `git ls-remote oficial` y con la API.
+5. Cambiar `origin` al repositorio oficial y actualizar `HANDOFF.md` y el handoff de continuidad.
+6. No crear GitHub Releases de V3 mientras los paquetes no estén firmados y autorizados.

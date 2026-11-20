@@ -1,6 +1,8 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **ESTADO MÁS RECIENTE (2026-11-20): RC `3.0.1-rc.1` instalado; repositorio publicado en `tdotp/tesseract-v3-audit` (público, rama predeterminada `main`); B3 no iniciado. Leer primero [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md), sección «Lee esto primero». Estado en §50.**
+> **ESTADO MÁS RECIENTE (2026-11-20, consolidación): repositorio oficial `tdotp/-tesseract-illustrator-plugin` (v0.9.0-beta, MIT). Integración de V3 preparada en local y DETENIDA antes del push por la licencia; `tesseract-v3-audit` PRIVADO como respaldo. RC `3.0.1-rc.1` instalado; B3 no iniciado. Ver §51 y [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).**
+>
+> **(anterior, 2026-11-20) RC `3.0.1-rc.1` instalado; repositorio publicado en `tdotp/tesseract-v3-audit` (público, rama predeterminada `main`); B3 no iniciado. Leer primero [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md), sección «Lee esto primero». Estado en §50.**
 >
 > **(anterior, 2026-11-19) `3.0.1-dev.8` (cartones texturizados con las texturas del usuario) implementada y validada EN BANCO; validación CEP real preparada y pendiente de autorización; RC instalado (§45, [`docs/fase2/DEV8_MATERIALES_INFORME.md`](docs/fase2/DEV8_MATERIALES_INFORME.md)).**
 >
@@ -645,3 +647,20 @@ Documento: [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT
   - **B3 NO iniciado.**
 - **Handoff definitivo:** [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md), con la sección «Lee esto primero».
 - **Sin cambios:** código funcional, pruebas, goldens, RC instalado (`main.js` `955a3b9a…`) y su rollback.
+
+## 51. Consolidación de repositorios (2026-11-20)
+
+Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).
+
+- **Repositorio oficial:** `tdotp/-tesseract-illustrator-plugin` (público, MIT).
+- **Respaldos:** completos y verificados de ambos repositorios y del clon local, en `~/Documents/Antigravity/Tesseract/respaldos-git/2026-11-20/`.
+- **Versión original: v0.9.0-beta** (etiqueta existente → `c14540e`; Release con ZIP; manifiesto `0.1.0`).
+  - El `main.js` del ZIP distribuido (`719942d1…`, = `reference/legacy-baseline/`) **no** coincide con el del commit (`ba741b03…`): añade arte a 4K y mipmaps.
+  - Se creó la rama `legacy/v0.9` → `c14540e` en el oficial; las descargas desde GitHub coinciden con `c14540e`. Nada se modificó retroactivamente.
+- **Integración preparada:** rama local `integracion/consolidacion-oficial`, un commit de dos padres (`c14540e` y `main` de V3).
+  - Árbol: V3, más `historico/tesseract-v0.9.0-beta/` (= árbol de `c14540e`).
+  - Sería un avance rápido del `main` oficial; sin reescritura.
+  - Funcionales idénticos a `1f83f82`; bundle reconstruido `955a3b9a…`.
+- **Licencias:** ninguna dependencia de terceros impide abrir V3; el obstáculo es su licencia propietaria. **El push al oficial se detuvo**, como indica el encargo, hasta que el titular decida.
+- **`tesseract-v3-audit` → PRIVADO** (verificado con la API); contenido intacto. `origin` sigue apuntando a él; el oficial está como remoto `oficial`.
+- **Sin cambios:** código funcional, motores, RC instalado (`6628de5b…`, `main.js` `955a3b9a…`). B3 no iniciado.
