@@ -673,5 +673,5 @@ Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPO
   - `package.json` (`SEE LICENSE IN LICENSE`);
   - `third_party/THIRD_PARTY_NOTICES.md` y README §5.
 - **Detalle y pendientes:** [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §5.1. Pendientes: autorización del push, titularidad, texturas, guarda de git, baterías completas y revisión legal recomendada.
-- **Baterías sobre el candidato:** interrumpidas tras unas 17 h colgadas en `a8.test.mjs` (equipo probablemente en reposo). Hay que repetirlas.
+- **Baterías:** repetidas sobre la integración `bccdb94` (con la licencia) y sin regresiones funcionales. Producto 231/231, experimental 520/521 (E1), navegador en verde. Solo fallan los E1 conocidos y la guarda de git (detalle en el §6.1 de la consolidación). La ejecución anterior se colgó unas 17 h por el reposo del equipo.
 - **Sin cambios:** código funcional, motores, RC instalado. B3 no iniciado.

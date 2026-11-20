@@ -178,7 +178,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 2. Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular; si TesserArt es una sociedad, su autorización.
 3. Confirmar los derechos sobre las cuatro texturas originales.
 4. Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs` (§6.1).
-5. Repetir las baterías completas sobre la integración final.
+5. ~~Repetir las baterías completas~~: hecho el 2026-11-20 sobre `bccdb94`, sin regresiones (§6.1).
 6. Recomendado: revisión por un abogado del país del titular.
 
 ## 6. Verificaciones previas a integrar en `main`
@@ -190,35 +190,34 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | 3 | Etiquetas RC | `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`; objetos de etiqueta `fd574bf` y `96cc26c` sin cambios |
 | 4 | Archivos funcionales de `3.0.1-rc.1` | Árboles idénticos a `1f83f82` en `src`, `ui`, `panel`, `experimental`, `tools`, `tests`, `reference`, `third_party`, `LICENSE`, `package.json` y `pnpm-lock.yaml`. El bundle reconstruido desde la integración da `main.js` `955a3b9a…`, el fingerprint validado |
 | 5 | Secretos y archivos sensibles | 0 patrones de secretos en todo el historial integrado; 0 archivos `.env`, `.p12`, `.pem`, `.key`, `.zip` o `.zxp`; `historico/` sin rutas personales |
-| 6 | Pruebas | Ver el §6.1 |
+| 6 | Pruebas | Sin regresiones funcionales (§6.1). Solo fallan los E1 conocidos y la guarda de git, que está pendiente de autorización |
 | 7 | RC instalado | Árbol del slot `6628de5b…` (`drwx------`), igual antes y después. `main.js` `955a3b9a…` |
 
 ### 6.1 Pruebas sobre la integración
 
-Ejecutadas en un *worktree* temporal del candidato de integración: Illustrator cerrado y el RC en el slot, así que se esperan los 4 fallos de aislamiento E1 conocidos.
+**Ejecución completa válida:**
+- **Cuándo:** 2026-11-20, de 18:20 a 18:47 UTC, con el reposo del equipo bloqueado (`caffeinate`).
+- **Dónde:** *worktree* temporal de la integración `bccdb94`, la que ya incluye la licencia PolyForm Shield.
+- **Condiciones:** Illustrator cerrado y el RC en el slot, así que se esperan los fallos de aislamiento E1 conocidos.
+- **Registro:** `.scratch/consolidacion/baterias-integracion-bccdb94.log` (local).
 
-**Resultado parcial.** Las baterías siguían en curso al cerrar la sesión del 2026-11-20.
+| Batería | Integración `bccdb94` | Línea base dev.8.1 (RC en el slot) | Diferencia |
+|---|---|---|---|
+| `run-all`, Node | 658 correctas, 4 fallidas y 2 omitidas, de 664 | 660, 3 E1 y 1 omitida | +1 fallo (guarda de git) y +1 omitida (entorno) |
+| `run-all`, navegador | 148/148 (8 suites) | todo en verde | igual |
+| `run-all`, producto | **231/231** | 231/231 | igual |
+| `run-experimental` | 520/521 (1 E1) | 520/521 (1 E1) | igual |
+| `run-historico`, Node | 658 correctas, 3 E1 y 2 omitidas, de 663 | 659, 3 E1 y 1 omitida | +1 omitida (entorno) |
+| `run-historico`, navegador | 148/148 | en verde | igual |
 
-| Bloque | Resultado |
-|---|---|
-| `run-all`, aislamiento y build | Ejecutados |
-| `run-all`, Node | 657 correctas y 5 fallidas (ver abajo) |
-| `run-all`, navegador | Primeros bloques en verde: 52/52 y 13/13 |
-| `run-all`, producto | Sin resultado al cerrar la sesión |
-| `run-experimental`, `run-historico` | Sin resultado al cerrar la sesión |
+**Las diferencias, explicadas:**
+- **Fallo de más: la guarda de git** de `tests/node/isolation.test.mjs`. Exige un único nombre de autor y ningún remoto. Ya falla en `main` desde el 2026-11-19, por los remotos, y la integración añade el nombre `Tatto_Posada`. Es una guarda de gobierno, no una regresión funcional; actualizarla requiere autorización (§5.1, punto 4).
+- **Omitida de más:** «KI-02 en el GLB real de evidencia» (`tests/node/glb-inspector.test.mjs`). Lee un GLB de `../TESSERACT_MEJORA`, fuera del repositorio, al que el *worktree* temporal no llega. En el clon principal pasa (4/4). Es entorno, no una regresión.
+- **Fallos E1** (instalador dry-run, residuos, `verify-isolation.sh` y aislamiento experimental): los conocidos con el RC en el slot.
 
-**Fallos de Node:**
-- **3 E1 conocidos** (RC en el slot): dry-run del instalador, residuos del instalador y `verify-isolation.sh`.
-- **«el bundle usa solo APIs web… (inventario informativo)»**: intermitente. Pasa al repetirlo aislado.
-- **«git: la historia local tiene un único autor y ningún trailer de coautoría»** (`tests/node/isolation.test.mjs`). Es una **guarda de gobierno, no una regresión funcional**:
-  - en `main` ya falla desde el 2026-11-19, porque exige «no debe haber remotos» y ahora existen `origin` y `oficial`;
-  - en la integración, además, la historia del oficial añade el nombre de autor `Tatto_Posada` (cuenta de GitHub del propio usuario).
+**Conclusión:** sin regresiones funcionales.
 
-  Actualizar esa prueba al nuevo modelo (remotos autorizados y autor único por persona) es un cambio de pruebas que **requiere autorización** y se decide junto con la licencia.
-
-**Interrupción:** la ejecución se quedó colgada en `tests/browser/a8.test.mjs` durante unas 17 horas, sin Chrome activo; lo probable es que el equipo entrara en reposo. Se detuvo el 2026-11-20 a las 18:19 UTC. El registro está en `.scratch/consolidacion/baterias-candidato-bd6c300-interrumpidas.log`.
-
-**Antes de publicar:** repetir las tres baterías sobre la integración final, con el equipo sin reposo. Criterio de aceptación: los mismos resultados que en dev.8.1, con solo los fallos E1 conocidos y la guarda de git ya actualizada o aceptada expresamente.
+**Ejecución anterior, interrumpida:** sobre el candidato `bd6c300` (sin la licencia nueva), quedó colgada unas 17 horas en `tests/browser/a8.test.mjs`, sin Chrome activo; lo probable es que el equipo entrara en reposo. Se detuvo a las 18:19 UTC. Registro: `.scratch/consolidacion/baterias-candidato-bd6c300-interrumpidas.log`.
 
 ## 7. Estado final de repositorios y remotos
 
