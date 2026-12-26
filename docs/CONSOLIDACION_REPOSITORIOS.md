@@ -17,7 +17,7 @@
 | Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
 | Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
 | `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
-| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El 2026-12-26 el titular pidió una última revisión antes de publicar. Ese día decidió también sobre texturas, troquel, documentación y etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). Solo falta su autorización del push |
+| Publicar la integración en `main` del repositorio oficial | **Autorizada por el titular el 2026-12-26 y DETENIDA antes del push** por una condición suya: el troquel «Caja Botánica», cuya procedencia no está establecida, está en el historial de V3. Ver §5.2 |
 | `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
 
 ## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
@@ -136,7 +136,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | three.js r132 (`three.min.js`) | Three.js Authors | MIT (cabecera presente) | No |
 | `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera. Idéntico byte a byte al oficial de r132 (`d4f83a29…`) | No. El texto MIT se añadió en `third_party/licenses/three-r132-MIT.txt` el 2026-12-26 |
 | esbuild 0.28.2 | Evan Wallace | MIT; solo herramienta de build, no se distribuye | No |
-| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | No. El titular declaró el 2026-12-26 que partió de fotos suyas; se procesaron con ChatGPT ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.1) |
+| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario (huellas en `tools/materiales/manifiesto.json`) | MIT, hasta donde alcancen los derechos del titular | No. Generadas con ChatGPT y editadas en Photoshop ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.1) |
 | `linkedin_logo.svg` | Marca de LinkedIn | Marca registrada, no es una licencia de código | No; uso de enlace al perfil, según las normas de marca de LinkedIn |
 | Documentación y evidencias | Usuario | Propietaria (bajo `LICENSE`) | Decidir si van con la misma licencia o con CC BY 4.0 |
 | Código de Adobe | — | — | No se incluye `CSInterface.js`; el panel usa `window.__adobe_cep__` |
@@ -155,7 +155,9 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 5. Decidir la licencia de la documentación y de las evidencias.
 6. Añadir el aviso MIT de three.js a `OrbitControls.js`, o retirarlo (KI-16: está cargado y sin uso). Retirarlo es un cambio de código y necesita su propia autorización.
 
-### 5.1 Decisión de licencia (2026-11-20)
+### 5.1 Decisión de licencia (2026-11-20) — SUSTITUIDA por el §5.2
+
+> **PolyForm Shield ya no es la licencia de V3.** Nunca se publicó. Esta sección se conserva como registro.
 
 **Decisión del usuario:** *«lo que quieres prohibir es vender o revender el plugin en sí… PolyForm Shield»*. La intención: que la gente pueda descargarlo, usarlo, también en trabajos pagados, y modificarlo, pero que nadie lo venda ni comercialice.
 
@@ -173,13 +175,27 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 - v0.9.0-beta sigue siendo MIT y eso es irrevocable para quien ya la tiene.
 - El paquete CEP no incluye hoy el archivo de licencia. Al distribuir V3 habría que incluirlo, lo que es un cambio de build y requiere autorización.
 
-**Pendiente antes de publicar:**
-1. **Autorización expresa del push al repositorio oficial: pendiente.** Se concedió y **se retiró** el mismo 2026-12-26, antes de publicar nada, para hacer una última revisión.
-2. ~~Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular~~: **confirmado por el usuario el 2026-12-26** («Sí, soy yo»).
-3. ~~Derechos~~: **declarados y decididos por el titular el 2026-12-26**. Texturas a partir de fotos suyas, troquel diseñado por él, documentación bajo la misma licencia, marca reservada y declaración para las etiquetas RC. Ver [`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.
-4. ~~Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs`~~: **autorizada y aplicada el 2026-12-26** (§6.1).
-5. ~~Repetir las baterías completas~~: hecho el 2026-11-20 sobre `bccdb94`, sin regresiones (§6.1).
-6. Recomendado: revisión por un abogado del país del titular.
+### 5.2 Decisión definitiva y bloqueo del push (2026-12-26)
+
+**Decidido por el titular:**
+- **Licencia MIT** para el código propio y la documentación de V3, igual que v0.9.0-beta. La concesión cubre también los commits y etiquetas anteriores, sin modificarlos ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §4).
+- **Texturas:** generadas con ChatGPT y editadas en Photoshop. Autoriza su distribución.
+- **Publicación** como pre-release, con una etiqueta nueva, `v3.0.1-rc.2`, para distinguirla de las versiones históricas.
+- **«Caja Botánica»:** si no se puede establecer su procedencia, se excluye de la distribución pública, sin reescribir el historial.
+
+**El bloqueo.** Las condiciones no se pueden cumplir a la vez:
+
+| Condición | Consecuencia |
+|---|---|
+| Excluir de la distribución pública la «Caja Botánica» | No puede estar en ningún commit que se suba |
+| Publicar los commits y las etiquetas de V3 sin modificarlos | La contienen 184 de los 188 commits que tenía V3 al comprobarlo, desde el quinto (`25401c3`), y las etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1` |
+| No reescribir el historial | No se puede retirar de esos commits |
+
+Quitarla solo del último commit no la retira del historial.
+
+**Se comprobó:** no se encontró un archivo original que acredite la autoría, ni la herramienta que lo generó, ni sus condiciones de uso. El plugin instalable no contiene el troquel.
+
+**Antecedente:** `tesseract-v3-audit`, con este mismo material, fue público del 2026-10-28 al 2026-11-20.
 
 ## 6. Verificaciones previas a integrar en `main`
 
@@ -265,7 +281,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 
 ## 8. Para completar la consolidación (solo con autorización del titular)
 
-1. ~~Aplicar la decisión de licencia~~: hecho en local (§5.1). Falta resolver los pendientes del §5.1.
+1. ~~Aplicar la decisión de licencia~~: MIT, hecho en local. **Falta que el titular resuelva el bloqueo del §5.2.** Los pasos siguientes suponen que se publica el historial de V3.
 2. Regenerar el commit de integración con el mismo procedimiento del §4 y repetir las verificaciones del §6.
 3. Publicar sin `--force`:
 
@@ -279,4 +295,4 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 
 4. Verificar con `git ls-remote oficial` y con la API.
 5. Cambiar `origin` al repositorio oficial y actualizar `HANDOFF.md` y el handoff de continuidad.
-6. No crear GitHub Releases de V3 mientras los paquetes no estén firmados y autorizados.
+6. Crear la etiqueta `v3.0.1-rc.2` y su GitHub Release como **pre-release**, con [`release/NOTAS_v3.0.1-rc.2.md`](release/NOTAS_v3.0.1-rc.2.md) y sin adjuntar un instalador.

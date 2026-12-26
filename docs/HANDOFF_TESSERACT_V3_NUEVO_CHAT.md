@@ -61,7 +61,7 @@ Plugin CEP de Adobe Illustrator para packaging:
 
 | Elemento | Estado |
 |---|---|
-| **Repositorio oficial de Tesseract** | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), público, MIT. Contiene v0.9.0-beta: `main` = `c14540e`, rama `legacy/v0.9`, etiqueta `v0.9.0-beta` y su Release con ZIP. **V3 todavía no está publicado ahí:** la integración está preparada en local. La licencia de V3 ya está decidida y aplicada en local (**PolyForm Shield 1.0.0**); el push espera la autorización y los pendientes de [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5.1 |
+| **Repositorio oficial de Tesseract** | [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), público, MIT. Contiene v0.9.0-beta: `main` = `c14540e`, rama `legacy/v0.9`, etiqueta `v0.9.0-beta` y su Release con ZIP. **V3 todavía no está publicado ahí:** la integración está preparada en local. La licencia de V3 es **MIT** (aplicada en local); el push está detenido por el troquel «Caja Botánica», ver [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5.2 |
 | Repositorio local | `Tesseract v3/`, rama `main`, árbol limpio. Por delante de `origin/main` con la documentación de la consolidación (sin publicar). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` |
 | Respaldo de V3 | [`tdotp/tesseract-v3-audit`](https://github.com/tdotp/tesseract-v3-audit), **privado** desde el 2026-11-20 (fue público del 2026-10-28 al 2026-11-20). Rama predeterminada `main` = `02c5ecf`. Es un archivo: no se desarrolla ahí |
 | `audit/f2a2` remoto | `e246cee` (2026-11-01). Rama histórica de las auditorías, antecesora de `main`; **no se toca** |
@@ -229,12 +229,12 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
   - usar `--force`, `--mirror`, `reset --hard`, `--allow-unrelated-histories` o reescribir el historial;
   - borrar o mover `audit/f2a2` o `legacy/v0.9`, o modificar las etiquetas (`v0.9.0-beta`, `v3.*`);
   - cambiar la visibilidad de cualquiera de los dos repositorios, o borrar alguno;
-  - publicar V3 en el repositorio oficial sin autorización expresa del push, o cambiar `LICENSE` (PolyForm Shield 1.0.0, decidida el 2026-11-20);
+  - publicar V3 en el repositorio oficial sin autorización expresa del push, o cambiar `LICENSE` (MIT, decisión definitiva del 2026-12-26);
   - cambiar `origin` al repositorio oficial antes de completar la consolidación;
   - hacer push a `tesseract-v3-audit`, que ahora es un archivo.
 - **Commits:** añadir trailers de coautoría de IA.
 
-**Pendiente (2026-12-26):** la autorización del push al repositorio oficial. Los derechos y las etiquetas RC ya los decidió el titular ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). El push se autorizó y se retiró ese mismo día, sin publicar nada. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
+**Pendiente (2026-12-26):** el titular autorizó publicar V3 bajo MIT, pero pidió excluir la «Caja Botánica» si no se establece su procedencia, sin reescribir el historial. Está en casi todo el historial de V3, así que el push está detenido hasta que decida ([`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §5.2). El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
 
 ## 12. Cómo trabajar en un chat nuevo
 
@@ -242,4 +242,4 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
 2. Resumir al usuario qué está disponible de verdad y qué es solo una propuesta.
 3. Pedir la autorización que haga falta y hacer **solo** el alcance pedido. Este handoff no es un permiso permanente.
 4. Mantener pruebas, goldens, histórico, evidencias anonimizadas y procedimientos de rollback.
-5. Al cerrar una intervención: documentarla en `HANDOFF.md` (§52 en adelante) y en el registro de versiones si corresponde. Commit sin trailers. Push solo si el usuario lo autoriza.
+5. Al cerrar una intervención: documentarla en `HANDOFF.md` (§55 en adelante) y en el registro de versiones si corresponde. Commit sin trailers. Push solo si el usuario lo autoriza.

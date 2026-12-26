@@ -26,7 +26,7 @@ El panel incluye dos motores y **arranca siempre con el original** (*legacy*). E
 | | Original (predeterminado) | Nuevo (experimental, opcional) |
 |---|---|---|
 | Ventanas y perforaciones | No se recortan; un panel con la ventana centrada puede desaparecer (KI-05, KI-06) | Se recortan |
-| Caja Botánica real a escala 1:1 | **11 de 13 paneles, sin aviso** (KI-04, KI-22) | 13 paneles |
+| Troquel de referencia de 13 paneles, a escala 1:1 | **11 de 13 paneles, sin aviso** (KI-04, KI-22) | 13 paneles |
 | Curvas | Se aproximan con rectas entre anclas (KI-07) | Igual |
 | Estado | Referencia funcional | Validado en banco y en Illustrator con pocos troqueles reales; **no promovido** |
 
@@ -45,7 +45,7 @@ El panel incluye dos motores y **arranca siempre con el original** (*legacy*). E
 | Corrugated | A | 4,8 mm | Kraft | Kraft | Flauta |
 
 - Los nueve materiales combinan **cuatro imágenes**: cartón blanco cálido, gris reciclado, kraft y sección de corrugado (`ui/materiales/`).
-- Son fotos del autor, procesadas con IA y editadas después. Ver [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
+- Se generaron con ChatGPT (GPT Image) y se editaron en Photoshop. Ver [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
 - En los corrugados se elige la dirección del canal, horizontal o vertical.
 
 ### Requisitos
@@ -62,15 +62,11 @@ Illustrator sigue siendo el **único editor vectorial**: Tesseract no modifica e
 
 ## 2. Galería (capturas reales del panel en Illustrator)
 
-| Corrugado B a +60° (`3.0.1-rc.1`) | Paperboard 425 a +60° (`3.0.1-rc.1`) |
+| Corrugado B a +60° | Paperboard 425 a +60° |
 |---|---|
-| ![Corrugado B plegado a 60 grados](docs/release/evidencia/rc-3.0.1/cep/capturas/N0-A-corrugatedB-60.png) | ![Paperboard 425 plegado a 60 grados](docs/release/evidencia/rc-3.0.1/cep/capturas/N0-A-paperboard425-60.png) |
+| ![Corrugado B plegado a 60 grados](docs/fase2/evidencia/dev8-cep/capturas/panel/N0-B-corrugatedB-60.png) | ![Paperboard 425 plegado a 60 grados](docs/fase2/evidencia/dev8-cep/capturas/panel/N0-B-paperboard425-60.png) |
 
-El troquel de las capturas es la Caja Botánica con el motor predeterminado. Por eso el panel indica 11 paneles y no 13.
-
-| Interfaz con etiquetas (dev.6) | Inspector de Artwork (dev.5) |
-|---|---|
-| ![Panel con etiquetas de paneles y pliegues](docs/ui/evidencia/dev6-cep/capturas/dev6-601x701-601x701-etiquetas.png) | ![Inspector de artwork](docs/ui/evidencia/a2-dev5-cep/capturas/visor-inspector-artwork.png) |
+El troquel de las capturas es una caja sintética de prueba, creada por el propio proyecto: dos paneles, un pliegue y arte de color en cada cara. Son de la validación de `3.0.1-dev.8`.
 
 Más evidencias de validación en `docs/release/evidencia/`, `docs/fase2/evidencia/` y `docs/ui/evidencia/`.
 
@@ -138,19 +134,14 @@ Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.m
 
 | Parte | Licencia |
 |---|---|
-| **Tesseract V3** (este repositorio, salvo lo indicado abajo) | **[PolyForm Shield 1.0.0](LICENSE)**. Required Notice: Copyright 2026 Gerardo Calambas - Tatto / TesserArt |
-| **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada. Esa versión sigue siendo MIT para siempre |
-| Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1` | También **PolyForm Shield 1.0.0**, por [declaración del titular](docs/LICENCIAS_Y_DERECHOS.md#5-declaración-del-titular-sobre-las-etiquetas-rc). Su árbol conserva el `LICENSE` propietario de su fecha, que no se reescribe |
+| **Tesseract V3** (código propio y documentación) | **[MIT](LICENSE)** © 2026 Gerardo Calambas - Tatto / TesserArt |
+| **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada |
+| Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`, y commits anteriores de V3 | **MIT**, por [declaración del titular](docs/LICENCIAS_Y_DERECHOS.md#4-declaración-del-titular-concesión-mit-sobre-v3). Sus archivos `LICENSE` originales no se reescriben |
+| Texturas de `ui/materiales/` | **MIT**, hasta donde alcancen los derechos del titular: son imágenes generadas con IA y editadas |
+| Troquel «Caja Botánica» (pruebas y evidencias) | **Excluido de la licencia:** su procedencia no está establecida. No lo reutilices |
 | Terceros | three.js r132 y OrbitControls (MIT); esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
 
-El nombre y el logotipo de Tesseract están reservados: la licencia no los cede. Cómo conviven las licencias y de dónde procede cada parte: [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
-
-**Qué significa PolyForm Shield, en resumen.** No es asesoría legal; el texto que vale es [`LICENSE`](LICENSE), en inglés.
-- **Puedes:** descargarlo, usarlo gratis para cualquier fin, también en trabajos profesionales y para clientes; modificarlo; y compartirlo.
-- **No puedes:** ofrecer un producto que **compita** con Tesseract. Eso incluye venderlo o revenderlo, y también publicar una versión modificada, de pago **o gratuita**, presentada como sustituto de Tesseract.
-- **Al compartir** cualquier copia, incluye el texto de la licencia (o su URL) y la línea `Required Notice`.
-
-Es una licencia de **código disponible** (*source-available*), no «open source» en el sentido de la OSI, porque restringe la competencia comercial.
+MIT no cede el nombre ni el logotipo de Tesseract. Alcance y procedencia de cada parte: [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
 
 ## 6. Documentación
 
@@ -160,6 +151,7 @@ Es una licencia de **código disponible** (*source-available*), no «open source
 | [`HANDOFF.md`](HANDOFF.md) | Bitácora técnica completa y límites de modificación |
 | [`docs/PLAN_MAESTRO_V3.md`](docs/PLAN_MAESTRO_V3.md) | Plan rector de V3 |
 | [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) | Versiones, fingerprints y etiquetas |
+| [`docs/release/NOTAS_v3.0.1-rc.2.md`](docs/release/NOTAS_v3.0.1-rc.2.md) | Notas de la próxima versión e instalación desde el código |
 | [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y decisión de licencia |
 | [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md) | Licencia de cada parte, procedencia y derechos |
 | [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md) | B3 / Tesseract Studio: **propuesta, no iniciada** |

@@ -2,8 +2,8 @@
   "name": "tesseract-v3",
   "version": "0.0.0",
   "private": true,
-  "description": "Tesseract V3 — herramientas de build y pruebas (licencia PolyForm Shield 1.0.0; ver LICENSE)",
-  "license": "SEE LICENSE IN LICENSE",
+  "description": "Tesseract V3 — herramientas de build y pruebas (licencia MIT; ver LICENSE)",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
