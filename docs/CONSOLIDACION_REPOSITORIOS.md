@@ -17,7 +17,7 @@
 | Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
 | Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
 | `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
-| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El 2026-12-26 el titular pidió una última revisión antes de publicar. Quedan pendientes los derechos de texturas, troquel y documentación, y qué hacer con las etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)) |
+| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El 2026-12-26 el titular pidió una última revisión antes de publicar. Ese día decidió también sobre texturas, troquel, documentación y etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). Solo falta su autorización del push |
 | `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
 
 ## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
@@ -136,7 +136,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | three.js r132 (`three.min.js`) | Three.js Authors | MIT (cabecera presente) | No |
 | `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera. Idéntico byte a byte al oficial de r132 (`d4f83a29…`) | No. El texto MIT se añadió en `third_party/licenses/three-r132-MIT.txt` el 2026-12-26 |
 | esbuild 0.28.2 | Evan Wallace | MIT; solo herramienta de build, no se distribuye | No |
-| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | **Pendiente.** El usuario dijo el 2026-12-26 que son suyas; ese mismo día se comprobó que proceden de imágenes generadas con ChatGPT ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.1) |
+| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | No. El titular declaró el 2026-12-26 que partió de fotos suyas; se procesaron con ChatGPT ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.1) |
 | `linkedin_logo.svg` | Marca de LinkedIn | Marca registrada, no es una licencia de código | No; uso de enlace al perfil, según las normas de marca de LinkedIn |
 | Documentación y evidencias | Usuario | Propietaria (bajo `LICENSE`) | Decidir si van con la misma licencia o con CC BY 4.0 |
 | Código de Adobe | — | — | No se incluye `CSInterface.js`; el panel usa `window.__adobe_cep__` |
@@ -176,7 +176,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 **Pendiente antes de publicar:**
 1. **Autorización expresa del push al repositorio oficial: pendiente.** Se concedió y **se retiró** el mismo 2026-12-26, antes de publicar nada, para hacer una última revisión.
 2. ~~Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular~~: **confirmado por el usuario el 2026-12-26** («Sí, soy yo»).
-3. **Derechos: pendiente.** Texturas (el usuario dijo que son suyas, pero los archivos de origen indican que se generaron con IA), troquel «Caja Botánica», documentación y logotipo. Ver [`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.
+3. ~~Derechos~~: **declarados y decididos por el titular el 2026-12-26**. Texturas a partir de fotos suyas, troquel diseñado por él, documentación bajo la misma licencia, marca reservada y declaración para las etiquetas RC. Ver [`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.
 4. ~~Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs`~~: **autorizada y aplicada el 2026-12-26** (§6.1).
 5. ~~Repetir las baterías completas~~: hecho el 2026-11-20 sobre `bccdb94`, sin regresiones (§6.1).
 6. Recomendado: revisión por un abogado del país del titular.

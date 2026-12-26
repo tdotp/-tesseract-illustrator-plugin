@@ -234,7 +234,7 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
   - hacer push a `tesseract-v3-audit`, que ahora es un archivo.
 - **Commits:** añadir trailers de coautoría de IA.
 
-**Pendiente (2026-12-26):** la autorización del push al repositorio oficial, los derechos sobre texturas, troquel y documentación, y qué hacer con las etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). El push se autorizó y se retiró ese mismo día, sin publicar nada. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
+**Pendiente (2026-12-26):** la autorización del push al repositorio oficial. Los derechos y las etiquetas RC ya los decidió el titular ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). El push se autorizó y se retiró ese mismo día, sin publicar nada. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
 
 ## 12. Cómo trabajar en un chat nuevo
 
