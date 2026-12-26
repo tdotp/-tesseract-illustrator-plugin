@@ -41,7 +41,7 @@ Con MIT, V3 y v0.9.0-beta tienen la misma licencia, así que desaparece la incom
 ### 3.2 Troquel «Caja Botánica»
 
 - **Procedencia: no establecida.** No se afirma quién es su autor.
-- **Lo que se sabe:** el dibujo más antiguo localizado es un archivo de Illustrator del 2026-03-16. Sus trazos llevan nombres como `page-fold-slit-lock-south-fold` y `page-fold-anonymous-path-11`, propios de un archivo exportado por una herramienta. No se ha identificado cuál, ni sus condiciones de uso.
+- **Lo que se sabe:** el titular ya lo tenía en un archivo de trabajo de Illustrator del 2023-12-29, el más antiguo localizado. Eso acredita su uso, no su autoría: ya entonces los trazos llevaban nombres como `page-fold-slit-lock-south-fold` y `page-fold-anonymous-path-11`, propios de un archivo exportado por una herramienta. No se ha identificado cuál, ni sus condiciones de uso.
 - **Decisión del titular:** no se usa como recurso promocional ni como ejemplo de distribución, y queda excluido de la distribución pública mientras no se confirme su procedencia.
 - **Dónde está:** en pruebas, goldens, evidencias y capturas, y en la historia de V3 desde el commit `25401c3`, incluidas las dos etiquetas RC. **El plugin instalable no lo contiene.**
 
