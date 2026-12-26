@@ -15,8 +15,13 @@ test('PIN: ningún archivo de panel/ ha cambiado desde el punto de control 1 (A2
   const files = execFileSync('find', [ROOT + '/panel', '-type', 'f', '!', '-name', '.DS_Store'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((p) => p.replace(ROOT + '/panel/', '')).sort();
   assert.deepEqual(files, Object.keys(pins.files).sort(), 'archivos de más o de menos en panel/');
 });
-test('git: la historia local tiene un único autor y ningún trailer de coautoría', () => {
-  const authors = execFileSync('git', ['-C', ROOT, 'log', '--format=%an'], { encoding: 'utf8' }).split('\n').filter(Boolean); assert.equal(new Set(authors).size, 1);
+// Actualizada con autorización del usuario (2026-12-26): el repositorio unificado reúne sus dos nombres de autor y tiene remotos.
+const AUTORES = ['Gerardo Calambas posada', 'Tatto_Posada'];   // mismo titular: V3 y v0.9.0-beta
+const REMOTOS = /^(?:https:\/\/github\.com\/|git@github\.com:)tdotp\/(?:-tesseract-illustrator-plugin|tesseract-v3-audit)(?:\.git)?$/;
+test('git: solo los autores del titular, ningún trailer de coautoría y solo los remotos de Tesseract', () => {
+  const authors = [...new Set(execFileSync('git', ['-C', ROOT, 'log', '--format=%an'], { encoding: 'utf8' }).split('\n').filter(Boolean))];
+  assert.ok(authors.length > 0); assert.deepEqual(authors.filter((a) => !AUTORES.includes(a)), [], 'autor no reconocido');
   const bodies = execFileSync('git', ['-C', ROOT, 'log', '--format=%B'], { encoding: 'utf8' }); assert.doesNotMatch(bodies, /Co-Authored-By|Generated with/i);
-  assert.equal(execFileSync('git', ['-C', ROOT, 'remote'], { encoding: 'utf8' }).trim(), '', 'no debe haber remotos');
+  const urls = execFileSync('git', ['-C', ROOT, 'remote', '-v'], { encoding: 'utf8' }).split('\n').filter(Boolean).map((l) => l.split('\t')[1].replace(/ \((?:fetch|push)\).*$/, ''));
+  assert.deepEqual(urls.filter((u) => !REMOTOS.test(u)), [], 'remoto no reconocido');
 });

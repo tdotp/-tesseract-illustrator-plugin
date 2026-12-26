@@ -91,6 +91,7 @@ Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.m
 |---|---|
 | **Tesseract V3** (este repositorio, salvo lo indicado abajo) | **[PolyForm Shield 1.0.0](LICENSE)**. Required Notice: Copyright 2026 Gerardo Calambas - Tatto / TesserArt |
 | **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada. Esa versión sigue siendo MIT para siempre |
+| Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1` | Anteriores al cambio de licencia: su árbol conserva el `LICENSE` propietario de su fecha, que no se reescribe |
 | Terceros | three.js r132 y OrbitControls (MIT); esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
 
 **Qué significa PolyForm Shield, en resumen.** No es asesoría legal; el texto que vale es [`LICENSE`](LICENSE), en inglés.

@@ -136,7 +136,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | three.js r132 (`three.min.js`) | Three.js Authors | MIT (cabecera presente) | No |
 | `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera | No (conviene añadir el aviso) |
 | esbuild 0.28.2 | Evan Wallace | MIT; solo herramienta de build, no se distribuye | No |
-| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | Sin licencia declarada | **Confirmar origen y derechos** antes de publicarlas con licencia abierta |
+| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | No: el usuario confirmó el 2026-12-26 que son suyas (§5.1) |
 | `linkedin_logo.svg` | Marca de LinkedIn | Marca registrada, no es una licencia de código | No; uso de enlace al perfil, según las normas de marca de LinkedIn |
 | Documentación y evidencias | Usuario | Propietaria (bajo `LICENSE`) | Decidir si van con la misma licencia o con CC BY 4.0 |
 | Código de Adobe | — | — | No se incluye `CSInterface.js`; el panel usa `window.__adobe_cep__` |
@@ -174,10 +174,10 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 - El paquete CEP no incluye hoy el archivo de licencia. Al distribuir V3 habría que incluirlo, lo que es un cambio de build y requiere autorización.
 
 **Pendiente antes de publicar:**
-1. Autorización expresa del push al repositorio oficial.
-2. Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular; si TesserArt es una sociedad, su autorización.
-3. Confirmar los derechos sobre las cuatro texturas originales.
-4. Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs` (§6.1).
+1. ~~Autorización expresa del push al repositorio oficial~~: **concedida el 2026-12-26** (`main` sin forzar, etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`, y `origin` al oficial; sin Releases ni binarios).
+2. ~~Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular~~: **confirmado por el usuario el 2026-12-26** («Sí, soy yo»).
+3. ~~Confirmar los derechos sobre las cuatro texturas originales~~: **el usuario confirmó el 2026-12-26 que son suyas** y que puede publicarlas con esta licencia.
+4. ~~Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs`~~: **autorizada y aplicada el 2026-12-26** (§6.1).
 5. ~~Repetir las baterías completas~~: hecho el 2026-11-20 sobre `bccdb94`, sin regresiones (§6.1).
 6. Recomendado: revisión por un abogado del país del titular.
 
@@ -212,6 +212,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 
 **Las diferencias, explicadas:**
 - **Fallo de más: la guarda de git** de `tests/node/isolation.test.mjs`. Exige un único nombre de autor y ningún remoto. Ya falla en `main` desde el 2026-11-19, por los remotos, y la integración añade el nombre `Tatto_Posada`. Es una guarda de gobierno, no una regresión funcional; actualizarla requiere autorización (§5.1, punto 4).
+  - **Actualizada el 2026-12-26, con autorización.** Acepta solo los nombres «Gerardo Calambas posada» y «Tatto_Posada», y solo los dos repositorios de `tdotp` como remotos. Sigue prohibiendo los trailers de coautoría.
 - **Omitida de más:** «KI-02 en el GLB real de evidencia» (`tests/node/glb-inspector.test.mjs`). Lee un GLB de `../TESSERACT_MEJORA`, fuera del repositorio, al que el *worktree* temporal no llega. En el clon principal pasa (4/4). Es entorno, no una regresión.
 - **Fallos E1** (instalador dry-run, residuos, `verify-isolation.sh` y aislamiento experimental): los conocidos con el RC en el slot.
 
