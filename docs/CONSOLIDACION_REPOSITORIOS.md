@@ -17,8 +17,8 @@
 | Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
 | Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
 | `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
-| Publicar la integración en `main` del repositorio oficial | **Autorizada por el titular el 2026-12-26 y DETENIDA antes del push** por una condición suya: el troquel «Caja Botánica», cuya procedencia no está establecida, está en el historial de V3. Ver §5.2 |
-| `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
+| Publicar la integración en `main` del repositorio oficial | **Hecho el 2026-12-26**, por fast-forward y sin `--force`, con las etiquetas `v3.0.0-rc.1`, `v3.0.1-rc.1` y `v3.0.1-rc.2` ([pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2)). Ver §9 |
+| `origin` → repositorio oficial | **Hecho el 2026-12-26.** El respaldo privado queda como remoto `auditoria` |
 
 ## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
 
@@ -175,25 +175,13 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 - v0.9.0-beta sigue siendo MIT y eso es irrevocable para quien ya la tiene.
 - El paquete CEP no incluye hoy el archivo de licencia. Al distribuir V3 habría que incluirlo, lo que es un cambio de build y requiere autorización.
 
-### 5.2 Decisión definitiva y bloqueo del push (2026-12-26)
+### 5.2 Decisión definitiva (2026-12-26)
 
 **Decidido por el titular:**
 - **Licencia MIT** para el código propio y la documentación de V3, igual que v0.9.0-beta. La concesión cubre también los commits y etiquetas anteriores, sin modificarlos ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §4).
 - **Texturas:** generadas con ChatGPT y editadas en Photoshop. Autoriza su distribución.
-- **Publicación** como pre-release, con una etiqueta nueva, `v3.0.1-rc.2`, para distinguirla de las versiones históricas.
-- **«Caja Botánica»:** si no se puede establecer su procedencia, se excluye de la distribución pública, sin reescribir el historial.
-
-**El bloqueo.** Las condiciones no se pueden cumplir a la vez:
-
-| Condición | Consecuencia |
-|---|---|
-| Excluir de la distribución pública la «Caja Botánica» | No puede estar en ningún commit que se suba |
-| Publicar los commits y las etiquetas de V3 sin modificarlos | La contienen 184 de los 188 commits que tenía V3 al comprobarlo, desde el quinto (`25401c3`), y las etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1` |
-| No reescribir el historial | No se puede retirar de esos commits |
-
-Quitarla solo del último commit no la retira del historial.
-
-**Se comprobó:** no se encontró un archivo original que acredite la autoría, ni la herramienta que lo generó, ni sus condiciones de uso. El plugin instalable no contiene el troquel.
+- **Publicación** del historial completo de V3, y una pre-release con una etiqueta nueva, `v3.0.1-rc.2`, para distinguirla de las versiones históricas.
+- **«Caja Botánica»:** el push se detuvo ese día porque el troquel está en casi todo el historial de V3 y su autoría no constaba. El titular la confirmó expresamente y autorizó incluirlo ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.2).
 
 **Antecedente:** `tesseract-v3-audit`, con este mismo material, fue público del 2026-10-28 al 2026-11-20.
 
@@ -279,9 +267,11 @@ Quitarla solo del último commit no la retira del historial.
 | `tdotp/tesseract-v3-audit` | **Privado**. `main` = `02c5ecf`, `audit/f2a2` = `e246cee`, etiquetas RC intactas. Archivo de respaldo; no se borró ni se vació |
 | Clon local | `origin` = `tesseract-v3-audit` (sin cambios); `oficial` = `-tesseract-illustrator-plugin` (nuevo). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` (sin publicar) |
 
-## 8. Para completar la consolidación (solo con autorización del titular)
+## 8. Para completar la consolidación
 
-1. ~~Aplicar la decisión de licencia~~: MIT, hecho en local. **Falta que el titular resuelva el bloqueo del §5.2.** Los pasos siguientes suponen que se publica el historial de V3.
+**Completado el 2026-12-26** (§9). Se conserva el procedimiento.
+
+1. ~~Aplicar la decisión de licencia~~: MIT, hecho en local. El bloqueo del §5.2 quedó resuelto.
 2. Regenerar el commit de integración con el mismo procedimiento del §4 y repetir las verificaciones del §6.
 3. Publicar sin `--force`:
 
@@ -296,3 +286,12 @@ Quitarla solo del último commit no la retira del historial.
 4. Verificar con `git ls-remote oficial` y con la API.
 5. Cambiar `origin` al repositorio oficial y actualizar `HANDOFF.md` y el handoff de continuidad.
 6. Crear la etiqueta `v3.0.1-rc.2` y su GitHub Release como **pre-release**, con [`release/NOTAS_v3.0.1-rc.2.md`](release/NOTAS_v3.0.1-rc.2.md) y sin adjuntar un instalador.
+
+## 9. Publicación (2026-12-26)
+
+- **Repositorio:** <https://github.com/tdotp/-tesseract-illustrator-plugin>
+- **`main`:** avanzó por fast-forward desde `c14540e` hasta el commit de integración, sin `--force`. Es el commit que señala la etiqueta `v3.0.1-rc.2`.
+- **Etiquetas históricas:** `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`, con sus objetos originales (`fd574bf` y `96cc26c`).
+- **Versión nueva:** `v3.0.1-rc.2`, pre-release sin instalador ni binarios adjuntos.
+- **v0.9.0-beta:** etiqueta, rama `legacy/v0.9` y Release sin cambios.
+- **Remotos locales:** `origin` = oficial; `auditoria` = `tesseract-v3-audit`, privado e intacto.

@@ -10,7 +10,7 @@
 | Tesseract V3, código propio y documentación | Raíz del repositorio | **MIT** ([`../LICENSE`](../LICENSE)) | © 2026 Gerardo Calambas - Tatto / TesserArt |
 | Tesseract V3, commits y etiquetas anteriores | Historia de V3, incluidas `v3.0.0-rc.1` y `v3.0.1-rc.1` | **MIT**, por la declaración del §4. Los archivos `LICENSE` de esos commits no se modifican | El mismo |
 | Texturas (`ui/materiales/`) | 4 imágenes | **MIT**, hasta donde alcancen los derechos del titular (§3.1) | El mismo |
-| **Troquel «Caja Botánica»** y lo derivado de él | Pruebas y evidencias (§3.2) | **Ninguna: excluido de la licencia MIT** | Sin establecer |
+| Troquel «Caja Botánica» y lo derivado de él | Pruebas, evidencias y capturas (§3.2) | **MIT** | El mismo |
 | three.js r132 y `OrbitControls.js` | `panel/libs/`, `reference/legacy-baseline/libs/`, `historico/` | MIT ([texto](../third_party/licenses/three-r132-MIT.txt)) | three.js authors |
 | esbuild 0.28.2 | Solo herramienta de build | MIT ([texto](../third_party/licenses/esbuild-0.28.2-MIT.txt)) | Evan Wallace |
 | `linkedin_logo.svg` | Enlace al perfil del autor | Marca de LinkedIn: no se licencia | LinkedIn |
@@ -40,18 +40,17 @@ Con MIT, V3 y v0.9.0-beta tienen la misma licencia, así que desaparece la incom
 
 ### 3.2 Troquel «Caja Botánica»
 
-- **Procedencia: no establecida.** No se afirma quién es su autor.
-- **Lo que se sabe:** el titular ya lo tenía en un archivo de trabajo de Illustrator del 2023-12-29, el más antiguo localizado. Eso acredita su uso, no su autoría: ya entonces los trazos llevaban nombres como `page-fold-slit-lock-south-fold` y `page-fold-anonymous-path-11`, propios de un archivo exportado por una herramienta. No se ha identificado cuál, ni sus condiciones de uso.
-- **Decisión del titular:** no se usa como recurso promocional ni como ejemplo de distribución, y queda excluido de la distribución pública mientras no se confirme su procedencia.
-- **Dónde está:** en pruebas, goldens, evidencias y capturas, y en la historia de V3 desde el commit `25401c3`, incluidas las dos etiquetas RC. **El plugin instalable no lo contiene.**
+- **Autor:** Gerardo Calambas - Tatto. El titular confirmó expresamente el 2026-12-26 que lo diseñó él y autorizó su inclusión en el repositorio público, con las pruebas, las evidencias y los commits históricos donde aparece.
+- **Antecedente:** ya estaba en un archivo de trabajo suyo del 2023-12-29.
+- **Dónde está:** en pruebas, goldens, evidencias y capturas, y en la historia de V3 desde el commit `25401c3`. El plugin instalable no lo contiene.
 
 ## 4. Declaración del titular: concesión MIT sobre V3
 
-> Yo, Gerardo Calambas - Tatto / TesserArt (Tatto_Posada), titular de los derechos sobre el código propio de Tesseract V3, lo ofrezco bajo la **licencia MIT**, con el texto de [`../LICENSE`](../LICENSE). La concesión alcanza al código y la documentación propios de **todos los commits de V3** de este repositorio, incluidas las versiones **`v3.0.0-rc.1`** (commit `7258524024aa20a0f987c6c72d6228849917a368`) y **`v3.0.1-rc.1`** (commit `1f83f82236b314012ccfc81d44c84f733ef10336`), aunque el archivo `LICENSE` de esos commits indique otra licencia.
+> Yo, Gerardo Calambas - Tatto / TesserArt (Tatto_Posada), titular de los derechos sobre el código propio de Tesseract V3, lo ofrezco bajo la **licencia MIT**, con el texto de [`../LICENSE`](../LICENSE). La concesión alcanza al código, la documentación y el troquel «Caja Botánica», todos propios, de **todos los commits de V3** de este repositorio, incluidas las versiones **`v3.0.0-rc.1`** (commit `7258524024aa20a0f987c6c72d6228849917a368`) y **`v3.0.1-rc.1`** (commit `1f83f82236b314012ccfc81d44c84f733ef10336`), aunque el archivo `LICENSE` de esos commits indique otra licencia.
 >
-> No alcanza a los componentes de terceros, que conservan sus licencias; a las marcas; ni al troquel «Caja Botánica» y el material derivado de él, cuya procedencia no está establecida.
+> No alcanza a los componentes de terceros, que conservan sus licencias, ni a las marcas.
 
-*English:* The copyright holder licenses all first-party code and documentation in every Tesseract V3 commit of this repository, including the tagged versions `v3.0.0-rc.1` and `v3.0.1-rc.1`, under the MIT License, notwithstanding the `LICENSE` file contained in those commits. This grant excludes third-party components, trademarks, and the "Caja Botánica" dieline and material derived from it, whose provenance has not been established.
+*English:* The copyright holder licenses all first-party material (code, documentation and the "Caja Botánica" dieline) in every Tesseract V3 commit of this repository, including the tagged versions `v3.0.0-rc.1` and `v3.0.1-rc.1`, under the MIT License, notwithstanding the `LICENSE` file contained in those commits. This grant excludes third-party components and trademarks.
 
 Autorizada por el titular el 2026-12-26. Las etiquetas y los commits históricos no se modifican.
 

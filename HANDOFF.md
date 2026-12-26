@@ -1,6 +1,6 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **ESTADO MÁS RECIENTE (2026-12-26): V3 pasa a MIT. Publicación autorizada y DETENIDA antes del push: el historial de V3 contiene el troquel «Caja Botánica», de procedencia no establecida, y el titular pidió excluirlo sin reescribir la historia. Nada publicado. RC `3.0.1-rc.1` instalado sin cambios. Ver §54.**
+> **ESTADO MÁS RECIENTE (2026-12-26): V3 PUBLICADA en el repositorio oficial `tdotp/-tesseract-illustrator-plugin` bajo MIT, con su historial completo, y pre-release [`v3.0.1-rc.2`](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2). RC `3.0.1-rc.1` instalado sin cambios (mismo código). B3 no iniciado. Ver §55.**
 >
 > **(anterior, 2026-11-20, consolidación) repositorio oficial `tdotp/-tesseract-illustrator-plugin` (v0.9.0-beta, MIT). Integración de V3 preparada en local y DETENIDA antes del push por la licencia; `tesseract-v3-audit` PRIVADO como respaldo. RC `3.0.1-rc.1` instalado; B3 no iniciado. Ver §51 y [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).**
 >
@@ -689,11 +689,20 @@ Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPO
 - **Añadido:** texto MIT de three.js r132 en `third_party/licenses/`.
 - **Sin cambios:** código funcional, motores, dependencias y RC instalado. B3 no iniciado.
 
-## 54. Licencia MIT y publicación detenida (2026-12-26)
+## 54. Licencia MIT y publicación detenida (2026-12-26) — detención RESUELTA en el §55
 
 - **Decisión definitiva del titular:** el código propio de V3 es **MIT**. PolyForm Shield queda descartada; nunca se publicó. La declaración cubre los commits y las etiquetas anteriores ([`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md) §4).
 - **Texturas:** generadas con ChatGPT (GPT Image) y editadas en Photoshop. No parten de fotografías.
-- **«Caja Botánica»:** procedencia no establecida. Excluida de la licencia y retirada de la galería del README.
+- **«Caja Botánica»:** en ese momento, procedencia sin establecer; retirada de la galería del README. (Aclarado en el §55.)
 - **Publicación autorizada y detenida antes del push.** El troquel está en casi todo el historial de V3 y en las dos etiquetas RC. Excluirlo, conservar los commits y no reescribir la historia son condiciones incompatibles. Detalle en [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §5.2.
 - **Preparado:** notas de `v3.0.1-rc.2` ([`docs/release/NOTAS_v3.0.1-rc.2.md`](docs/release/NOTAS_v3.0.1-rc.2.md)). La etiqueta no se ha creado.
 - **Sin cambios:** código funcional, motores, pruebas, goldens, RC instalado, repositorio oficial y `origin`. B3 no iniciado.
+
+## 55. V3 publicada en el repositorio oficial (2026-12-26)
+
+- **Autoría de la «Caja Botánica»:** confirmada expresamente por el titular, que la diseñó y autorizó incluirla en todo el historial. Asunto cerrado.
+- **Publicado** en [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), por fast-forward y sin `--force`: historial completo de V3 y de v0.9.0-beta, bajo MIT.
+- **Etiquetas:** `v3.0.0-rc.1` y `v3.0.1-rc.1`, sin modificar, y la nueva `v3.0.1-rc.2`, con [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) sin instalador.
+- **Remotos:** `origin` es el repositorio oficial; el respaldo privado queda como `auditoria`.
+- **Sin cambios:** código funcional, motores, goldens, RC instalado y v0.9.0-beta con su Release. B3 no iniciado.
+- **Detalle y verificación:** [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §9.

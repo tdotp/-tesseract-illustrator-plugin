@@ -1,6 +1,6 @@
 # Tesseract 3.0.1-rc.2 — notas de versión
 
-> **Estado: BORRADOR (2026-12-26). La etiqueta y la pre-release de GitHub todavía no existen.** Motivo: [`../CONSOLIDACION_REPOSITORIOS.md`](../CONSOLIDACION_REPOSITORIOS.md) §5.2.
+**Fecha:** 2026-12-26 · **Pre-release:** [v3.0.1-rc.2](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2)
 
 **Release candidate para evaluación.** No es una versión estable, no está firmada y no incluye instalador.
 

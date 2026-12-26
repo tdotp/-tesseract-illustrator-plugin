@@ -4,7 +4,7 @@
 
 Creado y dirigido por Gerardo Calambas (tatto_posada).
 
-> **Estado (2026-12-26):** versión vigente **`3.0.1-rc.1`**, una *release candidate* para evaluación. No es estable, no está firmada y solo carga en modo debug de CEP. **B3 / Tesseract Studio es un proyecto futuro, NO iniciado.**
+> **Estado (2026-12-26):** versión vigente **[`3.0.1-rc.2`](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2)**, una *release candidate* para evaluación, con el mismo código que `3.0.1-rc.1`. No es estable, no está firmada y solo carga en modo debug de CEP. **B3 / Tesseract Studio es un proyecto futuro, NO iniciado.**
 
 ---
 
@@ -79,7 +79,8 @@ Más evidencias de validación en `docs/release/evidencia/`, `docs/fase2/evidenc
 | V3, Fase 2 | 2026-10 | Oráculo geométrico exacto, motor experimental (en sombra), integración aislada | `docs/fase2/` |
 | **3.0.0-rc.1** | 2026-10-28 | Primer RC de V3 | Etiqueta `v3.0.0-rc.1` → `7258524` |
 | 3.0.1-dev.1 … dev.8.1 | 2026-11 | Robustez (D-0), interfaz Ebony, huecos y ventanas, cartones texturizados, corrección D8-1 | Historial y `docs/release/REGISTRO_DE_VERSIONES.md` |
-| **3.0.1-rc.1** | 2026-11-19 | RC vigente | Etiqueta `v3.0.1-rc.1` → `1f83f82` |
+| **3.0.1-rc.1** | 2026-11-19 | RC validado en Illustrator; el código vigente | Etiqueta `v3.0.1-rc.1` → `1f83f82` |
+| **3.0.1-rc.2** | 2026-12-26 | Mismo código, licencia MIT y repositorio unificado | Etiqueta `v3.0.1-rc.2` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) |
 
 **Nota sobre v0.9.0-beta.** El ZIP del Release se subió el 2026-03-16, después del commit `c14540e`. Su `main.js` añade la exportación de arte a 4K y el filtrado con mipmaps y anisotropía; **esos cambios no están en el commit**. El resto de archivos es idéntico.
 
@@ -100,7 +101,7 @@ git checkout v3.0.0-rc.1        # fuente del primer RC de V3
 ```
 
 ```bash
-node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify   # reconstruye el paquete del RC vigente
+node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify   # reconstruye el paquete de 3.0.1-rc.1
 ```
 
 ## 4. Estado actual y limitaciones
@@ -128,7 +129,7 @@ node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify   #
 
 Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
 
-**Firma y distribución:** el paquete no está firmado y solo carga con `PlayerDebugMode=1`. No hay distribución pública de V3 ni GitHub Releases de V3.
+**Firma y distribución:** el paquete no está firmado y solo carga con `PlayerDebugMode=1`. La pre-release de GitHub ofrece el código fuente y las instrucciones para construirlo; **no incluye instalador**.
 
 ## 5. Licencias
 
@@ -138,7 +139,7 @@ Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.m
 | **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada |
 | Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`, y commits anteriores de V3 | **MIT**, por [declaración del titular](docs/LICENCIAS_Y_DERECHOS.md#4-declaración-del-titular-concesión-mit-sobre-v3). Sus archivos `LICENSE` originales no se reescriben |
 | Texturas de `ui/materiales/` | **MIT**, hasta donde alcancen los derechos del titular: son imágenes generadas con IA y editadas |
-| Troquel «Caja Botánica» (pruebas y evidencias) | **Excluido de la licencia:** su procedencia no está establecida. No lo reutilices |
+| Troquel «Caja Botánica» (pruebas y evidencias) | **MIT** © 2026 Gerardo Calambas - Tatto, su autor |
 | Terceros | three.js r132 y OrbitControls (MIT); esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
 
 MIT no cede el nombre ni el logotipo de Tesseract. Alcance y procedencia de cada parte: [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
@@ -151,7 +152,7 @@ MIT no cede el nombre ni el logotipo de Tesseract. Alcance y procedencia de cada
 | [`HANDOFF.md`](HANDOFF.md) | Bitácora técnica completa y límites de modificación |
 | [`docs/PLAN_MAESTRO_V3.md`](docs/PLAN_MAESTRO_V3.md) | Plan rector de V3 |
 | [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) | Versiones, fingerprints y etiquetas |
-| [`docs/release/NOTAS_v3.0.1-rc.2.md`](docs/release/NOTAS_v3.0.1-rc.2.md) | Notas de la próxima versión e instalación desde el código |
+| [`docs/release/NOTAS_v3.0.1-rc.2.md`](docs/release/NOTAS_v3.0.1-rc.2.md) | Notas de la versión e instalación desde el código |
 | [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y decisión de licencia |
 | [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md) | Licencia de cada parte, procedencia y derechos |
 | [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md) | B3 / Tesseract Studio: **propuesta, no iniciada** |
