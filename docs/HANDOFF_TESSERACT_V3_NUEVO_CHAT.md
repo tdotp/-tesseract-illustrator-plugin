@@ -67,7 +67,7 @@ Plugin CEP de Adobe Illustrator para packaging:
 | `audit/f2a2` remoto | `e246cee` (2026-11-01). Rama histórica de las auditorías, antecesora de `main`; **no se toca** |
 | Respaldos locales completos | `~/Documents/Antigravity/Tesseract/respaldos-git/2026-11-20/` (bundles y mirrors verificados de ambos repositorios y del clon local) |
 | `audit/f2a2` local | `2a00433`, desfasada. No se usa |
-| Etiquetas | `v0.9.0-beta` → `c14540e`; `v3.0.0-rc.1` → `7258524`; `v3.0.1-rc.1` → `1f83f82`; `v3.0.1-rc.2`, el estado consolidado. Todas en el repositorio oficial |
+| Etiquetas | `v0.9.0-beta` → `c14540e`; `v3.0.0-rc.1` → `7258524`; `v3.0.1-rc.1` → `1f83f82`; `v3.0.1-rc.2` → `60d1608`, el estado consolidado. Todas en el repositorio oficial |
 | GitHub Releases | Ninguna. No se suben ZIPs ni binarios |
 | Autoría | Autor único; **sin trailers de coautoría de IA** en los commits |
 

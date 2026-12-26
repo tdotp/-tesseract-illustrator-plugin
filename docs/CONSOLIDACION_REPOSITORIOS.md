@@ -263,9 +263,9 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 
 | | Estado |
 |---|---|
-| `tdotp/-tesseract-illustrator-plugin` | Público, MIT. `main` = `c14540e` (**sin cambios**), `legacy/v0.9` = `c14540e` (nueva), `v0.9.0-beta` (sin cambios), Release v0.9.0-beta intacto |
+| `tdotp/-tesseract-illustrator-plugin` | Público, MIT. `main` = `60d1608` o posterior, `legacy/v0.9` = `c14540e`, etiquetas `v0.9.0-beta`, `v3.0.0-rc.1`, `v3.0.1-rc.1` y `v3.0.1-rc.2`. Release de v0.9.0-beta intacto |
 | `tdotp/tesseract-v3-audit` | **Privado**. `main` = `02c5ecf`, `audit/f2a2` = `e246cee`, etiquetas RC intactas. Archivo de respaldo; no se borró ni se vació |
-| Clon local | `origin` = `tesseract-v3-audit` (sin cambios); `oficial` = `-tesseract-illustrator-plugin` (nuevo). Ramas locales `integracion/consolidacion-oficial` e `integracion/candidato-pruebas` (sin publicar) |
+| Clon local | `origin` = `-tesseract-illustrator-plugin`; `auditoria` = `tesseract-v3-audit`. `main` sigue a `origin/main` |
 
 ## 8. Para completar la consolidación
 
@@ -290,8 +290,24 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 ## 9. Publicación (2026-12-26)
 
 - **Repositorio:** <https://github.com/tdotp/-tesseract-illustrator-plugin>
-- **`main`:** avanzó por fast-forward desde `c14540e` hasta el commit de integración, sin `--force`. Es el commit que señala la etiqueta `v3.0.1-rc.2`.
+- **`main`:** avanzó por fast-forward desde `c14540e` hasta el commit de integración **`60d1608062384d60ac2f3b5f42f42ab734d468cb`**, sin `--force`. Es el que señala la etiqueta `v3.0.1-rc.2`. Los commits posteriores son de documentación.
 - **Etiquetas históricas:** `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`, con sus objetos originales (`fd574bf` y `96cc26c`).
 - **Versión nueva:** `v3.0.1-rc.2`, pre-release sin instalador ni binarios adjuntos.
 - **v0.9.0-beta:** etiqueta, rama `legacy/v0.9` y Release sin cambios.
 - **Remotos locales:** `origin` = oficial; `auditoria` = `tesseract-v3-audit`, privado e intacto.
+
+**Verificado en GitHub después del push**, con un clon nuevo y con la API:
+
+| Comprobación | Resultado |
+|---|---|
+| Historial | 196 commits: los 191 de V3, los 4 de v0.9.0-beta y el de integración. No falta ninguno; `git fsck` sin errores |
+| Archivos | 1.664, los mismos que en local |
+| Licencia detectada por GitHub | MIT |
+| `historico/tesseract-v0.9.0-beta/` | Idéntico al árbol de la etiqueta `v0.9.0-beta` |
+| ZIP del Release v0.9.0-beta | Misma huella (`0c5504a0…`); sigue siendo «Latest» |
+| Plugin construido desde el clon de GitHub | `main.js` `955a3b9a…`, idéntico al RC instalado |
+| Pruebas antes del push, con carpeta de usuario vacía | Node 662/664 (2 omitidas); experimental 521/521 |
+| Pruebas de navegador y de producto | No se repitieron: el código no cambió desde la ejecución del §6.2 (producto 231/231; navegador con el fallo conocido de Chrome 159) |
+| Secretos en el historial | Ninguno detectado |
+| RC instalado | 18 archivos sin cambios |
+| `tesseract-v3-audit` | Privado, mismas ramas y etiquetas |

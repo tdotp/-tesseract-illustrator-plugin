@@ -80,7 +80,7 @@ Más evidencias de validación en `docs/release/evidencia/`, `docs/fase2/evidenc
 | **3.0.0-rc.1** | 2026-10-28 | Primer RC de V3 | Etiqueta `v3.0.0-rc.1` → `7258524` |
 | 3.0.1-dev.1 … dev.8.1 | 2026-11 | Robustez (D-0), interfaz Ebony, huecos y ventanas, cartones texturizados, corrección D8-1 | Historial y `docs/release/REGISTRO_DE_VERSIONES.md` |
 | **3.0.1-rc.1** | 2026-11-19 | RC validado en Illustrator; el código vigente | Etiqueta `v3.0.1-rc.1` → `1f83f82` |
-| **3.0.1-rc.2** | 2026-12-26 | Mismo código, licencia MIT y repositorio unificado | Etiqueta `v3.0.1-rc.2` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) |
+| **3.0.1-rc.2** | 2026-12-26 | Mismo código, licencia MIT y repositorio unificado | Etiqueta `v3.0.1-rc.2` → `60d1608` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) |
 
 **Nota sobre v0.9.0-beta.** El ZIP del Release se subió el 2026-03-16, después del commit `c14540e`. Su `main.js` añade la exportación de arte a 4K y el filtrado con mipmaps y anisotropía; **esos cambios no están en el commit**. El resto de archivos es idéntico.
 

@@ -60,6 +60,6 @@ No hay etiquetas de la línea `dev`: el proyecto no las usaba, y esas versiones 
 
 **Licencia (decisión definitiva, 2026-12-26):** V3 es **MIT**, como v0.9.0-beta. La concesión cubre también los RC ya etiquetados, cuyo `LICENSE` original no se reescribe ([`../LICENCIAS_Y_DERECHOS.md`](../LICENCIAS_Y_DERECHOS.md)). La elección anterior, PolyForm Shield 1.0.0 (2026-11-20), nunca se publicó.
 
-**`3.0.1-rc.2` (2026-12-26):** mismo código que `3.0.1-rc.1`, con licencia MIT y repositorio unificado. Primera versión de V3 en el repositorio oficial. Etiqueta anotada `v3.0.1-rc.2` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2), sin instalador ([notas](NOTAS_v3.0.1-rc.2.md)).
+**`3.0.1-rc.2` (2026-12-26):** mismo código que `3.0.1-rc.1`, con licencia MIT y repositorio unificado. Primera versión de V3 en el repositorio oficial. Etiqueta anotada `v3.0.1-rc.2` → `60d1608` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2), sin instalador ([notas](NOTAS_v3.0.1-rc.2.md)).
 
 **Estado de firma y distribución:** los RC no están firmados, solo cargan con `PlayerDebugMode=1`, y ninguna pre-release de V3 incluye instalador. `3.0.1-rc.1` **no** es una versión estable.

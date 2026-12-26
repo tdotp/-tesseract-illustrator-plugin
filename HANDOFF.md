@@ -701,8 +701,8 @@ Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPO
 ## 55. V3 publicada en el repositorio oficial (2026-12-26)
 
 - **Autoría de la «Caja Botánica»:** confirmada expresamente por el titular, que la diseñó y autorizó incluirla en todo el historial. Asunto cerrado.
-- **Publicado** en [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), por fast-forward y sin `--force`: historial completo de V3 y de v0.9.0-beta, bajo MIT.
-- **Etiquetas:** `v3.0.0-rc.1` y `v3.0.1-rc.1`, sin modificar, y la nueva `v3.0.1-rc.2`, con [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) sin instalador.
+- **Publicado** en [`tdotp/-tesseract-illustrator-plugin`](https://github.com/tdotp/-tesseract-illustrator-plugin), por fast-forward (`c14540e` → `60d1608`) y sin `--force`: historial completo de V3 y de v0.9.0-beta, bajo MIT.
+- **Etiquetas:** `v3.0.0-rc.1` y `v3.0.1-rc.1`, sin modificar, y la nueva `v3.0.1-rc.2` → `60d1608`, con [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) sin instalador.
 - **Remotos:** `origin` es el repositorio oficial; el respaldo privado queda como `auditoria`.
 - **Sin cambios:** código funcional, motores, goldens, RC instalado y v0.9.0-beta con su Release. B3 no iniciado.
 - **Detalle y verificación:** [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §9.
