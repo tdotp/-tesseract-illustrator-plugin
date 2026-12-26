@@ -1,0 +1,1478 @@
+{
+ "etiqueta": "dev5",
+ "version": "Tesseract V3",
+ "fecha": "2026-11-06T07:53:14.066Z",
+ "medidas": [
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.638,
+    "lado": 0.82,
+    "area": 0.523
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.699,
+    0.577
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 53341,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 229.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.592,
+    "lado": 0.82,
+    "area": 0.485
+   },
+   "ndc": [
+    -0.82,
+    0.82,
+    -0.682,
+    0.502
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 40959,
+    "blancoPuroPct": 0,
+    "p10": 153,
+    "p50": 237,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -91.8,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 198.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.515,
+    "alto": 0.713,
+    "lado": 0.713,
+    "area": 0.367
+   },
+   "ndc": [
+    -0.515,
+    0.515,
+    -0.766,
+    0.659
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 25230,
+    "blancoPuroPct": 0,
+    "p10": 114,
+    "p50": 129,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -132.9,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 240.6,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.396,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.282
+   },
+   "ndc": [
+    -0.396,
+    0.395,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 35519,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 168
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -121,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 239.9,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.411,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.293
+   },
+   "ndc": [
+    -0.411,
+    0.411,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 29086,
+    "blancoPuroPct": 0,
+    "p10": 184,
+    "p50": 185,
+    "p90": 215
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -104.5,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 229,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.817,
+    "alto": 0.599,
+    "lado": 0.817,
+    "area": 0.489
+   },
+   "ndc": [
+    -0.82,
+    0.813,
+    -0.656,
+    0.542
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 34269,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 120.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 0,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.379,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.27
+   },
+   "ndc": [
+    -0.379,
+    0.378,
+    -0.766,
+    0.659
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 35269,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 248.5,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.638,
+    "lado": 0.82,
+    "area": 0.523
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.699,
+    0.577
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 53358,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 1,
+   "camara": {
+    "radio": 229.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.561,
+    "alto": 0.707,
+    "lado": 0.707,
+    "area": 0.397
+   },
+   "ndc": [
+    -0.561,
+    0.561,
+    -0.766,
+    0.647
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 34186,
+    "blancoPuroPct": 6.7,
+    "p10": 178,
+    "p50": 230,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -46.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 294.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.441,
+    "alto": 0.711,
+    "lado": 0.711,
+    "area": 0.314
+   },
+   "ndc": [
+    -0.441,
+    0.441,
+    -0.766,
+    0.656
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 25749,
+    "blancoPuroPct": 0,
+    "p10": 191,
+    "p50": 192,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -74.1,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 321.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.387,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.275
+   },
+   "ndc": [
+    -0.387,
+    0.387,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 22865,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 152,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -80,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 307.6,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.439,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.312
+   },
+   "ndc": [
+    -0.439,
+    0.439,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 18368,
+    "blancoPuroPct": 0,
+    "p10": 138,
+    "p50": 228,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -69.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 246.7,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.816,
+    "alto": 0.601,
+    "lado": 0.816,
+    "area": 0.491
+   },
+   "ndc": [
+    -0.82,
+    0.813,
+    -0.658,
+    0.544
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 34580,
+    "blancoPuroPct": 0,
+    "p10": 219,
+    "p50": 228,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 119.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 4,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.562,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.4
+   },
+   "ndc": [
+    -0.562,
+    0.563,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 28893,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 170
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -51,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 224.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.638,
+    "lado": 0.82,
+    "area": 0.523
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.699,
+    0.577
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 53461,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 1,
+   "camara": {
+    "radio": 229.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.682,
+    "alto": 0.711,
+    "lado": 0.711,
+    "area": 0.485
+   },
+   "ndc": [
+    -0.682,
+    0.681,
+    -0.766,
+    0.656
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 36037,
+    "blancoPuroPct": 0,
+    "p10": 160,
+    "p50": 185,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 225.3,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.326,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.232
+   },
+   "ndc": [
+    -0.326,
+    0.327,
+    -0.766,
+    0.657
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 11822,
+    "blancoPuroPct": 0,
+    "p10": 129,
+    "p50": 200,
+    "p90": 249
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 279.9,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.272,
+    "alto": 0.711,
+    "lado": 0.711,
+    "area": 0.194
+   },
+   "ndc": [
+    -0.269,
+    0.275,
+    -0.766,
+    0.656
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 14512,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 152,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.5,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 269.8,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.318,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.227
+   },
+   "ndc": [
+    -0.319,
+    0.317,
+    -0.766,
+    0.658
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 17817,
+    "blancoPuroPct": 0,
+    "p10": 182,
+    "p50": 215,
+    "p90": 216
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -35.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 244,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.817,
+    "alto": 0.603,
+    "lado": 0.817,
+    "area": 0.492
+   },
+   "ndc": [
+    -0.82,
+    0.813,
+    -0.66,
+    0.546
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 34367,
+    "blancoPuroPct": 0,
+    "p10": 219,
+    "p50": 228,
+    "p90": 238
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 120.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "501x701",
+   "base": 8,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.21,
+    "alto": 0.712,
+    "lado": 0.712,
+    "area": 0.149
+   },
+   "ndc": [
+    -0.21,
+    0.21,
+    -0.766,
+    0.659
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.758,
+   "luz": {
+    "pixeles": 14074,
+    "blancoPuroPct": 0,
+    "p10": 134,
+    "p50": 152,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -132,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 288.9,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.646,
+    "lado": 0.82,
+    "area": 0.53
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.69,
+    0.603
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 75347,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 224.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.616,
+    "lado": 0.82,
+    "area": 0.505
+   },
+   "ndc": [
+    -0.82,
+    0.819,
+    -0.705,
+    0.528
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 58920,
+    "blancoPuroPct": 0,
+    "p10": 154,
+    "p50": 238,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -91.8,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 193.5,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.524,
+    "alto": 0.753,
+    "lado": 0.753,
+    "area": 0.395
+   },
+   "ndc": [
+    -0.524,
+    0.524,
+    -0.786,
+    0.72
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 37927,
+    "blancoPuroPct": 0,
+    "p10": 114,
+    "p50": 129,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -132.9,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 229.2,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.409,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.307
+   },
+   "ndc": [
+    -0.409,
+    0.408,
+    -0.786,
+    0.719
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 53961,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 165
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -121,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 227.4,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.421,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.317
+   },
+   "ndc": [
+    -0.421,
+    0.421,
+    -0.786,
+    0.719
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 43893,
+    "blancoPuroPct": 0,
+    "p10": 184,
+    "p50": 186,
+    "p90": 215
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -104.5,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 217.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.816,
+    "alto": 0.61,
+    "lado": 0.816,
+    "area": 0.498
+   },
+   "ndc": [
+    -0.82,
+    0.813,
+    -0.647,
+    0.572
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 48814,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 116.5,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 0,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.392,
+    "alto": 0.753,
+    "lado": 0.753,
+    "area": 0.295
+   },
+   "ndc": [
+    -0.392,
+    0.391,
+    -0.786,
+    0.719
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 53609,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 223
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 235,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.646,
+    "lado": 0.82,
+    "area": 0.53
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.69,
+    0.603
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 75362,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 1,
+   "camara": {
+    "radio": 224.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.578,
+    "alto": 0.746,
+    "lado": 0.746,
+    "area": 0.431
+   },
+   "ndc": [
+    -0.577,
+    0.578,
+    -0.786,
+    0.706
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 52056,
+    "blancoPuroPct": 7.1,
+    "p10": 178,
+    "p50": 230,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -46.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 276.4,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.452,
+    "alto": 0.751,
+    "lado": 0.751,
+    "area": 0.34
+   },
+   "ndc": [
+    -0.453,
+    0.452,
+    -0.786,
+    0.716
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 38932,
+    "blancoPuroPct": 0,
+    "p10": 191,
+    "p50": 192,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -74.1,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 302.7,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.397,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.298
+   },
+   "ndc": [
+    -0.397,
+    0.397,
+    -0.786,
+    0.718
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 34490,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 152,
+    "p90": 247
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -80,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 290.4,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.449,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.338
+   },
+   "ndc": [
+    -0.449,
+    0.449,
+    -0.786,
+    0.718
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 27445,
+    "blancoPuroPct": 0,
+    "p10": 149,
+    "p50": 228,
+    "p90": 248
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -69.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 233.5,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.816,
+    "alto": 0.612,
+    "lado": 0.816,
+    "area": 0.499
+   },
+   "ndc": [
+    -0.82,
+    0.812,
+    -0.65,
+    0.574
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 49255,
+    "blancoPuroPct": 0,
+    "p10": 221,
+    "p50": 228,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 116.2,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 4,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.575,
+    "alto": 0.753,
+    "lado": 0.753,
+    "area": 0.433
+   },
+   "ndc": [
+    -0.574,
+    0.575,
+    -0.786,
+    0.72
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 44382,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 127,
+    "p90": 170
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -51,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 213.9,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 0,
+   "ocupacion": {
+    "ancho": 0.82,
+    "alto": 0.646,
+    "lado": 0.82,
+    "area": 0.53
+   },
+   "ndc": [
+    -0.819,
+    0.82,
+    -0.69,
+    0.603
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 75474,
+    "blancoPuroPct": 0,
+    "p10": 228,
+    "p50": 228,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 1,
+   "camara": {
+    "radio": 224.1,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 30,
+   "ocupacion": {
+    "ancho": 0.694,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.522
+   },
+   "ndc": [
+    -0.694,
+    0.693,
+    -0.786,
+    0.718
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 54160,
+    "blancoPuroPct": 0,
+    "p10": 167,
+    "p50": 185,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 214.3,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 60,
+   "ocupacion": {
+    "ancho": 0.338,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.254
+   },
+   "ndc": [
+    -0.337,
+    0.339,
+    -0.786,
+    0.718
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 17777,
+    "blancoPuroPct": 0,
+    "p10": 129,
+    "p50": 200,
+    "p90": 249
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": 0,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 264.4,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 90,
+   "ocupacion": {
+    "ancho": 0.285,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.214
+   },
+   "ndc": [
+    -0.281,
+    0.289,
+    -0.786,
+    0.717
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 22153,
+    "blancoPuroPct": 0,
+    "p10": 127,
+    "p50": 152,
+    "p90": 228
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.5,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 254.4,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 120,
+   "ocupacion": {
+    "ancho": 0.326,
+    "alto": 0.753,
+    "lado": 0.753,
+    "area": 0.245
+   },
+   "ndc": [
+    -0.327,
+    0.325,
+    -0.786,
+    0.72
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 26933,
+    "blancoPuroPct": 0,
+    "p10": 184,
+    "p50": 215,
+    "p90": 216
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -35.4,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 232.3,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": 180,
+   "ocupacion": {
+    "ancho": 0.816,
+    "alto": 0.613,
+    "lado": 0.816,
+    "area": 0.501
+   },
+   "ndc": [
+    -0.82,
+    0.813,
+    -0.651,
+    0.575
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 49081,
+    "blancoPuroPct": 0,
+    "p10": 219,
+    "p50": 228,
+    "p90": 233
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -0.3,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 116.5,
+    "polar": 60,
+    "azimut": 45
+   }
+  },
+  {
+   "tam": "601x799",
+   "base": 8,
+   "angulo": -90,
+   "ocupacion": {
+    "ancho": 0.216,
+    "alto": 0.752,
+    "lado": 0.752,
+    "area": 0.162
+   },
+   "ndc": [
+    -0.216,
+    0.216,
+    -0.786,
+    0.719
+   ],
+   "recorte": false,
+   "bajoHerramientas": false,
+   "techoNdc": 0.792,
+   "luz": {
+    "pixeles": 21331,
+    "blancoPuroPct": 0,
+    "p10": 152,
+    "p50": 152,
+    "p90": 229
+   },
+   "sueloMenosMinY": -0.3,
+   "minY": -132,
+   "etiquetas": 0,
+   "camara": {
+    "radio": 273.2,
+    "polar": 60,
+    "azimut": 45
+   }
+  }
+ ],
+ "erroresPagina": []
+}

@@ -1,0 +1,76 @@
+#!/bin/bash
+# PROMOCIÓN 3.0.1-rc.1 (autorización del usuario, 2026-11-19): derivado en UN solo paso de cep-dev81-comun.sh con sustituciones explícitas: respaldo nuevo cep-rollback-promo301, cep-rollback-dev81 añadido a los respaldos previos (referencia), nombres de registro rc301. Sin otros cambios de lógica.
+# dev.8.1 (corrección D8-1): derivado de cep-dev8-comun.sh (ejecutado el 2026-11-19) en UN solo paso con sustituciones explícitas; respaldo nuevo cep-rollback-promo301.
+# Validación CEP de 3.0.1-dev.8 (derivado mecánicamente de cep-dev7-comun.sh, ejecutado el 2026-11-11): constantes y comprobaciones compartidas por cep-promo301-paso1.sh, cep-promo301-retirar.sh,
+# restaurar-rc-promo301.sh y baterias-vacio-dev81.sh. Se carga con «source»; no hace nada por sí mismo.
+# Reglas: todas las rutas son absolutas; toda huella se compara con el SHA-256 COMPLETO; ninguna función escribe en el slot.
+
+# ── Repositorio (ruta absoluta y comprobada) ──
+CEP8_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)" || { echo "ALTO: no se pudo resolver el repositorio"; exit 2; }
+[ -f "$CEP8_ROOT/tools/a4/a4-experimental.sh" ] && [ -f "$CEP8_ROOT/tests/golden/producto-3.0.1-dev.8.1.SHA256SUMS" ] \
+  && [ "$(git -C "$CEP8_ROOT" rev-parse --show-toplevel 2>/dev/null)" = "$CEP8_ROOT" ] || { echo "ALTO: $CEP8_ROOT no es el repositorio de Tesseract V3"; exit 2; }
+
+# ── Rutas fijas ──
+CEP8_USER_CEP="$HOME/Library/Application Support/Adobe/CEP/extensions"
+CEP8_SLOT="$CEP8_USER_CEP/tesseract-v3-experimental"
+CEP8_ORIGINAL="/Library/Application Support/Adobe/CEP/extensions/tesseract"
+CEP8_VALIDADOR="$CEP8_USER_CEP/TesserArt_Validator"
+CEP8_EBONY="$CEP8_ROOT/.scratch/ebony"
+CEP8_RESPALDO="$CEP8_EBONY/cep-rollback-promo301"                      # respaldo NUEVO de esta validación (nunca se sobrescribe)
+CEP8_RESPALDOS_PREVIOS=("$CEP8_EBONY/cep-rollback" "$CEP8_EBONY/cep-rollback-dev3" "$CEP8_EBONY/cep-rollback-dev5" "$CEP8_EBONY/cep-rollback-dev6" "$CEP8_EBONY/cep-rollback-dev7" "$CEP8_EBONY/cep-rollback-dev8" "$CEP8_EBONY/cep-rollback-dev81")  # 2026-11-03, -05, -09, -10, -11 (dev.7) y -19 (validación de dev.8); de solo lectura aquí
+CEP8_INSTALADOR="$CEP8_ROOT/tools/a4/a4-experimental.sh"
+CEP8_DIST="$CEP8_ROOT/dist-experimental"
+CEP8_GOLDEN="$CEP8_ROOT/tests/golden/producto-3.0.1-dev.8.1.SHA256SUMS"
+
+# ── Huellas completas ──
+CEP8_DEV8_MAIN=955a3b9a33f7fa4af48167d440f621b03be3a48cfa7f41b44d611ff42d77ed0b
+CEP8_DEV8_MANIFEST=ce8eca5e526743d4748c95e903cdb6d7191343081e680f7d887266ccbcd994d3
+CEP8_RC_ARBOL=ecf2b3d4bff45429ce1c98193bcaa8094d7212df1bfc242486e2ef0a80db351d
+CEP8_RC_MAIN=b36f3d8998555391627cc995a73e1f63714624015122b5e9a1400fe7d8275428
+CEP8_RC_MANIFEST=c760989a746f171a2509ccb894e2da516b217bc2ac33ef41c4570c1016997f58
+CEP8_RC_DEBUG=9cb0070556b3f6c9c7cdaa16858a2867a9034d0cefdb5dd3ef2613088173368e
+CEP8_RC_MODO=drwx------
+CEP8_ORIGINAL_ARBOL=2fc430e9360ec6b32eb9aa44846d0d1530f58b3e106110c8d7d0955a26873202
+CEP8_VALIDADOR_ARBOL=2bae95d0b60667f3032f983905e37496004932c67b56222ad030d5eee91a811d
+CEP8_DEBUG_PUERTO=8089
+
+# Las constantes de dev.8 deben ser las del golden versionado (no una copia que pueda divergir).
+[ "$(awk '$2=="./main.js"{print $1}' "$CEP8_GOLDEN")" = "$CEP8_DEV8_MAIN" ] && [ "$(awk '$2=="./CSXS/manifest.xml"{print $1}' "$CEP8_GOLDEN")" = "$CEP8_DEV8_MANIFEST" ] \
+  || { echo "ALTO: las huellas de dev.8.1 de este script no coinciden con $CEP8_GOLDEN"; exit 2; }
+
+cep8_arbol() { (cd "$1" && find . -type f ! -name .DS_Store -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -d' ' -f1); }
+cep8_sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+cep8_fallos=0
+cep8_ok() { echo "OK    $*"; }
+cep8_mal() { echo "FALLA $*"; cep8_fallos=$((cep8_fallos + 1)); }
+cep8_igual() { if [ "$2" = "$3" ]; then cep8_ok "$1"; else cep8_mal "$1: obtenido=${2:-<vacío>} esperado=$3"; fi; }
+
+# ── R3: Illustrator. Abierto = proceso principal (ruta exacta del ejecutable, anclada) o proceso llamado exactamente «Adobe Illustrator».
+# Los auxiliares (CEPHtmlEngine, notificadores) se informan pero no bloquean: el handoff exige comprobar el PRINCIPAL.
+cep8_illustrator_abierto() {
+  pgrep -f 'Adobe Illustrator\.app/Contents/MacOS/Adobe Illustrator$' >/dev/null 2>&1 && return 0
+  pgrep -x 'Adobe Illustrator' >/dev/null 2>&1 && return 0
+  return 1
+}
+# Uso: cep8_exigir_illustrator_cerrado "<momento>" — aborta el script entero (exit 3) sin tocar nada si Illustrator está abierto.
+cep8_exigir_illustrator_cerrado() {
+  if cep8_illustrator_abierto; then echo "ALTO ($1): Illustrator está en ejecución. No se modifica ningún archivo."; exit 3; fi
+  local aux; aux=$(pgrep -fl 'Adobe Illustrator\.app/' 2>/dev/null | wc -l | tr -d ' '); cep8_ok "Illustrator cerrado ($1)$( [ "$aux" != 0 ] && echo "; $aux auxiliares del paquete siguen vivos" )"
+}
+cep8_exigir_puerto_libre() { if lsof -nP -iTCP:"$CEP8_DEBUG_PUERTO" -sTCP:LISTEN >/dev/null 2>&1; then echo "ALTO: el puerto $CEP8_DEBUG_PUERTO está en uso"; exit 3; fi; cep8_ok "puerto $CEP8_DEBUG_PUERTO libre"; }
+cep8_exigir_fecha() { echo "${1:-}" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "ALTO: falta la fecha de la autorización expresa (--autorizado-por-usuario=AAAA-MM-DD)"; exit 3; }; }
+
+# Comprobación de un slot que debe contener EXACTAMENTE el RC (árbol, main.js, manifest, .debug, permisos y SHA256SUMS interno).
+cep8_verificar_rc_en() { local d="$1" et="$2"
+  [ -d "$d" ] || { cep8_mal "$et: no existe $d"; return; }
+  cep8_igual "$et árbol" "$(cep8_arbol "$d")" "$CEP8_RC_ARBOL"; cep8_igual "$et main.js" "$(cep8_sha "$d/main.js")" "$CEP8_RC_MAIN"
+  cep8_igual "$et manifest" "$(cep8_sha "$d/CSXS/manifest.xml")" "$CEP8_RC_MANIFEST"; cep8_igual "$et .debug" "$(cep8_sha "$d/.debug")" "$CEP8_RC_DEBUG"
+  cep8_igual "$et permisos" "$(stat -f '%Sp' "$d")" "$CEP8_RC_MODO"; (cd "$d" && shasum -a 256 -c SHA256SUMS --quiet >/dev/null 2>&1) && cep8_ok "$et SHA256SUMS interno" || cep8_mal "$et SHA256SUMS interno"; }
+cep8_verificar_protegidas() {
+  cep8_igual "plugin original (árbol)" "$(cep8_arbol "$CEP8_ORIGINAL")" "$CEP8_ORIGINAL_ARBOL"; cep8_igual "TesserArt_Validator (árbol)" "$(cep8_arbol "$CEP8_VALIDADOR")" "$CEP8_VALIDADOR_ARBOL"; }
+# Un respaldo previo verificado: copia = RC, rc.tar = su sha256 y copia idéntica (diff -r) al slot o a la referencia dada.
+cep8_verificar_respaldo() { local r="$1" ref="$2"
+  cep8_verificar_rc_en "$r/tesseract-v3-experimental" "respaldo $(basename "$r")"
+  [ -f "$r/rc.tar" ] && [ "$(cep8_sha "$r/rc.tar")" = "$(cut -d' ' -f1 "$r/rc.tar.sha256" 2>/dev/null)" ] && cep8_ok "respaldo $(basename "$r") rc.tar = rc.tar.sha256" || cep8_mal "respaldo $(basename "$r") rc.tar"
+  [ -n "$ref" ] && { diff -r "$ref" "$r/tesseract-v3-experimental" >/dev/null 2>&1 && cep8_ok "respaldo $(basename "$r") idéntico a $(basename "$(dirname "$ref")")/$(basename "$ref")" || cep8_mal "respaldo $(basename "$r") difiere de $ref"; }; }
+cep8_player_debug() { local x; x="$(defaults read com.adobe.CSXS.12 PlayerDebugMode 2>/dev/null)"; cep8_igual "CSXS.12 PlayerDebugMode" "$x" 1; }

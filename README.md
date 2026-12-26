@@ -1,131 +1,194 @@
 # Tesseract
 
-CEP plugin para Adobe Illustrator enfocado en prototipos de packaging: extracción de dielines, preview 3D, plegado interactivo y exportación a GLB.
+**Fold engine for packaging prototypes** · Plugin CEP para Adobe Illustrator: lee un troquel desde Illustrator, lo pliega en 3D con espesor, proyecta el arte Front/Back y exporta GLB.
 
-**Tagline:** Fold engine for packaging prototypes  
-**Iterated by:** [tatto_posada](https://www.linkedin.com/in/gerardocalambasp/)
+Creado y dirigido por Gerardo Calambas (tatto_posada).
 
-## Status
-
-Versión funcional / release candidate orientada a:
-- validación interna
-- iteración de UX
-- pruebas de export GLB
-- prototipado de empaques
+> **Estado (2026-12-26):** versión vigente **[`3.0.1-rc.2`](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2)**, una *release candidate* para evaluación, con el mismo código que `3.0.1-rc.1`. No es estable, no está firmada y solo carga en modo debug de CEP. **B3 / Tesseract Studio es un proyecto futuro, NO iniciado.**
 
 ---
 
-## Qué hace
+## 1. Qué hace
 
-- Lee capas de troquel y pliegue desde Illustrator.
-- Genera un preview 2D del dieline.
-- Construye un modelo 3D con espesor configurable.
-- Permite elegir panel base y seleccionar creases para plegado.
-- Aplica arte de **Front / Back** o **Tiro / Retiro**.
-- Exporta el estado actual del visor 3D a **GLB**.
+- **Extrae el troquel** de Illustrator, en milímetros:
+  - corte desde una capa llamada `Cuts`, `Cut`, `Corte`, `Troquel` o `Dieline`;
+  - pliegues desde una capa llamada `Creases`, `Crease`, `Fold`, `Doblez`, `Plegado`, `Pliegue` o `Score`.
+- **Construye el modelo 3D** con espesor por panel.
+- **Pliega de forma interactiva:** elección del panel base, pliegue por pliegue o «Plegado general».
+- **Proyecta el Artwork** de las dos caras, desde capas o mesas de trabajo llamadas `Front`/`Back` o `Tiro`/`Retiro`.
+- **Aplica materiales** con textura, espesor y canto (tabla de abajo), además de tres acabados lisos: Blanco, Kraft y Gris.
+- **Exporta GLB** en metros con la postura, el arte, el espesor y el material que se ven en el visor.
 
-## Convenciones esperadas en Illustrator
+### Los dos motores geométricos
 
-### Geometría
-- `Cuts`
-- `Creases`
+El panel incluye dos motores y **arranca siempre con el original** (*legacy*). El nuevo se activa a mano, con confirmación, y la elección no se conserva al recargar.
 
-### Arte
-Se soportan dos convenciones:
-- `Front` / `Back`
-- `Tiro` / `Retiro`
+| | Original (predeterminado) | Nuevo (experimental, opcional) |
+|---|---|---|
+| Ventanas y perforaciones | No se recortan; un panel con la ventana centrada puede desaparecer (KI-05, KI-06) | Se recortan |
+| Troquel de referencia de 13 paneles, a escala 1:1 | **11 de 13 paneles, sin aviso** (KI-04, KI-22) | 13 paneles |
+| Curvas | Se aproximan con rectas entre anclas (KI-07) | Igual |
+| Estado | Referencia funcional | Validado en banco y en Illustrator con pocos troqueles reales; **no promovido** |
 
-Pueden venir como **capas** o como **artboards** nombrados con esa misma convención.
+### Los nueve materiales con textura
 
-## Flujo de uso
+| Familia | Material | Espesor nominal | Frente | Reverso | Canto |
+|---|---|---|---|---|---|
+| Paperboard | 320 µm | 0,32 mm | Blanco cálido | Gris reciclado | Gris |
+| Paperboard | 425 µm | 0,425 mm | Blanco cálido | Gris reciclado | Gris |
+| Paperboard | 520 µm | 0,52 mm | Blanco cálido | Gris reciclado | Gris |
+| Paperboard | 620 µm | 0,62 mm | Blanco cálido | Gris reciclado | Gris |
+| Corrugated | F | 0,8 mm | Kraft | Kraft | Flauta |
+| Corrugated | E | 1,6 mm | Kraft | Kraft | Flauta |
+| Corrugated | B | 3,2 mm | Kraft | Kraft | Flauta |
+| Corrugated | C | 4,0 mm | Kraft | Kraft | Flauta |
+| Corrugated | A | 4,8 mm | Kraft | Kraft | Flauta |
 
-1. Abrir el panel en Illustrator.
-2. `Test Connection`
-3. `Extract Dieline`
-4. Revisar el bloque de importación.
-5. `Continue to 3D`
-6. En el visor 3D:
-   - **Shift + click** sobre un panel para definir la base.
-   - **Alt/Option + click** sobre una línea roja para seleccionar un crease.
-7. Ajustar espesor y stock en `Material`.
-8. Refrescar arte en `Artwork` cuando sea necesario.
-9. Plegar desde `Creases`.
-10. `Export GLB` para sacar exactamente el estado actual del visor.
+- Los nueve materiales combinan **cuatro imágenes**: cartón blanco cálido, gris reciclado, kraft y sección de corrugado (`ui/materiales/`).
+- Se generaron con ChatGPT (GPT Image) y se editaron en Photoshop. Ver [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
+- En los corrugados se elige la dirección del canal, horizontal o vertical.
 
-## Materiales disponibles
+### Requisitos
 
-- White
-- Kraft
-- Gray
+| | |
+|---|---|
+| Sistema | macOS. **Windows no está probado** |
+| Illustrator | Validado en 30.8.2 y 31.0.0. El manifiesto no bloquea otras versiones, pero no están probadas |
+| CEP | 12 (Chromium 99), con WebGL2 |
+| Instalación | El paquete **no está firmado**: necesita `PlayerDebugMode=1` en `com.adobe.CSXS.12`. No hay instalador para usuarios finales |
+| Para desarrollar | Node 22 o posterior, pnpm 9 y Google Chrome para las pruebas de navegador |
 
-Estos presets afectan principalmente:
-- cantos
-- caras internas del espesor
-- material auxiliar del pliegue
+Illustrator sigue siendo el **único editor vectorial**: Tesseract no modifica el troquel.
 
-## Export GLB
+## 2. Galería (capturas reales del panel en Illustrator)
 
-El export funciona bajo la regla **what you see is what you export**:
-- se exporta la postura actual del visor
-- con el pliegue actual
-- con el arte aplicado
-- con el espesor actual
-- sin variantes múltiples ni estado flat adicional
+| Corrugado B a +60° | Paperboard 425 a +60° |
+|---|---|
+| ![Corrugado B plegado a 60 grados](docs/fase2/evidencia/dev8-cep/capturas/panel/N0-B-corrugatedB-60.png) | ![Paperboard 425 plegado a 60 grados](docs/fase2/evidencia/dev8-cep/capturas/panel/N0-B-paperboard425-60.png) |
 
-## Estructura del proyecto
+El troquel de las capturas es una caja sintética de prueba, creada por el propio proyecto: dos paneles, un pliegue y arte de color en cada cara. Son de la validación de `3.0.1-dev.8`.
 
-```text
-CSXS/
-  manifest.xml
-icons/
-  icon_dark.png
-  icon_dark@2x.png
-  icon_normal.png
-  icon_normal@2x.png
-libs/
-  OrbitControls.js
-  three.min.js
-docs/
-  TECH_BRIEF_V1.md
-index.html
-main.js
-style.css
-linkedin_logo.svg
-tesseract_icon.svg
-tesseract_logo.svg
-README.md
-.gitignore
+Más evidencias de validación en `docs/release/evidencia/`, `docs/fase2/evidencia/` y `docs/ui/evidencia/`.
+
+## 3. Evolución y versiones
+
+| Versión | Fecha | Qué es | Dónde está |
+|---|---|---|---|
+| **v0.9.0-beta** | 2026-03 | Primera beta pública: extracción de dielines, plegado 3D, base, creases, presets White/Kraft/Gray, espesor, arte Front/Back, textura 4K, GLB. Licencia **MIT** | Etiqueta `v0.9.0-beta` → `c14540e` (fuente en git) y el ZIP publicado en el GitHub Release del mismo nombre. **Ver la nota abajo** |
+| V3, Fases 0–1 | 2026-10 | Auditoría, aislamiento, corrección de la fuga de GPU, caracterización, build IIFE, modularización (`src/`) con texto idéntico | Historial de V3 (`docs/fase0/`, `docs/fase1/`) |
+| V3, Fase 2 | 2026-10 | Oráculo geométrico exacto, motor experimental (en sombra), integración aislada | `docs/fase2/` |
+| **3.0.0-rc.1** | 2026-10-28 | Primer RC de V3 | Etiqueta `v3.0.0-rc.1` → `7258524` |
+| 3.0.1-dev.1 … dev.8.1 | 2026-11 | Robustez (D-0), interfaz Ebony, huecos y ventanas, cartones texturizados, corrección D8-1 | Historial y `docs/release/REGISTRO_DE_VERSIONES.md` |
+| **3.0.1-rc.1** | 2026-11-19 | RC validado en Illustrator; el código vigente | Etiqueta `v3.0.1-rc.1` → `1f83f82` |
+| **3.0.1-rc.2** | 2026-12-26 | Mismo código, licencia MIT y repositorio unificado | Etiqueta `v3.0.1-rc.2` y [pre-release](https://github.com/tdotp/-tesseract-illustrator-plugin/releases/tag/v3.0.1-rc.2) |
+
+**Nota sobre v0.9.0-beta.** El ZIP del Release se subió el 2026-03-16, después del commit `c14540e`. Su `main.js` añade la exportación de arte a 4K y el filtrado con mipmaps y anisotropía; **esos cambios no están en el commit**. El resto de archivos es idéntico.
+
+El código exacto distribuido se conserva:
+- en el propio Release;
+- en `reference/legacy-baseline/`, la copia congelada con huellas del plugin instalado.
+
+El manifiesto de ambos dice `ExtensionBundleVersion="0.1.0"`; la versión publicada es `0.9.0-beta`. Detalle en [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).
+
+**Cómo recuperar cada versión:**
+
+```bash
+git checkout v0.9.0-beta        # fuente de la beta (tal como se versionó)
 ```
 
-## Instalación local
+```bash
+git checkout v3.0.0-rc.1        # fuente del primer RC de V3
+```
 
-Este repositorio está pensado para correr como extensión **CEP** de Illustrator.
+```bash
+node tools/build/build-rc.mjs --commit 1f83f82 --version 3.0.1-rc.1 --verify   # reconstruye el paquete de 3.0.1-rc.1
+```
 
-Instalación típica de desarrollo:
-1. Clona o descarga este repo.
-2. Copia la carpeta completa del proyecto a tu carpeta de extensiones CEP.
-3. Abre Illustrator.
-4. Carga el panel desde el menú de extensiones correspondiente a tu instalación.
+## 4. Estado actual y limitaciones
 
-> Nota: en entornos de desarrollo CEP puede ser necesario permitir extensiones no firmadas según tu configuración local de Adobe.
+**RC `3.0.1-rc.1`:** `main.js` `955a3b9a…`. Instalado y validado en Illustrator 31.0.0. Detalle en [`docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md`](docs/release/TESSERACT_V3_RC_3.0.1-rc.1.md).
 
-## Estado
+**Limitaciones conocidas del producto:**
 
-Versión funcional / release candidate orientada a:
-- validación interna
-- iteración de UX
-- pruebas de export GLB
-- prototipado de empaques
+| Tema | Qué ocurre | Referencia |
+|---|---|---|
+| **Paneles perdidos** | El motor predeterminado puede omitir paneles **sin avisar**. **Compara el número de paneles con tu troquel antes de usar el resultado** | KI-04, KI-22 |
+| **Ventanas** | Solo se recortan con el motor nuevo activado | KI-05, KI-06 |
+| **Pliegues que no llegan al corte** | Pueden perder material sin aviso | KI-17 |
+| **Curvas** | Se convierten en rectas entre anclas, con los dos motores | KI-07 |
+| **Color del visor** | El arte se ve más oscuro en pantalla. El GLB no está afectado | F0 |
+| **Capas** | Los grupos dentro de otros grupos hacen fallar la extracción. La capa se busca por coincidencia parcial del nombre: «Stu**die**s» puede tomarse por la de corte | KI-10 |
+| **Mensaje de exportación** | Al cancelar «Guardar GLB», el estado puede indicar que se exportó | KI-25 |
+| **Espesor en la barra de estado** | Se muestra con un decimal; el modelo usa el valor exacto | D8-2 |
+| **Malla del motor nuevo** | Uniones en T en la triangulación | KI-40 |
+| **Corrugado** | La escala de la flauta entre tipos es aproximada | — |
 
-## Recomendaciones para el repo
+**Todavía no existe:** exportación OBJ, captura PNG (el botón está oculto), acabados (UVI, foil, emboss, mate/brillo) ni integración con Photoshop o Dimension.
 
-No subir al repositorio:
-- builds `.zip`
-- exports `.glb` o archivos de prueba pesados
-- capturas, videos y logs temporales
-- archivos de sistema como `.DS_Store`
+**Sin verificar:** el GLB pasa las comprobaciones propias del proyecto, pero no se ha ejecutado el validador oficial de Khronos sobre los GLB de V3.
 
-## Créditos
+Registro completo de incidencias en [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md).
 
-- Concepto y dirección de producto: Gerardo Calambas / tatto_posada
-- Desarrollo iterativo del plugin: Tesseract working build
+**Firma y distribución:** el paquete no está firmado y solo carga con `PlayerDebugMode=1`. La pre-release de GitHub ofrece el código fuente y las instrucciones para construirlo; **no incluye instalador**.
+
+## 5. Licencias
+
+| Parte | Licencia |
+|---|---|
+| **Tesseract V3** (código propio y documentación) | **[MIT](LICENSE)** © 2026 Gerardo Calambas - Tatto / TesserArt |
+| **v0.9.0-beta** (historia hasta `c14540e`, etiqueta `v0.9.0-beta`, rama `legacy/v0.9` y `historico/tesseract-v0.9.0-beta/`) | **MIT** © 2026 Tatto_Posada |
+| Etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`, y commits anteriores de V3 | **MIT**, por [declaración del titular](docs/LICENCIAS_Y_DERECHOS.md#4-declaración-del-titular-concesión-mit-sobre-v3). Sus archivos `LICENSE` originales no se reescriben |
+| Texturas de `ui/materiales/` | **MIT**, hasta donde alcancen los derechos del titular: son imágenes generadas con IA y editadas |
+| Troquel «Caja Botánica» (pruebas y evidencias) | **MIT** © 2026 Gerardo Calambas - Tatto, su autor |
+| Terceros | three.js r132 y OrbitControls (MIT); esbuild (MIT, solo para el build). Ver [`third_party/THIRD_PARTY_NOTICES.md`](third_party/THIRD_PARTY_NOTICES.md) |
+
+MIT no cede el nombre ni el logotipo de Tesseract. Alcance y procedencia de cada parte: [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).
+
+## 6. Documentación
+
+| Documento | Para qué |
+|---|---|
+| [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md) | **Empezar aquí** (sección «Lee esto primero») |
+| [`HANDOFF.md`](HANDOFF.md) | Bitácora técnica completa y límites de modificación |
+| [`docs/PLAN_MAESTRO_V3.md`](docs/PLAN_MAESTRO_V3.md) | Plan rector de V3 |
+| [`docs/release/REGISTRO_DE_VERSIONES.md`](docs/release/REGISTRO_DE_VERSIONES.md) | Versiones, fingerprints y etiquetas |
+| [`docs/release/NOTAS_v3.0.1-rc.2.md`](docs/release/NOTAS_v3.0.1-rc.2.md) | Notas de la versión e instalación desde el código |
+| [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) | Unificación de los repositorios, versión original y decisión de licencia |
+| [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md) | Licencia de cada parte, procedencia y derechos |
+| [`docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md`](docs/propuestas/B3_STUDIO_VISION_Y_ARQUITECTURA.md) | B3 / Tesseract Studio: **propuesta, no iniciada** |
+| `docs/fase0/`, `docs/fase1/`, `docs/fase2/`, `docs/ui/` | Informes históricos de cada fase (se conservan completos) |
+
+## 7. Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/` | Fuente del bundle de producto (módulos ES → IIFE con esbuild) |
+| `panel/` | Estáticos del paquete CEP (manifiesto, HTML, CSS, three.js r132) |
+| `ui/` | Interfaz Ebony y activos de materiales (`ui/materiales/`) |
+| `experimental/` | Motor geométrico experimental (opcional, en sombra) |
+| `reference/legacy-baseline/` | Copia congelada (solo lectura, con huellas) del plugin v0.9.0-beta instalado |
+| `tests/` | Baterías de producto, experimental e histórica; goldens y fixtures |
+| `tools/` | Build, instalación controlada, scripts de Illustrator y CDP |
+| `third_party/` | Avisos y licencias de terceros |
+| `docs/` | Documentación (ver el §6) |
+
+**Pruebas:**
+
+```bash
+tests/run-all.sh
+```
+
+Después, `tests/run-experimental.sh` y `tests/run-historico.sh`. No todas salen en verde en cualquier equipo:
+- con el RC instalado en Illustrator fallan 4 pruebas de aislamiento, que exigen que no haya ninguna copia de V3 instalada;
+- en un clon nuevo falla una prueba si no existe la carpeta `tests/results/`;
+- con Chrome 159 falla la referencia de interfaz «A9 · golden»; con Chrome 147 pasa.
+
+Clasificación y pruebas de cada caso: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §6.2.
+
+**Una batería en verde no significa que el motor predeterminado sea correcto:** varias pruebas fijan a propósito sus defectos conocidos para detectar cambios.
+
+## 8. Restricciones del proyecto
+
+- Illustrator es el único editor vectorial. Se conservan CEP/Chromium y three.js r132.
+- Ningún cambio de código funcional, del motor geométrico, del renderizador ni de la exportación sin autorización del autor.
+- Commits de autor único, sin trailers de coautoría de IA. Sin push, firma ni distribución sin autorización expresa.

@@ -1,0 +1,16 @@
+== cep-dev6-retirar · modo=ensayo · 2026-11-10T19:50:29Z
+OK    Illustrator cerrado (inicio); 1 auxiliares del paquete siguen vivos
+OK    slot main.js (dev.6)
+OK    slot manifest (dev.6)
+OK    slot = golden dev.6 salvo .debug
+OK    respaldo cep-rollback-dev6 árbol
+OK    respaldo cep-rollback-dev6 main.js
+OK    respaldo cep-rollback-dev6 manifest
+OK    respaldo cep-rollback-dev6 .debug
+OK    respaldo cep-rollback-dev6 permisos
+OK    respaldo cep-rollback-dev6 SHA256SUMS interno
+OK    respaldo cep-rollback-dev6 rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback-dev6 idéntico a cep-rollback-dev5/tesseract-v3-experimental
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+ENSAYO CORRECTO: dev.6 se podría retirar. No se borró nada.

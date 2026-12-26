@@ -1,0 +1,26 @@
+#!/bin/bash
+# Restaura el RC desde la copia verificada y comprueba cada huella. Se detiene ante cualquier diferencia.
+cd "$(dirname "$0")/../.." || exit 1
+EXT="$HOME/Library/Application Support/Adobe/CEP/extensions"; D="$EXT/tesseract-v3-experimental"; R="${ROLLBACK:-.scratch/ebony/cep-rollback}"; B="$R/tesseract-v3-experimental"
+arbol() { (cd "$1" && find . -type f ! -name .DS_Store -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -d' ' -f1); }
+ch() { n="$1"; v="$2"; e="$3"; if [ "$v" = "$e" ]; then echo "OK    $n $v"; else echo "FALLA $n obtenido=$v esperado=$e"; fallo=1; fi; }
+fallo=0
+pgrep -f 'Adobe Illustrator.app/Contents/MacOS/Adobe Illustrator' >/dev/null && { echo "RECHAZADO: Illustrator está abierto"; exit 3; }
+[ -e "$D" ] && { echo "RECHAZADO: el slot no está vacío"; exit 3; }
+ch copia_arbol "$(arbol "$B")" ecf2b3d4bff45429ce1c98193bcaa8094d7212df1bfc242486e2ef0a80db351d
+ch rc_tar "$(shasum -a 256 "$R/rc.tar" | cut -d' ' -f1)" "$(cut -d' ' -f1 "$R/rc.tar.sha256")"
+[ "$fallo" = 0 ] || { echo "COPIA NO VERIFICADA: no se restaura"; exit 4; }
+ditto "$B" "$D" || exit 5
+diff -r "$D" "$B" && echo "OK    diff -r sin diferencias" || fallo=1
+(cd "$D" && shasum -a 256 -c SHA256SUMS --quiet) && echo "OK    SHA256SUMS interno" || fallo=1
+ch slot_arbol "$(arbol "$D")" ecf2b3d4bff45429ce1c98193bcaa8094d7212df1bfc242486e2ef0a80db351d
+ch slot_main "$(shasum -a 256 "$D/main.js" | cut -d' ' -f1)" b36f3d8998555391627cc995a73e1f63714624015122b5e9a1400fe7d8275428
+ch slot_manifest "$(shasum -a 256 "$D/CSXS/manifest.xml" | cut -d' ' -f1)" c760989a746f171a2509ccb894e2da516b217bc2ac33ef41c4570c1016997f58
+ch slot_debug "$(shasum -a 256 "$D/.debug" | cut -d' ' -f1)" 9cb0070556b3f6c9c7cdaa16858a2867a9034d0cefdb5dd3ef2613088173368e
+ch slot_modo "$(stat -f '%Sp' "$D")" drwx------
+ch original_arbol "$(arbol "/Library/Application Support/Adobe/CEP/extensions/tesseract")" 2fc430e9360ec6b32eb9aa44846d0d1530f58b3e106110c8d7d0955a26873202
+ch validador_arbol "$(arbol "$EXT/TesserArt_Validator")" 2bae95d0b60667f3032f983905e37496004932c67b56222ad030d5eee91a811d
+for v in 12 11 10 9; do x="$(defaults read com.adobe.CSXS.$v PlayerDebugMode 2>/dev/null)" && echo "      CSXS.$v PlayerDebugMode=$x"; done
+tools/a4/a4-experimental.sh snapshot "$R/snapshot-final.txt" | tail -1
+if diff "$R/snapshot-inicial.txt" "$R/snapshot-final.txt"; then echo "OK    snapshot final = snapshot inicial"; else echo "FALLA snapshot"; fallo=1; fi
+echo "fallo=$fallo"; exit $fallo

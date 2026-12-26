@@ -1,0 +1,194 @@
+{
+ "fecha": "2026-11-11T21:40:23.015Z",
+ "doc": "N0-B",
+ "pasos": {
+  "legacy": {
+   "modo": "sombra",
+   "origen": "legacy",
+   "construccion": "Construcción actual: LEGACY · 2 paneles · 1 pliegues · base P0",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "base": "0",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 2 paneles, 1 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "ventanas": 0,
+   "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-1-legacy.png"
+  },
+  "activo": {
+   "modo": "activo",
+   "origen": "experimental",
+   "construccion": "Construcción actual: EXPERIMENTAL (experimental-f2a2) · 2 paneles · 1 pliegues · base P0",
+   "meta": "2 paneles · 1 pliegues · base P0",
+   "base": "0",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 2 paneles, 1 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "ventanas": [
+    {
+     "px": 353,
+     "centro": [
+      248.4966350305252,
+      172.55163242023767
+     ],
+     "caja": [
+      286,
+      97,
+      331,
+      111
+     ]
+    }
+   ],
+   "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-2-activo.png"
+  },
+  "seleccion": [
+   {
+    "base": "0",
+    "trasClicVentana": "0",
+    "trasClicMaterial": "0",
+    "puntoVentana": [
+     248.4966350305252,
+     172.55163242023767
+    ],
+    "puntoMaterial": [
+     225.22459893048128,
+     172.55163242023767
+    ]
+   },
+   {
+    "base": "1",
+    "trasClicVentana": "1",
+    "trasClicMaterial": "0",
+    "puntoVentana": [
+     248.4966350305252,
+     172.55163242023767
+    ],
+    "puntoMaterial": [
+     225.22459893048128,
+     172.55163242023767
+    ]
+   }
+  ],
+  "plegado": {
+   "0": {
+    "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-3-plegado-0.png",
+    "general": "0°"
+   },
+   "60": {
+    "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-3-plegado-60.png",
+    "general": "+60°"
+   },
+   "90": {
+    "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-3-plegado-90.png",
+    "general": "+90°"
+   },
+   "-60": {
+    "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-3-plegado--60.png",
+    "general": "-60°"
+   }
+  },
+  "base": {
+   "antes": "0",
+   "despues": "1",
+   "panelesDespues": 2,
+   "ventanas": 1
+  },
+  "material": {
+   "caja": [
+    [
+     86,
+     84,
+     665,
+     389
+    ],
+    [
+     86,
+     84,
+     665,
+     389
+    ]
+   ],
+   "ventanas": 1
+  },
+  "arte": {
+   "pill": "Layers",
+   "ventanas": [
+    {
+     "px": 353,
+     "caja": [
+      286,
+      97,
+      331,
+      111
+     ]
+    }
+   ],
+   "antes": {
+    "px": 353,
+    "caja": [
+     286,
+     97,
+     331,
+     111
+    ]
+   },
+   "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-4-arte.png"
+  },
+  "espesor15": {
+   "ventanas": 1,
+   "paneles": 2,
+   "captura": "tests/results/ebony-cep-dev7/capturas/huecos-N0-B-5-espesor-1-5.png"
+  },
+  "oyentes": {
+   "labels-toggle": 1,
+   "fit-view": 1,
+   "app-menu-trigger": 1,
+   "apply-thickness-btn": 1,
+   "material-preset": 1,
+   "continue-3d-btn": 1
+  },
+  "estabilidad": {
+   "ventanasTrasReconstruir": 1,
+   "sombra": {
+    "origen": "legacy",
+    "ventanas": 0
+   },
+   "reactivado": {
+    "origen": "experimental",
+    "ventanas": 1
+   },
+   "invalida": {
+    "origen": "legacy",
+    "texto": "Construcción actual: LEGACY (fallback) · 2 paneles · 1 pliegues · base P1",
+    "ventanas": 0
+   },
+   "recuperado": "experimental"
+  }
+ },
+ "veredictos": {
+  "a1_legacyInicial": "APRUEBA",
+  "a2_activacionVisible": "APRUEBA",
+  "bc_panelesYVentana": "APRUEBA",
+  "b_seleccion": "APRUEBA",
+  "c_plegadoYBase": "APRUEBA",
+  "d_material": {
+   "veredicto": "APRUEBA",
+   "deltaPx": 0,
+   "tol": 0
+  },
+  "d_arteNoTapa": "APRUEBA",
+  "e_espesor": "APRUEBA",
+  "g_estabilidad": "APRUEBA",
+  "g_consola": "APRUEBA"
+ },
+ "erroresConsola": [],
+ "erroresSeleccion": 0,
+ "veredictoGlobal": "APRUEBA"
+}

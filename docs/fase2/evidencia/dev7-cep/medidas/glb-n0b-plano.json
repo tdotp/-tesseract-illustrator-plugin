@@ -1,0 +1,34 @@
+{
+ "fecha": "2026-11-11T21:41:54.484Z",
+ "nombre": "dev7-n0b-activo-plano.glb",
+ "cancelar": false,
+ "manual": true,
+ "hoja": {
+  "captura": "tests/results/ebony-cep-dev7/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/dev7-n0b-activo-plano.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/dev7-n0b-activo-plano.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev7-n0b-activo-plano.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep-dev7/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/dev7-n0b-activo-plano.glb",
+  "bytes": 298172,
+  "sha256": "86df2431d1987627df213ba9aa95bd92098f45776df3c554b757fb168518b307",
+  "errores": 0
+ },
+ "iguales": [],
+ "erroresConsola": []
+}

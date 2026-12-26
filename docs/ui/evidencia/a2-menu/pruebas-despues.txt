@@ -1,0 +1,22 @@
+✔ capas: el visor es su propio contexto de apilamiento, por debajo del encabezado, sin subir z-index ni desactivar la órbita (2433.4855ms)
+✔ el menú se abre con el ratón en Importación y sus opciones habilitadas reciben el puntero (4698.923541ms)
+✔ en 3D, las cuatro opciones están encima del visor en todos los tamaños, con y sin mensaje, y sobre la ayuda de gestos (11302.44075ms)
+✔ Diagnóstico desde el menú: abre la sección y cierra el menú, sin mover pose ni cámara (2650.202833ms)
+✔ Probar conexión desde el menú: llega a Illustrator una vez, informa y cierra el menú, en Importación y en 3D (2784.957ms)
+✔ enlace de crédito desde el menú: abre la URL una sola vez y cierra el menú, en Importación y en 3D (2674.084958ms)
+✔ Exportación desde el menú: abre la hoja; se cierra con el botón y con el fondo, sin Escape (2384.96475ms)
+✔ mensaje y menú visibles: no se solapan, el mensaje sigue operable y vuelve a su sitio al cerrar el menú (11333.4455ms)
+✔ un mensaje que aparece con el menú abierto tampoco lo tapa ni lo cierra (759.081291ms)
+✔ cerrar el mensaje con el menú abierto: el menú sigue abierto y nada de debajo recibe el clic (3778.769ms)
+✔ la acción «Ver» de un error persistente con el menú abierto navega y cierra el menú (2028.512792ms)
+✔ cerrar el menú no altera pose ni cámara: con su botón, con clic en el visor y con clic en el encabezado (2581.912667ms)
+✔ tras cerrar el menú se orbita con normalidad; el arrastre sobre el visor sigue llegando a la cámara (2417.695875ms)
+✔ sin Escape: toda acción esencial tiene alternativa con el ratón (2381.906875ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54663.185625

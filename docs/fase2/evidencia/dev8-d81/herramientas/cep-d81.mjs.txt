@@ -1,0 +1,48 @@
+// dev.8.1 · D8-1 — Validación CEP REAL del espesor (puerto 8089, panel tesseract-v3-experimental). Solo controles reales del panel y lectura del DOM:
+// para cada cartón, la muestra; después «Aplicar» real (#apply-thickness-btn) SIN editar y confirmación del campo visible SIN editar. El espesor real se
+// lee del mensaje «Espesor aplicado: X mm.», que el panel compone desde S.currentThicknessMm (ui/scripts/shell.js, contexto()). Flechas desde 0,425.
+// Deja Paperboard 425 aplicado sin editar a 60° para el GLB de control (ebony-cep.mjs glb --manual) y la medición del espesor en el GLB.
+//   DOC=N0-A node .scratch/dev8/d81/cep-d81.mjs
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const ROOT = process.cwd(); const { listTargets, pickTarget, connect } = await import(pathToFileURL(path.join(ROOT, 'tools/a4/cdp-run.mjs')).href);
+const OUT = path.resolve(process.env.SALIDA || '.scratch/dev8/d81/cep'), DOC = process.env.DOC || 'N0-A'; fs.mkdirSync(path.join(OUT, 'capturas'), { recursive: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+{ const r = await connect(pickTarget(await listTargets(8089), 'tesseract-v3-experimental')); await r.send('Page.reload', { ignoreCache: true }).catch(() => {}); await r.close(); await sleep(3500); }
+const c = await connect(pickTarget(await listTargets(8089), 'tesseract-v3-experimental')); await c.send('Runtime.enable'); await c.send('Log.enable').catch(() => {}); await c.send('Page.enable').catch(() => {});
+const ev0 = c.events.length; const ev = (js) => c.eval(`(async () => { ${js} })()`);
+const espera = (cond, ms = 90000) => ev(`const t0 = performance.now(); while (!(${cond})) { if (performance.now() - t0 > ${ms}) throw new Error('espera agotada'); await new Promise((r) => setTimeout(r, 100)); } return true;`);
+const R = { doc: DOC, fecha: new Date().toISOString(), casos: [], capturas: [] };
+const foto = async (n) => { const s = await c.send('Page.captureScreenshot', { format: 'png' }); const f = path.join(OUT, 'capturas', `${DOC}-${n}.png`); fs.writeFileSync(f, Buffer.from(s.data, 'base64')); R.capturas.push(path.basename(f)); };
+const leer = () => ev(`const $ = (i) => document.getElementById(i); return { preset: $('material-preset').value, control: $('thickness-input').value, visible: $('thickness-visible').value, mensaje: ($('global-message-text') || {}).textContent, estado: $('status-area').textContent.trim().slice(0, 80) };`);
+const marca = () => ev(`document.getElementById('global-message-text').textContent = '·'; return true;`); /* el siguiente mensaje del panel lo sustituye: así no se lee uno anterior */
+const quieto = () => espera(`!/Rebuild|Scanning/.test(document.getElementById('status-area').textContent) && document.getElementById('global-message-text').textContent !== '·'`);
+const plegar = async (g) => { await ev(`const f = document.getElementById('fold-all'); f.value = ${g}; f.dispatchEvent(new Event('input', { bubbles: true }));`); await sleep(900); };
+const material = async (k) => { await marca(); await ev(`document.querySelector('[data-material="${k}"]').click();`); await espera(`document.getElementById('material-preset').value === '${k}'`); await quieto(); await sleep(1200); return leer(); };
+const aplicarReal = async () => { await marca(); await ev(`document.getElementById('apply-thickness-btn').click();`); await quieto(); await sleep(1200); return leer(); };
+const confirmarVisible = async () => { await marca(); await ev(`const i = document.getElementById('thickness-visible'); i.focus(); i.dispatchEvent(new Event('change', { bubbles: true })); i.blur();`); await quieto(); await sleep(1200); return leer(); };
+const flecha = async (k) => { await marca(); await ev(`document.getElementById('thickness-visible').dispatchEvent(new KeyboardEvent('keydown', { key: '${k}', bubbles: true, cancelable: true }));`); await quieto(); await sleep(1200); return leer(); };
+const mm = (t) => { const m = /Espesor aplicado: ([0-9]+(?:,[0-9]+)?) mm/.exec(t || ''); return m ? Number(m[1].replace(',', '.')) : null; };
+const NOMINAL = { paperboard320: 0.32, paperboard425: 0.425, paperboard520: 0.52, paperboard620: 0.62, corrugatedF: 0.8, corrugatedE: 1.6, corrugatedB: 3.2, corrugatedC: 4.0, corrugatedA: 4.8 };
+const fmt = (v) => { const r = Math.round(v * 1000) / 1000; return Math.abs(r * 100 - Math.round(r * 100)) < 1e-6 ? r.toFixed(2) : r.toFixed(3); };
+
+await ev(`if (document.getElementById('three-view').style.display !== 'none') { document.getElementById('back-btn').click(); await new Promise((r) => setTimeout(r, 300)); } document.getElementById('extract-btn').click();`);
+await espera(`/ready|warning/.test(document.getElementById('import-screen').dataset.state)`); await sleep(400);
+await ev(`document.getElementById('continue-3d-btn').click();`); await espera(`/3D ready|3D error|failed/.test(document.getElementById('status-area').textContent)`); await sleep(1500);
+await ev(`document.getElementById('tab-btn-material').click();`); await plegar(60); await material('white');
+
+for (const [k, v] of Object.entries(NOMINAL)) {
+  if (k === 'paperboard425') await material('white'); /* desde un liso, para que la muestra aplique el espesor y su mensaje sea el del espesor */
+  const tras = await material(k), real = await aplicarReal(), vis = await confirmarVisible();
+  const caso = { material: k, nominal: v, trasMuestra: tras, trasAplicarSinEditar: real, trasConfirmarVisibleSinEditar: vis,
+    ok: { control: parseFloat(tras.control) === v, visible: tras.visible === fmt(v).replace('.', ','), aplicarSinEditar: mm(real.mensaje) === v && parseFloat(real.control) === v, visibleSinEditar: parseFloat(vis.control) === v } };
+  caso.aprueba = Object.values(caso.ok).every(Boolean); R.casos.push(caso);
+  if (k === 'paperboard425') await foto('paperboard425-tras-aplicar-sin-editar');
+}
+await material('white'); const d425 = await material('paperboard425');
+const arriba = await flecha('ArrowUp'), abajo = await flecha('ArrowDown');
+R.flechas = { inicio: d425, arriba, abajo, ok: mm(arriba.mensaje) === 0.475 && arriba.visible === '0,475' && mm(abajo.mensaje) === 0.425 && abajo.visible === '0,425' };
+const final = await aplicarReal(); await plegar(60); await foto('paperboard425-60-para-glb'); R.estadoParaGlb = final;
+R.erroresConsola = c.events.slice(ev0).filter((e) => e.method === 'Runtime.exceptionThrown' || (e.method === 'Runtime.consoleAPICalled' && e.params.type === 'error') || (e.method === 'Log.entryAdded' && e.params.entry.level === 'error')).map((e) => JSON.stringify(e.params).slice(0, 400));
+R.global = R.casos.every((x) => x.aprueba) && R.flechas.ok && mm(final.mensaje) === 0.425 && !R.erroresConsola.length ? 'APRUEBA' : 'FALLA';
+fs.writeFileSync(path.join(OUT, `d81-${DOC}.json`), JSON.stringify(R, null, 1)); await c.close();
+console.log(JSON.stringify({ global: R.global, casos: R.casos.map((x) => [x.material, x.trasMuestra.control, x.trasMuestra.visible, x.trasAplicarSinEditar.mensaje, x.aprueba]), flechas: [R.flechas.arriba.visible, R.flechas.abajo.visible, R.flechas.ok], final: final.mensaje, errores: R.erroresConsola.length }, null, 0));

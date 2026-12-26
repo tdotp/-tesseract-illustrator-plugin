@@ -1,0 +1,690 @@
+{
+ "hueco-centrado": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    6400
+   ]
+  },
+  "h0": {
+   "netas": [
+    2400,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2400,
+    3200
+   ],
+   "caras": [
+    2400,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     800,
+     800,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "hueco-descentrado": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    3000,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    3000,
+    3200
+   ],
+   "caras": [
+    3000,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     200,
+     200,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "varios-huecos": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    2675,
+    3200
+   ],
+   "triangulos": [
+    12,
+    72
+   ],
+   "glbTriangulos": 106,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2675,
+    3200
+   ],
+   "caras": [
+    2675,
+    3200
+   ],
+   "triangulos": [
+    12,
+    72
+   ],
+   "glbTriangulos": 84,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     200,
+     200,
+     0,
+     1
+    ],
+    [
+     "hueco",
+     25,
+     25,
+     0,
+     1
+    ],
+    [
+     "hueco",
+     300,
+     300,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "anidados": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    6400
+   ]
+  },
+  "h0": {
+   "netas": [
+    1400,
+    3200,
+    184
+   ],
+   "triangulos": [
+    12,
+    32,
+    32
+   ],
+   "glbTriangulos": 94,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 3,
+   "netas": [
+    1400,
+    3200,
+    184
+   ],
+   "caras": [
+    1400,
+    3200,
+    184
+   ],
+   "triangulos": [
+    12,
+    32,
+    32
+   ],
+   "glbTriangulos": 76,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     1800,
+     1600,
+     1,
+     1
+    ],
+    [
+     "hueco",
+     16,
+     16,
+     0,
+     2
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "borde-0.3": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    2791,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    2806,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2806,
+    3200
+   ],
+   "caras": [
+    2806,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     394,
+     394,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "borde-0.6": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    2782,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    2812,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2812,
+    3200
+   ],
+   "caras": [
+    2812,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     388,
+     388,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "pliegue-0.3": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    2891,
+    3215
+   ]
+  },
+  "h0": {
+   "netas": [
+    2906,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2906,
+    3200
+   ],
+   "caras": [
+    2906,
+    3200
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     294,
+     294,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "cruzado-por-pliegue": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3000,
+    3000
+   ]
+  },
+  "h0": {
+   "netas": [
+    3000,
+    3000
+   ],
+   "triangulos": [
+    28,
+    28
+   ],
+   "glbTriangulos": 68,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    3000,
+    3000
+   ],
+   "caras": [
+    3000,
+    3000
+   ],
+   "triangulos": [
+    28,
+    28
+   ],
+   "glbTriangulos": 56,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": []
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "contorno-de-pliegues": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    2400,
+    3200,
+    800
+   ],
+   "triangulos": [
+    12,
+    12,
+    32
+   ],
+   "glbTriangulos": 68,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 3,
+   "netas": [
+    2400,
+    3200,
+    800
+   ],
+   "caras": [
+    2400,
+    3200,
+    800
+   ],
+   "triangulos": [
+    12,
+    12,
+    32
+   ],
+   "glbTriangulos": 56,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "crease",
+     800,
+     0,
+     1,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "solapa-mixto": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3200,
+    3200
+   ]
+  },
+  "h0": {
+   "netas": [
+    2400,
+    3200,
+    800
+   ],
+   "triangulos": [
+    12,
+    12,
+    32
+   ],
+   "glbTriangulos": 68,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 3,
+   "netas": [
+    2400,
+    3200,
+    800
+   ],
+   "caras": [
+    2400,
+    3200,
+    800
+   ],
+   "triangulos": [
+    12,
+    12,
+    32
+   ],
+   "glbTriangulos": 56,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "mixto",
+     800,
+     0,
+     1,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": true,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "real-caja-simple (N0-B)": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3000,
+    3000
+   ]
+  },
+  "h0": {
+   "netas": [
+    2900.000161,
+    2999.999707
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2900,
+    3000
+   ],
+   "caras": [
+    2900,
+    3000
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     100,
+     100,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": false,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ },
+ "real-compuesto": {
+  "legacy": {
+   "paneles": 2,
+   "areas": [
+    3000,
+    3000
+   ]
+  },
+  "h0": {
+   "netas": [
+    2900.000161,
+    2999.999707
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 54,
+   "glbErrores": 0
+  },
+  "dev7": {
+   "paneles": 2,
+   "netas": [
+    2900,
+    3000
+   ],
+   "caras": [
+    2900,
+    3000
+   ],
+   "triangulos": [
+    12,
+    32
+   ],
+   "glbTriangulos": 44,
+   "glbErrores": 0,
+   "glbDegenerados": 0,
+   "todasCerradas": true,
+   "normalesMal": 0,
+   "anillos": [
+    [
+     "hueco",
+     100,
+     100,
+     0,
+     1
+    ]
+   ]
+  },
+  "coincideConH0": {
+   "netas": false,
+   "triangulos": true,
+   "glbTriangulos": false
+  }
+ }
+}

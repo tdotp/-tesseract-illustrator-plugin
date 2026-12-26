@@ -1,0 +1,17 @@
+// P0/P1: misma geometría N0-H bajo distintos modelos de coordenadas; qué base elige cada motor y por qué
+import { dielineN0H, MM_PER_PT } from '../../tools/illustrator/docs-dev7.mjs';
+import * as E from '../../experimental/plegado/index.js';
+import { createLegacyEngine } from '../../src/core/engine.js';
+const L = createLegacyEngine({ log: () => {} });
+const PX = (mm) => +(mm / MM_PER_PT).toFixed(6), H = PX(120);
+const mapa = (d, f) => { const t = (tr) => ({ ...tr, points: tr.points.map((q) => { const k = (p) => { const [x, y] = f(p.x, p.y); return { x, y }; }; return { ...q, anchor: k(q.anchor), left: q.left && k(q.left), right: q.right && k(q.right) }; }) }); return { ...d, outerBoundary: t(d.outerBoundary), holes: d.holes.map(t), creases: d.creases.map(t) }; };
+const modelos = {
+  'banco (mm exactos)': (x, y) => [x, y],
+  'SVG px × PT, y hacia abajo': (x, y) => [PX(x) * MM_PER_PT, PX(y) * MM_PER_PT],
+  'SVG px × PT, y hacia arriba (y = −px)': (x, y) => [PX(x) * MM_PER_PT, -PX(y) * MM_PER_PT],
+  'SVG px × PT, origen abajo (y = H − px)': (x, y) => [PX(x) * MM_PER_PT, (H - PX(y)) * MM_PER_PT],
+  'float32(px) × PT, y = −px': (x, y) => [Math.fround(PX(x)) * MM_PER_PT, -Math.fround(PX(y)) * MM_PER_PT],
+};
+for (const [nombre, f] of Object.entries(modelos)) { const d = mapa(dielineN0H(), f); const m = E.adaptarPanelModel(d, { eps: 0.05, contrato: '1.1' });
+  const perf = m.panels.findIndex((p) => p.holes && p.holes.length), otro = 1 - perf; const b = E.baseDefecto(m); const lg = L.buildPanels(d);
+  console.log(nombre.padEnd(40), 'bruta', m.panels.map((p) => p.area.toFixed(12)).join(' / '), ' Δ(perf−otro)=', (m.panels[perf].area - m.panels[otro].area).toExponential(3), ' base exp.=P' + b, b === perf ? '(perforado)' : '(sin hueco)', ' legacy base=P' + L.defaultBaseIndex(lg), 'legacy áreas', lg.panels.map((p) => p.area.toFixed(6)).join('/')); }

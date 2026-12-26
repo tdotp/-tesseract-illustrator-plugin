@@ -1,0 +1,36 @@
+{
+ "fecha": "2026-11-03T20:42:35.188Z",
+ "nombre": "ebony-sombra-arte-60-baseP1.glb",
+ "cancelar": false,
+ "manual": false,
+ "hoja": {
+  "captura": "tests/results/ebony-cep/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/ebony-sombra-arte-60-baseP1.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/ebony-sombra-arte-60-baseP1.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/ebony-sombra-arte-60-baseP1.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/ebony-sombra-arte-60-baseP1.glb",
+  "bytes": 297900,
+  "sha256": "67ba14d73ea54999a6dd24de8f0247f6dea6dee27aafe9ff2f517d94993641a1",
+  "errores": 0
+ },
+ "iguales": [
+  "real-sombra-arte-60.glb"
+ ],
+ "erroresConsola": []
+}

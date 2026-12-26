@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-11-06T04:11:12.498Z",
+ "nombre": "dev3-sombra-60.glb",
+ "cancelar": false,
+ "manual": false,
+ "hoja": {
+  "captura": "tests/results/ebony-cep/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/dev3-sombra-60.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/dev3-sombra-60.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev3-sombra-60.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/dev3-sombra-60.glb",
+  "bytes": 54672,
+  "sha256": "cd799b59ef81eccd9b344b795f2f14ad9b0041cbb3ff7a54bbbd3202cf019b1f",
+  "errores": 0
+ },
+ "iguales": [
+  "glb-sombra60.glb",
+  "real-sombra-60.glb"
+ ],
+ "erroresConsola": []
+}

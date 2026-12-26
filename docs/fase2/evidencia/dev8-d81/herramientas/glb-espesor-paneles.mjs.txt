@@ -1,0 +1,16 @@
+// dev.8.1 — Espesor de cada panel texturizado de un GLB: para cada tapa (malla plana con textura de cartón), el plano por mínimos cuadrados de TODOS
+// sus vértices; su pareja es la tapa de normal opuesta más cercana; espesor = media y extremos de la distancia de los vértices de una al plano de la otra.
+import fs from 'node:fs'; import { parseGLB, readAccessor } from '../../../tests/lib/glb.mjs';
+const g = parseGLB(fs.readFileSync(process.argv[2])), J = g.json;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], L=(a)=>Math.hypot(...a);
+const tapas = [];
+J.meshes.forEach((m, mi) => { const p = m.primitives[0], t = J.materials[p.material].pbrMetallicRoughness.baseColorTexture; if (!t || J.images[J.textures[t.index].source].mimeType === undefined) return;
+  const P = readAccessor(g, p.attributes.POSITION).data, I = readAccessor(g, p.indices).data, V = []; for (let i = 0; i < P.length; i += 3) V.push([P[i]*1000, P[i+1]*1000, P[i+2]*1000]);
+  let n = [0,0,0], plano = true, n0 = null; for (let k = 0; k < I.length; k += 3) { const x = cr(sub(V[I[k+1]],V[I[k]]), sub(V[I[k+2]],V[I[k]])); if (L(x) < 1e-12) continue; const u = x.map((v)=>v/L(x)); if (!n0) n0 = u; else if (Math.abs(Math.abs(dot(u,n0))-1) > 1e-4) plano = false; n = [n[0]+x[0], n[1]+x[1], n[2]+x[2]]; }
+  if (!plano) return; n = n.map((v)=>v/L(n)); const c = V.reduce((s,v)=>[s[0]+v[0]/V.length, s[1]+v[1]/V.length, s[2]+v[2]/V.length],[0,0,0]);
+  tapas.push({ mi, tex: t.index, n, c, V }); });
+const res = [];
+for (const a of tapas) { let mejor = null; for (const b of tapas) { if (b === a || b.tex === a.tex || dot(a.n, b.n) > -0.999) continue; const d = Math.abs(dot(sub(b.c, a.c), a.n)), lat = L(sub(sub(b.c, a.c), a.n.map((x)=>x*dot(sub(b.c,a.c),a.n)))); if (lat > 1 || d > 10) continue; if (!mejor || d < mejor.d) mejor = { b, d }; }
+  if (!mejor || a.mi > mejor.b.mi) continue; const ds = mejor.b.V.map((v)=>Math.abs(dot(sub(v, a.c), a.n)));
+  res.push({ tapas: [a.mi, mejor.b.mi], media: +(ds.reduce((s,x)=>s+x,0)/ds.length).toFixed(5), min: +Math.min(...ds).toFixed(5), max: +Math.max(...ds).toFixed(5), paralelismo: +(-dot(a.n, mejor.b.n)).toFixed(7) }); }
+console.log(JSON.stringify({ archivo: process.argv[2].split('/').pop(), paneles: res.length, espesorMedio: { min: Math.min(...res.map((r)=>r.media)), max: Math.max(...res.map((r)=>r.media)) }, extremos: [Math.min(...res.map((r)=>r.min)), Math.max(...res.map((r)=>r.max))], res }, null, 1));

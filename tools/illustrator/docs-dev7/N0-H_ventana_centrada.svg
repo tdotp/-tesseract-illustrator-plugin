@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="340.157266" height="340.157266" viewBox="0 0 340.157266 340.157266">
+  <g id="Creases">
+    <path fill="none" stroke="#d3195b" stroke-width="0.5" d="M170.078633,56.692878L170.078633,283.464388"/>
+  </g>
+  <g id="Cuts">
+    <path fill="none" stroke="#28aae1" stroke-width="0.75" d="M56.692878,56.692878L283.464388,56.692878L283.464388,283.464388L56.692878,283.464388Z"/>
+    <path fill="none" stroke="#28aae1" stroke-width="0.75" d="M198.425072,113.385755L255.11795,113.385755L255.11795,226.771511L198.425072,226.771511Z"/>
+  </g>
+</svg>

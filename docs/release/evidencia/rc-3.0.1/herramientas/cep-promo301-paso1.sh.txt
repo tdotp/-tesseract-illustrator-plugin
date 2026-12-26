@@ -1,0 +1,77 @@
+#!/bin/bash
+# PROMOCIÓN 3.0.1-rc.1 (autorización del usuario, 2026-11-19): derivado en UN solo paso de cep-dev81-paso1.sh con sustituciones explícitas: respaldo nuevo cep-rollback-promo301, cep-rollback-dev81 añadido a los respaldos previos (referencia), nombres de registro rc301. Sin otros cambios de lógica.
+# dev.8.1 (corrección D8-1): derivado de cep-dev8-paso1.sh (ejecutado el 2026-11-19) en UN solo paso con sustituciones explícitas; respaldo nuevo cep-rollback-promo301.
+# Paso 1 de la validación CEP de 3.0.1-dev.8 (R1 y R3): comprobaciones de solo lectura → respaldo NUEVO y verificado del RC →
+# retirada del RC → instalación temporal de dev.8 SOLO en tesseract-v3-experimental, con el instalador genérico como única vía.
+#   bash .scratch/ebony/cep-promo301-paso1.sh --ensayo                                   solo lectura: comprueba todo y no escribe nada
+#   bash .scratch/ebony/cep-promo301-paso1.sh --autorizado-por-usuario=AAAA-MM-DD         ejecución real (fecha de la autorización expresa)
+# Cualquier discrepancia antes de la retirada detiene el script SIN modificar el slot. El respaldo nunca sobrescribe otro (mkdir sin -p).
+# Derivado de cep-dev6-paso1.sh (ensayado, ejecutado y aprobado el 2026-11-10); procedimiento: docs/fase2/DEV8_PROCEDIMIENTO_CEP.md.
+# NOTA: tools/a4/a4-experimental.sh install/uninstall NO comprueba si Illustrator está abierto; invocarlo directamente sin este envoltorio
+# (o cep-promo301-retirar.sh) NO está autorizado en esta validación.
+set -u -o pipefail
+source "$(cd "$(dirname "$0")" && pwd -P)/cep-promo301-comun.sh"
+
+MODO=""; AUT=""
+for a in "$@"; do case "$a" in --ensayo) MODO=ensayo;; --autorizado-por-usuario=*) MODO=real; AUT="${a#*=}";; *) echo "opción desconocida: $a"; exit 2;; esac; done
+[ -n "$MODO" ] || { echo "uso: cep-promo301-paso1.sh --ensayo | --autorizado-por-usuario=AAAA-MM-DD"; exit 2; }
+[ "$MODO" = real ] && cep8_exigir_fecha "$AUT"
+cd "$CEP8_ROOT" || exit 2
+echo "== cep-dev8-paso1 · modo=$MODO${AUT:+ · autorización $AUT} · $(date -u +%Y-%m-%dT%H:%M:%SZ) · repo $(git rev-parse HEAD)"
+
+# ── A. Comprobaciones de solo lectura (no escriben en el repositorio, el slot ni los respaldos) ──
+cep8_exigir_illustrator_cerrado "inicio"; cep8_exigir_puerto_libre
+[ -z "$(git status --porcelain -- src ui panel reference experimental tools/build tests/golden)" ] && cep8_ok "código de producto y goldens sin cambios" || cep8_mal "hay cambios en código de producto o goldens"
+T=$(mktemp -d "${TMPDIR:-/tmp}/cep6-build.XXXXXX") || exit 2
+if node tools/build/build-experimental.mjs --out "$T/dx" >/dev/null 2>&1 && cmp -s "$T/dx/SHA256SUMS" "$CEP8_GOLDEN"; then cep8_ok "construcción limpia = golden producto-3.0.1-dev.8 (SHA256SUMS completo)"; else cep8_mal "la construcción limpia no reproduce el golden"; fi; rm -rf "$T"
+cmp -s "$CEP8_DIST/SHA256SUMS" "$CEP8_GOLDEN" && (cd "$CEP8_DIST" && shasum -a 256 -c SHA256SUMS --quiet >/dev/null 2>&1) && cep8_ok "dist-experimental = golden y sus archivos = SHA256SUMS" || cep8_mal "dist-experimental no es el bundle del golden"
+cep8_igual "dist-experimental main.js" "$(cep8_sha "$CEP8_DIST/main.js")" "$CEP8_DEV8_MAIN"
+[ -e "$CEP8_DIST/.debug" ] && cep8_mal "dist-experimental contiene .debug (el instalador lo escribe en el destino)" || cep8_ok "dist-experimental sin .debug"
+cep8_verificar_rc_en "$CEP8_SLOT" "slot"
+cep8_verificar_protegidas
+for r in "${CEP8_RESPALDOS_PREVIOS[@]}"; do cep8_verificar_respaldo "$r" "$CEP8_SLOT"; done
+cep8_player_debug
+[ -e "$CEP8_RESPALDO" ] && cep8_mal "ya existe $CEP8_RESPALDO (no se sobrescribe un respaldo)" || cep8_ok "destino del respaldo libre: $CEP8_RESPALDO"
+[ -x "$CEP8_INSTALADOR" ] && cep8_ok "instalador presente" || cep8_mal "instalador ausente o no ejecutable"
+if [ "$cep8_fallos" != 0 ]; then echo "ALTO: $cep8_fallos comprobaciones fallidas. No se escribió nada y el slot no se modificó."; exit 4; fi
+if [ "$MODO" = ensayo ]; then echo "ENSAYO CORRECTO: todas las comprobaciones previas pasan. No se escribió nada."; exit 0; fi
+
+# ── B. Respaldo nuevo del RC (el slot todavía no se toca) ──
+mkdir "$CEP8_RESPALDO" || { echo "ALTO: no se pudo crear $CEP8_RESPALDO"; exit 5; }
+B="$CEP8_RESPALDO/tesseract-v3-experimental"
+ditto "$CEP8_SLOT" "$B" || { echo "ALTO: falló la copia. Slot sin modificar."; exit 5; }
+cep8_verificar_rc_en "$B" "respaldo nuevo"; diff -r "$CEP8_SLOT" "$B" >/dev/null && cep8_ok "respaldo nuevo idéntico al slot (diff -r)" || cep8_mal "respaldo nuevo difiere del slot"
+for r in "${CEP8_RESPALDOS_PREVIOS[@]}"; do diff -r "$r/tesseract-v3-experimental" "$B" >/dev/null && cep8_ok "respaldo nuevo = $(basename "$r")" || cep8_mal "respaldo nuevo difiere de $(basename "$r")"; done
+(cd "$CEP8_RESPALDO" && tar -cf rc.tar tesseract-v3-experimental && shasum -a 256 rc.tar > rc.tar.sha256) && cep8_ok "rc.tar y rc.tar.sha256 escritos" || cep8_mal "rc.tar"
+{ echo "fecha $(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "autorizacion $AUT"; echo "repo $(git rev-parse HEAD)"; echo "slot_arbol $(cep8_arbol "$B")"; echo "slot_modo $(stat -f '%Sp' "$B")"
+  echo "slot_main $(cep8_sha "$B/main.js")"; echo "slot_manifest $(cep8_sha "$B/CSXS/manifest.xml")"; echo "slot_debug $(cep8_sha "$B/.debug")"
+  echo "original_arbol $(cep8_arbol "$CEP8_ORIGINAL")"; echo "validador_arbol $(cep8_arbol "$CEP8_VALIDADOR")"; echo "playerdebugmode $(defaults read com.adobe.CSXS.12 PlayerDebugMode 2>/dev/null)"; } > "$CEP8_RESPALDO/huellas.txt"
+"$CEP8_INSTALADOR" snapshot "$CEP8_RESPALDO/snapshot-inicial.txt" >/dev/null 2>&1 && diff -q "$CEP8_EBONY/cep-rollback-dev81/snapshot-inicial.txt" "$CEP8_RESPALDO/snapshot-inicial.txt" >/dev/null \
+  && cep8_ok "snapshot inicial = el del 2026-11-11 (validación de dev.7)" || cep8_mal "snapshot inicial distinto del 2026-11-11 (las extensiones CEP cambiaron)"
+if [ "$cep8_fallos" != 0 ]; then echo "ALTO: el respaldo no está verificado. El slot NO se modificó; revisa $CEP8_RESPALDO."; exit 5; fi
+
+# ── C. Retirar el RC (R3: Illustrator se comprueba justo antes) ──
+cep8_exigir_illustrator_cerrado "antes de retirar el RC"
+echo "--- retirar RC"; "$CEP8_INSTALADOR" uninstall --autorizado-por-usuario="$AUT" > "$CEP8_RESPALDO/uninstall-rc.txt" 2>&1; rcU=$?
+grep -E "borrado|RECHAZ|DESINSTALACIÓN" "$CEP8_RESPALDO/uninstall-rc.txt" | cut -c1-150
+[ -e "$CEP8_SLOT" ] && { echo "ALTO: el RC sigue en el slot (salida del instalador $rcU). No se instala nada."; exit 6; }; cep8_ok "slot vacío (salida del instalador $rcU)"
+
+# ── D. Instalar dev.8 ──
+cep8_exigir_illustrator_cerrado "antes de instalar dev.8"
+echo "--- instalar dev.8.1"; "$CEP8_INSTALADOR" install --autorizado-por-usuario="$AUT" --debug-port="$CEP8_DEBUG_PUERTO" > "$CEP8_RESPALDO/install-rc301.txt" 2>&1; rcI=$?
+grep -E "FALLA|RECHAZ|INSTALACIÓN|VERIFICACIÓN" "$CEP8_RESPALDO/install-rc301.txt" | cut -c1-150
+cep8_fallos=0
+[ "$rcI" = 0 ] && cep8_ok "instalador: salida 0" || cep8_mal "instalador: salida $rcI"
+cep8_igual "slot main.js (dev.8.1)" "$(cep8_sha "$CEP8_SLOT/main.js")" "$CEP8_DEV8_MAIN"; cep8_igual "slot manifest (dev.8.1)" "$(cep8_sha "$CEP8_SLOT/CSXS/manifest.xml")" "$CEP8_DEV8_MANIFEST"
+(cd "$CEP8_SLOT" 2>/dev/null && shasum -a 256 -c SHA256SUMS --quiet >/dev/null 2>&1) && cep8_ok "slot SHA256SUMS interno" || cep8_mal "slot SHA256SUMS interno"
+[ "$(grep -v '  ./.debug$' "$CEP8_SLOT/SHA256SUMS" 2>/dev/null)" = "$(cat "$CEP8_GOLDEN")" ] && cep8_ok "slot = golden dev.8 salvo .debug" || cep8_mal "slot distinto del golden dev.6"
+grep -q "Port=\"$CEP8_DEBUG_PUERTO\"" "$CEP8_SLOT/.debug" 2>/dev/null && cep8_ok ".debug con el puerto $CEP8_DEBUG_PUERTO" || cep8_mal ".debug sin el puerto $CEP8_DEBUG_PUERTO"
+cep8_verificar_protegidas
+"$CEP8_INSTALADOR" snapshot "$CEP8_RESPALDO/snapshot-rc301.txt" >/dev/null 2>&1; diff "$CEP8_RESPALDO/snapshot-inicial.txt" "$CEP8_RESPALDO/snapshot-rc301.txt" | cut -c1-110
+if [ "$cep8_fallos" != 0 ]; then
+  echo "ALTO: dev.8 no quedó instalada correctamente ($cep8_fallos fallos). Se retira lo instalado y se restaura el RC."
+  [ -e "$CEP8_SLOT" ] && { cep8_exigir_illustrator_cerrado "retirada tras fallo"; "$CEP8_INSTALADOR" uninstall --autorizado-por-usuario="$AUT" >> "$CEP8_RESPALDO/install-rc301.txt" 2>&1; }
+  bash "$CEP8_EBONY/restaurar-rc-promo301.sh" --autorizado-por-usuario="$AUT"; exit 7
+fi
+echo "PASO 1 CORRECTO: dev.8.1 (main.js $CEP8_DEV8_MAIN) instalada en $CEP8_SLOT; respaldo verificado en $CEP8_RESPALDO."
+echo "Siguiente: el usuario abre Illustrator SIN documentos y el panel; después: node tools/a4/ebony-cep.mjs identidad --esperado=$CEP8_DEV8_MAIN"

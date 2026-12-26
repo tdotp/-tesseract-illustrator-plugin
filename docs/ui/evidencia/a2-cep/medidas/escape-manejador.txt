@@ -1,0 +1,1 @@
+{"antes":"3D ready · thickness=0.3mm","ventana":[600,799],"foco":false,"despues":"Crease selection mode enabled"}

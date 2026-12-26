@@ -1,0 +1,21 @@
+== cep-dev7-retirar · modo=real · autorización 2026-11-11 · 2026-11-11T21:47:39Z
+OK    Illustrator cerrado (inicio); 1 auxiliares del paquete siguen vivos
+OK    slot main.js (dev.7)
+OK    slot manifest (dev.7)
+OK    slot = golden dev.7 salvo .debug
+OK    respaldo cep-rollback-dev7 árbol
+OK    respaldo cep-rollback-dev7 main.js
+OK    respaldo cep-rollback-dev7 manifest
+OK    respaldo cep-rollback-dev7 .debug
+OK    respaldo cep-rollback-dev7 permisos
+OK    respaldo cep-rollback-dev7 SHA256SUMS interno
+OK    respaldo cep-rollback-dev7 rc.tar = rc.tar.sha256
+OK    respaldo cep-rollback-dev7 idéntico a cep-rollback-dev6/tesseract-v3-experimental
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+OK    Illustrator cerrado (justo antes de retirar dev.7); 1 auxiliares del paquete siguen vivos
+  OK   borrado ~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental
+DESINSTALACIÓN CORRECTA
+OK    plugin original (árbol)
+OK    TesserArt_Validator (árbol)
+RETIRADA CORRECTA (salida del instalador 0): slot vacío. Siguiente: bash .scratch/ebony/baterias-vacio-dev7.sh

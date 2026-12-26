@@ -1,0 +1,8 @@
+// Pone un material y un ángulo en el panel CEP real con los controles reales (muestra y barra de plegado general).  node cep-poner.mjs <material> <grados>
+import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const { listTargets, pickTarget, connect } = await import(pathToFileURL(path.join(process.cwd(), 'tools/a4/cdp-run.mjs')).href);
+const [k, g] = process.argv.slice(2); const c = await connect(pickTarget(await listTargets(8089), 'tesseract-v3-experimental'));
+const ev = (js) => c.eval(`(async () => { ${js} })()`); const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await ev(`document.querySelector('[data-material="${k}"]').click();`); await sleep(4000);
+await ev(`const f = document.getElementById('fold-all'); f.value = ${g}; f.dispatchEvent(new Event('input', { bubbles: true }));`); await sleep(1200);
+console.log(JSON.stringify(await ev(`return { preset: document.getElementById('material-preset').value, espesor: document.getElementById('thickness-input').value, plegado: document.getElementById('fold-all').value, estado: document.getElementById('status-area').textContent.trim().slice(0, 80), motor: document.querySelector('.tess-exp-modo') && document.querySelector('.tess-exp-modo').dataset.modo };`))); await c.close();

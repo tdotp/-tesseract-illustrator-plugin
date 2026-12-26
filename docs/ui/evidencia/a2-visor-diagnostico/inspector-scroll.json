@@ -1,0 +1,159 @@
+{
+ "501x701 creases": {
+  "inspector": [
+   130,
+   145
+  ],
+  "controles": 14,
+  "inalcanzables": [
+   "Ángulo del pliegue C0 [138..162 de 130]",
+   "Ángulo del pliegue C1 [174..198 de 130]",
+   "Ángulo del pliegue C2 [210..234 de 130]",
+   "Ángulo del pliegue C3 [246..270 de 130]",
+   "Ángulo del pliegue C4 [282..306 de 130]",
+   "Ángulo del pliegue C5 [318..342 de 130]",
+   "Ángulo del pliegue C6 [354..378 de 130]",
+   "Ángulo del pliegue C7 [390..414 de 130]",
+   "Ángulo del pliegue C8 [426..450 de 130]",
+   "Ángulo del pliegue C9 [462..486 de 130]"
+  ],
+  "scrollsAnidados": []
+ },
+ "501x701 material": {
+  "inspector": [
+   130,
+   130
+  ],
+  "controles": 4,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "501x701 artwork": {
+  "inspector": [
+   130,
+   196
+  ],
+  "controles": 1,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "501x701 debug": {
+  "inspector": [
+   130,
+   256
+  ],
+  "controles": 5,
+  "inalcanzables": [],
+  "scrollsAnidados": [
+   {
+    "id": "log-area",
+    "alto": 160,
+    "contenido": 503
+   }
+  ]
+ },
+ "501x701 creases con pliegues individuales abiertos": {
+  "inspector": [
+   130,
+   507
+  ],
+  "controles": 14,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "501x701 jerarquia": {
+  "barraGeneral": [
+   449,
+   473
+  ],
+  "barraValor": "60",
+  "salidaGeneral": "+60°",
+  "seleccionado": [
+   454,
+   478
+  ],
+  "valorSeleccionado": "-60",
+  "etiquetaSeleccionado": "Pliegue C0 · P0 → P1 · -60°",
+  "rellenoGeneral": "66.66666666666666%",
+  "rellenoSeleccionado": "33.33333333333333%",
+  "separacionPx": -19
+ },
+ "601x799 creases": {
+  "inspector": [
+   170,
+   170
+  ],
+  "controles": 14,
+  "inalcanzables": [
+   "Ángulo del pliegue C1 [181..205 de 170]",
+   "Ángulo del pliegue C2 [217..241 de 170]",
+   "Ángulo del pliegue C3 [253..277 de 170]",
+   "Ángulo del pliegue C4 [289..313 de 170]",
+   "Ángulo del pliegue C5 [325..349 de 170]",
+   "Ángulo del pliegue C6 [361..385 de 170]",
+   "Ángulo del pliegue C7 [397..421 de 170]",
+   "Ángulo del pliegue C8 [433..457 de 170]",
+   "Ángulo del pliegue C9 [469..493 de 170]"
+  ],
+  "scrollsAnidados": []
+ },
+ "601x799 material": {
+  "inspector": [
+   170,
+   170
+  ],
+  "controles": 4,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "601x799 artwork": {
+  "inspector": [
+   170,
+   196
+  ],
+  "controles": 1,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "601x799 debug": {
+  "inspector": [
+   170,
+   234
+  ],
+  "controles": 5,
+  "inalcanzables": [],
+  "scrollsAnidados": [
+   {
+    "id": "log-area",
+    "alto": 160,
+    "contenido": 503
+   }
+  ]
+ },
+ "601x799 creases con pliegues individuales abiertos": {
+  "inspector": [
+   170,
+   507
+  ],
+  "controles": 14,
+  "inalcanzables": [],
+  "scrollsAnidados": []
+ },
+ "601x799 jerarquia": {
+  "barraGeneral": [
+   507,
+   531
+  ],
+  "barraValor": "60",
+  "salidaGeneral": "+60°",
+  "seleccionado": [
+   512,
+   536
+  ],
+  "valorSeleccionado": "-60",
+  "etiquetaSeleccionado": "Pliegue C0 · P0 → P1 · -60°",
+  "rellenoGeneral": "66.66666666666666%",
+  "rellenoSeleccionado": "33.33333333333333%",
+  "separacionPx": -19
+ }
+}

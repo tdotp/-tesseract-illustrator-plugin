@@ -1,0 +1,138 @@
+{
+ "fecha": "2026-11-10T19:16:48.453Z",
+ "nombre": "dev6-sombra-60-tras-material.glb",
+ "pasos": {
+  "kraft": {
+   "estado": {
+    "vista": "block",
+    "filas": [
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "60",
+     "60",
+     "-60",
+     "60"
+    ],
+    "base": "0",
+    "general": "+60°",
+    "barra": "60",
+    "todas": "60",
+    "espesorVisible": "0,25",
+    "espesorReal": "0.25",
+    "material": "kraft",
+    "pulsado": [
+     "kraft"
+    ],
+    "arte": "No art",
+    "meta": "11 paneles · 10 pliegues · base P0",
+    "seleccionado": "Pliegue C0 · P0 → P1 · -60°",
+    "construcciones": 1
+   },
+   "eventos": [
+    "pointerdown:tab-btn-material",
+    "click:tab-btn-material",
+    "pointerdown:tab-material",
+    "click:tab-material"
+   ],
+   "captura": "tests/results/ebony-cep/capturas/material-1-kraft.png"
+  },
+  "blanco": {
+   "estado": {
+    "vista": "block",
+    "filas": [
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "-60",
+     "60",
+     "60",
+     "-60",
+     "60"
+    ],
+    "base": "0",
+    "general": "+60°",
+    "barra": "60",
+    "todas": "60",
+    "espesorVisible": "0,25",
+    "espesorReal": "0.25",
+    "material": "white",
+    "pulsado": [
+     "white"
+    ],
+    "arte": "No art",
+    "meta": "11 paneles · 10 pliegues · base P0",
+    "seleccionado": "Pliegue C0 · P0 → P1 · -60°",
+    "construcciones": 1
+   },
+   "eventos": [
+    "pointerdown:tab-material",
+    "click:tab-material"
+   ],
+   "captura": "tests/results/ebony-cep/capturas/material-2-blanco.png"
+  }
+ },
+ "referencia": {
+  "vista": "block",
+  "filas": [
+   "-60",
+   "-60",
+   "-60",
+   "-60",
+   "-60",
+   "-60",
+   "60",
+   "60",
+   "-60",
+   "60"
+  ],
+  "base": "0",
+  "general": "+60°",
+  "barra": "60",
+  "todas": "60",
+  "espesorVisible": "0,25",
+  "espesorReal": "0.25",
+  "material": "white",
+  "pulsado": [
+   "white"
+  ],
+  "arte": "No art",
+  "meta": "11 paneles · 10 pliegues · base P0",
+  "seleccionado": "Pliegue C0 · P0 → P1 · -60°",
+  "construcciones": 1
+ },
+ "precondiciones": {
+  "modelo3d": true,
+  "unaConstruccion": true,
+  "blanco": true,
+  "plegado60": true
+ },
+ "comprobaciones": {
+  "kraftAplicado": true,
+  "blancoRestaurado": true,
+  "sinReconstruir": true,
+  "cambiosExportables": [],
+  "clicsReales": true
+ },
+ "erroresConsola": [],
+ "glb": {
+  "archivo": {
+   "ruta": "/private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "bytes": 54672,
+   "sha256": "cd799b59ef81eccd9b344b795f2f14ad9b0041cbb3ff7a54bbbd3202cf019b1f",
+   "errores": 0
+  },
+  "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+  "error": null,
+  "iguales": [
+   "glb-sombra60.glb",
+   "real-sombra-60.glb"
+  ]
+ },
+ "veredicto": "APRUEBA"
+}

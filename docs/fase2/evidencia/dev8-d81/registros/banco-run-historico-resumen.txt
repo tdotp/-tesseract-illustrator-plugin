@@ -1,0 +1,46 @@
+== batería HISTÓRICA de F1 (dist-a9) sobre 43125543b4ed54f0eca1d4764e112c6e6baa6666, sin cambios, en un clon temporal
+== 1/4 aislamiento
+== 1) baseline congelado vs manifiesto
+== 2) extensión instalada vs baseline
+== 3) panel/ vs baseline (diferencias esperadas)
+== 4) no hay rutas instaladas del bundle V3 en el CEP del usuario (no autorizado)
+== 2/4 build del bundle (IIFE, chrome99) y verificación
+DRY-RUN CON FALLOS: ver arriba. No se escribió nada.
+== 3/4 Node (geometría, defectos, extracción, arte, GLB, .jsx, aislamiento, build, Chromium 99, instalador dry-run)
+✖ dry-run correcto: 6 bloques de comprobaciones en verde, plan con huellas, rollback descrito y NADA escrito (673.499084ms)
+✖ el instalador no deja residuos y no toca el plugin instalado ni el baseline (314.475083ms)
+✖ tools/verify-isolation.sh termina con código 0 (baseline, extensión instalada y V3 no instalado) (91.130833ms)
+ℹ tests 663
+ℹ pass 659
+ℹ fail 3
+✖ failing tests:
+✖ dry-run correcto: 6 bloques de comprobaciones en verde, plan con huellas, rollback descrito y NADA escrito (673.499084ms)
+✖ el instalador no deja residuos y no toca el plugin instalado ni el baseline (314.475083ms)
+✖ tools/verify-isolation.sh termina con código 0 (baseline, extensión instalada y V3 no instalado) (91.130833ms)
+== 4/4 navegador (Chrome headless: baseline · panel · bundle; y con APIs reducidas a Chromium 99)
+ℹ tests 52
+ℹ pass 52
+ℹ fail 0
+ℹ tests 13
+ℹ pass 13
+ℹ fail 0
+ℹ tests 31
+ℹ pass 31
+ℹ fail 0
+ℹ tests 32
+ℹ pass 32
+ℹ fail 0
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+HAY FALLOS
+HISTÓRICO CON FALLOS

@@ -1,0 +1,20 @@
+== F2A-3 · instalación experimental AUTORIZADA el 2026-11-19 → ~/Library/Application Support/Adobe/CEP/extensions/tesseract-v3-experimental
+  OK   origen: bundle com.tato.tesseract.v3.experimental
+  OK   origen: única extensión com.tato.tesseract.v3.experimental.panel
+  OK   origen: menú «Tesseract V3 (experimental)»
+  OK   origen: SHA256SUMS (15 archivos)
+  OK   origen sin .debug
+  OK   origen: main.js experimental (selector)
+  OK   origen reproducible (build-experimental --verify)
+  OK   snapshot previo guardado (~/Documents/Antigravity/Tesseract/Tesseract v3/tests/results/f2a3-cep/snapshot-antes.txt)
+  OK   staging verificado
+== verify · identidad, huellas y nada más tocado
+  OK   manifiesto: bundle com.tato.tesseract.v3.experimental
+  OK   extensión com.tato.tesseract.v3.experimental.panel
+  OK   huellas SHA-256 = dist-experimental/
+  OK   sin archivos de más ni de menos (salvo .debug)
+  OK   .debug válido (solo com.tato.tesseract.v3.experimental.panel, host ILST)
+  OK   permisos del destino razonables
+  OK   las demás extensiones (incl. TesserArt_Validator y el plugin original) están estructuralmente idénticas al snapshot previo
+  OK   verify-isolation.sh --experimental-instalado verde
+INSTALACIÓN CORRECTA. Registro: ~/Documents/Antigravity/Tesseract/Tesseract v3/tests/results/f2a3-cep/install-record.json. Siguiente paso: reiniciar Illustrator y abrir Ventana ▸ Extensiones ▸ Tesseract V3 (experimental).

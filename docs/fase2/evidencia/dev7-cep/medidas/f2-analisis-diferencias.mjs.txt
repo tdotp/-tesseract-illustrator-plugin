@@ -1,0 +1,18 @@
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const ROOT = process.cwd();
+const { analizarGlbHuecos } = await import(pathToFileURL(path.join(ROOT, 'tools/a4/glb-huecos.mjs')).href);
+const { validarGLB } = await import(pathToFileURL(path.join(ROOT, 'tests/lib/glb-conformidad.mjs')).href);
+const [fa, fb] = process.argv.slice(2); const a = fs.readFileSync(fa), b = fs.readFileSync(fb);
+const parse = (buf) => { const jl = buf.readUInt32LE(12); return { json: JSON.parse(buf.slice(20, 20 + jl).toString()), off: 20 + jl + 8 }; };
+const A = parse(a), B = parse(b); const R = { referencia: fa, cep: fb, bytes: [a.length, b.length], jsonIgual: JSON.stringify(A.json) === JSON.stringify(B.json) };
+const acc = (P, buf, i) => { const x = P.json.accessors[i], v = P.json.bufferViews[x.bufferView]; const n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[x.type]; const o = P.off + (v.byteOffset || 0) + (x.byteOffset || 0); const out = []; for (let k = 0; k < x.count * n; k++) out.push(x.componentType === 5126 ? buf.readFloatLE(o + 4 * k) : x.componentType === 5125 ? buf.readUInt32LE(o + 4 * k) : buf.readUInt16LE(o + 2 * k)); return { n, out }; };
+const porAttr = []; let nanInf = 0, noUnit = 0, maxAng = 0, distintos = 0; const normalesTot = { ref: 0, cep: 0 };
+A.json.meshes.forEach((m, mi) => m.primitives.forEach((p) => { const attrs = { ...p.attributes }; if (p.indices != null) attrs.indices = p.indices;
+  for (const [nom, ai] of Object.entries(attrs)) { const x = acc(A, a, ai), y = acc(B, b, ai); let d = 0; for (let k = 0; k < x.out.length; k++) if (x.out[k] !== y.out[k]) d++;
+    if (d) porAttr.push({ malla: m.name || mi, attr: nom, componentesDistintos: d, de: x.out.length });
+    if (nom === 'NORMAL') for (let k = 0; k < x.out.length; k += 3) { for (const [V, tag] of [[x.out, 'ref'], [y.out, 'cep']]) { const v = V.slice(k, k + 3); if (v.some((c) => !Number.isFinite(c))) nanInf++; const l = Math.hypot(...v); if (Math.abs(l - 1) > 1e-5) noUnit++; normalesTot[tag]++; }
+      const u = x.out.slice(k, k + 3), w = y.out.slice(k, k + 3); if (u.some((c, j) => c !== w[j])) { distintos++; const dot = Math.min(1, u[0]*w[0]+u[1]*w[1]+u[2]*w[2]) / (Math.hypot(...u)*Math.hypot(...w)); maxAng = Math.max(maxAng, Math.acos(Math.min(1, dot)) * 180 / Math.PI); } } } }));
+R.atributosDistintos = porAttr; R.normales = { totalRef: normalesTot.ref, totalCep: normalesTot.cep, vectoresDistintos: distintos, nanOInf: nanInf, noUnitarias: noUnit, anguloMaxGrados: maxAng };
+const va = validarGLB(a), vb = validarGLB(b); R.conformidad = { ref: va.errores ? va.errores.length : va, cep: vb.errores ? vb.errores.length : vb };
+const ha = analizarGlbHuecos(a), hb = analizarGlbHuecos(b); R.analisisGeometricoIgual = JSON.stringify(ha) === JSON.stringify(hb); R.analisisCep = hb;
+console.log(JSON.stringify(R, null, 1));

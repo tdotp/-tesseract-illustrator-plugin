@@ -1,0 +1,626 @@
+{
+ "fecha": "2026-11-03T20:39:47.162Z",
+ "pasos": {
+  "importacionInicial": {
+   "estado": "empty",
+   "continuar": [
+    true,
+    true
+   ],
+   "paso3d": true,
+   "boton": "Extraer troquel",
+   "etiqueta": "Se necesitan las capas Cuts y Creases.",
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "import",
+    "seccion": "creases",
+    "visor": null,
+    "visorPct": 0,
+    "visorDentro": false,
+    "barra": null,
+    "barraVisible": false,
+    "pieVisible": false,
+    "pestanasVisibles": false,
+    "inspector": null,
+    "inspectorScroll": [
+     0,
+     0
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "Ready",
+    "mensaje": {
+     "visible": false,
+     "texto": "",
+     "severidad": null,
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "captura": "tests/results/ebony-cep/capturas/caja-01-importacion-inicial.png"
+  },
+  "etapa3dSinModelo": "none",
+  "extraccion": {
+   "estadoInterno": "2D preview updated",
+   "vista": "ready",
+   "etiqueta": "Troquel válido: sin problemas.",
+   "problemas": 0,
+   "boton": "Volver a extraer",
+   "tinta2D": 1495,
+   "lienzo": [
+    676,
+    338
+   ],
+   "json": 25527,
+   "paneles3D": 0,
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "import",
+    "seccion": "creases",
+    "visor": null,
+    "visorPct": 0,
+    "visorDentro": false,
+    "barra": null,
+    "barraVisible": false,
+    "pieVisible": false,
+    "pestanasVisibles": false,
+    "inspector": null,
+    "inspectorScroll": [
+     0,
+     0
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "2D preview updated",
+    "mensaje": {
+     "visible": false,
+     "texto": "",
+     "severidad": null,
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "captura": "tests/results/ebony-cep/capturas/caja-02-revision-2d.png"
+  },
+  "construccion": {
+   "estado": "3D ready · thickness=0.3mm",
+   "fondo": [
+    21,
+    20,
+    20,
+    255
+   ],
+   "meta": "11 paneles · 10 pliegues · base P0",
+   "mensaje": {
+    "visible": true,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "canvas": [
+    748,
+    442,
+    599,
+    354
+   ],
+   "overlay": true,
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "workspace",
+    "seccion": "creases",
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "visorPct": 50.6,
+    "visorDentro": true,
+    "barra": {
+     "t": 444,
+     "b": 478,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 34
+    },
+    "barraVisible": true,
+    "pieVisible": true,
+    "pestanasVisibles": true,
+    "inspector": {
+     "t": 522,
+     "b": 652,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 130
+    },
+    "inspectorScroll": [
+     145,
+     130
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "3D ready · thickness=0.3mm",
+    "mensaje": {
+     "visible": true,
+     "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "captura": "tests/results/ebony-cep/capturas/caja-03-3d-plegado.png"
+  },
+  "camara": {
+   "orbita": true,
+   "zoom": true,
+   "desplazar": true,
+   "encuadrarUsaBotonReal": true,
+   "vuelveAlEncuadre": true
+  },
+  "plegadoGeneral": {
+   "creases": {
+    "antes": "0",
+    "barra": "94",
+    "salida": "+94°",
+    "real": "94",
+    "unSoloEstado": true,
+    "imagenCambia": true,
+    "visorPct": 50.6,
+    "barraVisible": true,
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "seccion": "creases",
+    "captura": "tests/results/ebony-cep/capturas/caja-04-plegado-creases.png",
+    "tras": {
+     "barra": "0",
+     "real": "0",
+     "angulos": 0
+    }
+   },
+   "material": {
+    "antes": "0",
+    "barra": "94",
+    "salida": "+94°",
+    "real": "94",
+    "unSoloEstado": true,
+    "imagenCambia": true,
+    "visorPct": 50.6,
+    "barraVisible": true,
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "seccion": "material",
+    "captura": "tests/results/ebony-cep/capturas/caja-04-plegado-material.png",
+    "tras": {
+     "barra": "0",
+     "real": "0",
+     "angulos": 0
+    }
+   },
+   "artwork": {
+    "antes": "0",
+    "barra": "94",
+    "salida": "+94°",
+    "real": "94",
+    "unSoloEstado": true,
+    "imagenCambia": true,
+    "visorPct": 50.6,
+    "barraVisible": true,
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "seccion": "artwork",
+    "captura": "tests/results/ebony-cep/capturas/caja-04-plegado-artwork.png",
+    "tras": {
+     "barra": "0",
+     "real": "0",
+     "angulos": 0
+    }
+   },
+   "debug": {
+    "antes": "0",
+    "barra": "94",
+    "salida": "+94°",
+    "real": "94",
+    "unSoloEstado": true,
+    "imagenCambia": true,
+    "visorPct": 50.6,
+    "barraVisible": true,
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "seccion": "debug",
+    "captura": "tests/results/ebony-cep/capturas/caja-04-plegado-debug.png",
+    "tras": {
+     "barra": "0",
+     "real": "0",
+     "angulos": 0
+    }
+   }
+  },
+  "shiftClic": {
+   "base0": "0",
+   "hallado": {
+    "id": "6",
+    "estado": "Base set to P6",
+    "punto": [
+     328,
+     217
+    ]
+   },
+   "selector": "6",
+   "seccionTras": "material",
+   "mensaje": {
+    "visible": true,
+    "texto": "Base cambiada a P6.",
+    "severidad": "info",
+    "rol": "status",
+    "accion": null
+   },
+   "visorIgual": true,
+   "captura": "tests/results/ebony-cep/capturas/caja-05-shift-clic.png"
+  },
+  "altClic": {
+   "hallado": {
+    "id": "1",
+    "estado": "Crease C1",
+    "punto": [
+     219,
+     217
+    ]
+   },
+   "seccionTras": "creases",
+   "etiqueta": "Pliegue C1 · P4 → P5 · 0°",
+   "mensaje": {
+    "visible": true,
+    "texto": "Pliegue C1 seleccionado.",
+    "severidad": "info",
+    "rol": "status",
+    "accion": null
+   },
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "workspace",
+    "seccion": "creases",
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "visorPct": 50.6,
+    "visorDentro": true,
+    "barra": {
+     "t": 444,
+     "b": 478,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 34
+    },
+    "barraVisible": true,
+    "pieVisible": true,
+    "pestanasVisibles": true,
+    "inspector": {
+     "t": 522,
+     "b": 652,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 130
+    },
+    "inspectorScroll": [
+     145,
+     130
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "Crease C1 selected · Alt/Option + click another red line to retarget",
+    "mensaje": {
+     "visible": true,
+     "texto": "Pliegue C1 seleccionado.",
+     "severidad": "info",
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "captura": "tests/results/ebony-cep/capturas/caja-06-alt-clic.png"
+  },
+  "pliegues": {
+   "filas": 10,
+   "abierto": true,
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "workspace",
+    "seccion": "creases",
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "visorPct": 50.6,
+    "visorDentro": true,
+    "barra": {
+     "t": 444,
+     "b": 478,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 34
+    },
+    "barraVisible": true,
+    "pieVisible": true,
+    "pestanasVisibles": true,
+    "inspector": {
+     "t": 522,
+     "b": 652,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 130
+    },
+    "inspectorScroll": [
+     507,
+     130
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "Crease C1 selected · Alt/Option + click another red line to retarget",
+    "mensaje": {
+     "visible": true,
+     "texto": "Pliegue C1 seleccionado.",
+     "severidad": "info",
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "nombres": [
+    "C0  P6→P4  −",
+    "C1  P4→P5  −",
+    "C2  P4→P3  −"
+   ],
+   "captura": "tests/results/ebony-cep/capturas/caja-07-pliegues-individuales.png"
+  },
+  "pliegueIndividual": {
+   "imagenCambia": true,
+   "etiqueta": "Pliegue C1 · P4 → P5 · +117°"
+  },
+  "materiales": {
+   "kraft": {
+    "preset": "kraft",
+    "pulsado": "true",
+    "mensaje": {
+     "visible": true,
+     "texto": "Material aplicado: Kraft.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    },
+    "estado": "Material preset applied: Kraft board",
+    "imagenCambia": true,
+    "captura": "tests/results/ebony-cep/capturas/caja-08-material-kraft.png"
+   },
+   "gray": {
+    "preset": "gray",
+    "pulsado": "true",
+    "mensaje": {
+     "visible": true,
+     "texto": "Material aplicado: Gris.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    },
+    "estado": "Material preset applied: Gray board",
+    "imagenCambia": true,
+    "captura": "tests/results/ebony-cep/capturas/caja-08-material-gray.png"
+   },
+   "white": {
+    "preset": "white",
+    "pulsado": "true",
+    "mensaje": {
+     "visible": true,
+     "texto": "Material aplicado: Blanco.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    },
+    "estado": "Material preset applied: White board",
+    "imagenCambia": true,
+    "captura": "tests/results/ebony-cep/capturas/caja-08-material-white.png"
+   }
+  },
+  "espesor": {
+   "20": {
+    "real": "20.00",
+    "visible": "20,00",
+    "mensaje": "Espesor aplicado: 20,00 mm.",
+    "estado": "Thickness applied: 20.0mm",
+    "esperado": "20,00",
+    "correcto": true
+   },
+   "0,1": {
+    "real": "0.10",
+    "visible": "0,10",
+    "mensaje": "Espesor aplicado: 0,10 mm.",
+    "estado": "Thickness applied: 0.1mm",
+    "esperado": "0,10",
+    "correcto": true
+   },
+   "abc": {
+    "real": "20.00",
+    "visible": "20,00",
+    "mensaje": "El espesor debe ser mayor que 0.",
+    "estado": "Thickness must be greater than 0",
+    "esperado": "20,00",
+    "correcto": true
+   },
+   "0,25": {
+    "real": "0.25",
+    "visible": "0,25",
+    "mensaje": "Espesor aplicado: 0,25 mm.",
+    "estado": "Thickness applied: 0.3mm",
+    "esperado": "0,25",
+    "correcto": true
+   }
+  },
+  "diagnostico": {
+   "modo": "SOMBRA (legacy)",
+   "construccion": "Construcción actual: LEGACY · 11 paneles · 10 pliegues · base P6",
+   "validacion": "Troquel válido: sin problemas.",
+   "registroLineas": 50,
+   "medida": {
+    "ventana": [
+     601,
+     701
+    ],
+    "dpr": 1.25,
+    "vista": "workspace",
+    "seccion": "debug",
+    "visor": {
+     "t": 89,
+     "b": 444,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 355
+    },
+    "visorPct": 50.6,
+    "visorDentro": true,
+    "barra": {
+     "t": 444,
+     "b": 478,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 34
+    },
+    "barraVisible": true,
+    "pieVisible": true,
+    "pestanasVisibles": true,
+    "inspector": {
+     "t": 522,
+     "b": 652,
+     "l": 1,
+     "r": 600,
+     "w": 599,
+     "h": 130
+    },
+    "inspectorScroll": [
+     234,
+     130
+    ],
+    "desbordeX": [],
+    "documentoX": false,
+    "estado": "Thickness applied: 0.3mm",
+    "mensaje": {
+     "visible": true,
+     "texto": "Espesor aplicado: 0,25 mm.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    }
+   },
+   "captura": "tests/results/ebony-cep/capturas/caja-09-diagnostico.png"
+  },
+  "motorPaso1": "sombra",
+  "motorCaptura": "tests/results/ebony-cep/capturas/caja-10-motor-confirmar.png",
+  "activo": {
+   "estado": "3D ready · thickness=0.3mm",
+   "modo": "ACTIVO (experimental)",
+   "construccion": "Construcción actual: EXPERIMENTAL (experimental-f2a2) · 13 paneles · 12 pliegues · base P8",
+   "meta": "13 paneles · 12 pliegues · base P8",
+   "captura": "tests/results/ebony-cep/capturas/caja-11-motor-activo.png"
+  },
+  "sombra": {
+   "estado": "3D ready · thickness=0.3mm",
+   "modo": "SOMBRA (legacy)",
+   "construccion": "Construcción actual: LEGACY · 11 paneles · 10 pliegues · base P4"
+  },
+  "menu": "tests/results/ebony-cep/capturas/caja-12-menu.png",
+  "menuTapado": {
+   "encima": "three-overlay",
+   "mensajeVisible": true,
+   "mensajeRect": {
+    "t": 104,
+    "b": 145,
+    "l": 13,
+    "r": 588,
+    "w": 575,
+    "h": 41
+   },
+   "botonRect": {
+    "t": 127,
+    "b": 164,
+    "l": 352,
+    "r": 580,
+    "w": 228,
+    "h": 37
+   }
+  },
+  "menuTrasCerrarMensaje": "cerrado",
+  "conexion": {
+   "visible": false,
+   "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+   "severidad": "success",
+   "rol": "status",
+   "accion": null
+  },
+  "ayudaGestos": {
+   "texto": "\n            Shift + clicCambiar base\n            Alt/Opción + clicSeleccionar pliegue\n            ArrastrarOrbitar\n            RuedaZoom\n          ",
+   "captura": "tests/results/ebony-cep/capturas/caja-13-ayuda-gestos.png"
+  }
+ },
+ "pickErrors": 0,
+ "erroresConsola": []
+}

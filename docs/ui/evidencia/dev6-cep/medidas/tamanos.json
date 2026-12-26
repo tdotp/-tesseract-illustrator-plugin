@@ -1,0 +1,694 @@
+{
+ "fecha": "2026-11-10T19:17:16.173Z",
+ "etiqueta": "dev6-flotante",
+ "medidas": [
+  {
+   "transito": "601x701",
+   "t": "2026-11-10T19:17:16.175Z"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    164,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x701-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x701-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x701-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    234,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x701-debug.png"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-10T19:28:26.077Z"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x799-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x799-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    196,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x799-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    234,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-601x799-debug.png"
+  },
+  {
+   "transito": "501x701",
+   "t": "2026-11-10T19:28:28.373Z"
+  },
+  {
+   "ventana": [
+    501,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    164,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-501x701-creases.png"
+  },
+  {
+   "ventana": [
+    501,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-501x701-material.png"
+  },
+  {
+   "ventana": [
+    501,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-501x701-artwork.png"
+  },
+  {
+   "ventana": [
+    501,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    256,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+   "mensaje": {
+    "visible": false,
+    "texto": "GLB guardado en /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "dev6-flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/dev6-flotante-501x701-debug.png"
+  },
+  {
+   "transito": "502x701",
+   "t": "2026-11-10T19:28:31.880Z"
+  },
+  {
+   "transito": "572x783",
+   "t": "2026-11-10T19:28:32.083Z"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-10T19:28:32.286Z"
+  }
+ ],
+ "estados": [
+  "GLB saved: /private/tmp/tesseract_ebony/dev6-sombra-60-tras-material.glb"
+ ],
+ "erroresConsola": []
+}

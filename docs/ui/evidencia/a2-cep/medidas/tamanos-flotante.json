@@ -1,0 +1,946 @@
+{
+ "fecha": "2026-11-03T21:08:37.068Z",
+ "etiqueta": "flotante",
+ "medidas": [
+  {
+   "transito": "601x701",
+   "t": "2026-11-03T21:08:37.070Z"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    145,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x701-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x701-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x701-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    701
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 444,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 355
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 444,
+    "b": 478,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 522,
+    "b": 652,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    234,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x701-debug.png"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:13:10.240Z"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x799-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    170,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x799-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    196,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x799-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    799
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 502,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 413
+   },
+   "visorPct": 51.7,
+   "visorDentro": true,
+   "barra": {
+    "t": 502,
+    "b": 536,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 580,
+    "b": 750,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 170
+   },
+   "inspectorScroll": [
+    234,
+    170
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x799-debug.png"
+  },
+  {
+   "transito": "601x796",
+   "t": "2026-11-03T22:13:14.723Z"
+  },
+  {
+   "transito": "601x700",
+   "t": "2026-11-03T22:13:14.925Z"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    145,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x700-creases.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x700-material.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x700-artwork.png"
+  },
+  {
+   "ventana": [
+    601,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 600,
+    "w": 599,
+    "h": 130
+   },
+   "inspectorScroll": [
+    234,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-601x700-debug.png"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:13:18.077Z"
+  },
+  {
+   "transito": "601x798",
+   "t": "2026-11-03T22:13:20.706Z"
+  },
+  {
+   "transito": "501x700",
+   "t": "2026-11-03T22:13:20.908Z"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "creases",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    145,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-501x700-creases.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "material",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    130,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-501x700-material.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "artwork",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    196,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-501x700-artwork.png"
+  },
+  {
+   "ventana": [
+    501,
+    700
+   ],
+   "dpr": 1.25,
+   "vista": "workspace",
+   "seccion": "debug",
+   "visor": {
+    "t": 89,
+    "b": 443,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 354
+   },
+   "visorPct": 50.6,
+   "visorDentro": true,
+   "barra": {
+    "t": 443,
+    "b": 477,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 34
+   },
+   "barraVisible": true,
+   "pieVisible": true,
+   "pestanasVisibles": true,
+   "inspector": {
+    "t": 521,
+    "b": 651,
+    "l": 1,
+    "r": 500,
+    "w": 499,
+    "h": 130
+   },
+   "inspectorScroll": [
+    256,
+    130
+   ],
+   "desbordeX": [],
+   "documentoX": false,
+   "estado": "3D ready · thickness=0.3mm",
+   "mensaje": {
+    "visible": false,
+    "texto": "Modelo listo: 11 paneles, 10 pliegues.",
+    "severidad": "success",
+    "rol": "status",
+    "accion": null
+   },
+   "etiqueta": "flotante",
+   "estable": true,
+   "captura": "tests/results/ebony-cep/tamanos/flotante-501x700-debug.png"
+  },
+  {
+   "transito": "502x700",
+   "t": "2026-11-03T22:13:25.010Z"
+  },
+  {
+   "transito": "601x799",
+   "t": "2026-11-03T22:13:25.211Z"
+  },
+  {
+   "transito": "601x798",
+   "t": "2026-11-03T22:15:20.143Z"
+  },
+  {
+   "transito": "599x700",
+   "t": "2026-11-03T22:15:20.347Z"
+  },
+  {
+   "transito": "578x700",
+   "t": "2026-11-03T22:15:20.548Z"
+  },
+  {
+   "transito": "537x700",
+   "t": "2026-11-03T22:15:20.748Z"
+  },
+  {
+   "transito": "501x700",
+   "t": "2026-11-03T22:15:20.952Z"
+  }
+ ],
+ "estados": [
+  "3D ready · thickness=0.3mm"
+ ],
+ "erroresConsola": []
+}

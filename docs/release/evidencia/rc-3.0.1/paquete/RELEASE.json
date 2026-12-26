@@ -1,0 +1,48 @@
+{
+ "producto": "Tesseract V3",
+ "version": "3.0.1-rc.1",
+ "tipo": "release candidate PARA EVALUACIÓN (no estable; no distribuir)",
+ "fuente": {
+  "repositorio": "Tesseract v3 (local; auditoría tdotp/tesseract-v3-audit)",
+  "commit": "1f83f82236b314012ccfc81d44c84f733ef10336"
+ },
+ "identidad": {
+  "bundleId": "com.tato.tesseract.v3.experimental",
+  "extensionId": "com.tato.tesseract.v3.experimental.panel",
+  "version": "3.0.1",
+  "name": "Tesseract V3 (experimental)",
+  "menu": "Tesseract V3 (experimental)",
+  "manifiesto": {
+   "bundleId": "com.tato.tesseract.v3.experimental",
+   "bundleVersion": "3.0.1",
+   "host": "[0.0,99.9]",
+   "csxs": "12.0"
+  }
+ },
+ "motores": {
+  "predeterminado": "sombra (legacy; el experimental solo se compara)",
+  "activo": "experimental-f2a2 (ε = 0,05 mm), solo con confirmación explícita en el panel; no persistente"
+ },
+ "compatibilidad": {
+  "validado": "Adobe Illustrator 30.8.2 (2026), CEP 12.1.1, Chromium 99.0.4844.84, macOS",
+  "requisito": "paquete sin firmar: requiere PlayerDebugMode=1 en com.adobe.CSXS.12 (no lo modifica esta herramienta)"
+ },
+ "main_js_sha256": "955a3b9a33f7fa4af48167d440f621b03be3a48cfa7f41b44d611ff42d77ed0b",
+ "extension_sha256sums_sha256": "3fd6807f9e93d6b84ef0fc350038d6d2e376646f1d180358f1455714416df62c",
+ "modulos_experimentales": [
+  "experimental/geometria/ajuste.js",
+  "experimental/geometria/arreglo.js",
+  "experimental/geometria/caras.js",
+  "experimental/geometria/nucleo.js",
+  "experimental/geometria/predicados.js",
+  "experimental/integracion/controller-cep.js",
+  "experimental/integracion/entrada-cep.js",
+  "experimental/integracion/fold-controls-cep.js",
+  "experimental/integracion/interfaz-cep.js",
+  "experimental/integracion/motor-v1.js",
+  "experimental/integracion/selector.js",
+  "experimental/plegado/adaptador.js",
+  "experimental/plegado/arbol.js",
+  "experimental/plegado/index.js"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "fecha": "2026-11-11T21:44:31.387Z",
+ "doc": "N0-B",
+ "glb": {
+  "ruta": "/private/tmp/tesseract_ebony/dev7-n0b-activo-plano.glb",
+  "bytes": 298172,
+  "sha256": "86df2431d1987627df213ba9aa95bd92098f45776df3c554b757fb168518b307",
+  "errores": 0
+ },
+ "analisis": {
+  "mallas": 6,
+  "conTextura": 4,
+  "paneles": 2,
+  "areasSuperiores": [
+   2900,
+   3000
+  ],
+  "triangulosPaneles": [
+   32,
+   12
+  ],
+  "degenerados": 0,
+  "estancas": 2,
+  "uniones": 0,
+  "abiertas": 0,
+  "repetidas": 0
+ },
+ "detalle": [
+  {
+   "nodo": 0,
+   "textura": false,
+   "triangulos": 32,
+   "degenerados": 0,
+   "areaSuperiorMm2": 2900,
+   "estanca": true,
+   "aristasEnT": 0,
+   "aristasAbiertas": 0,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 1,
+   "textura": true,
+   "triangulos": 8,
+   "degenerados": 0,
+   "areaSuperiorMm2": 2900,
+   "estanca": false,
+   "aristasEnT": 0,
+   "aristasAbiertas": 8,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 2,
+   "textura": true,
+   "triangulos": 8,
+   "degenerados": 0,
+   "areaSuperiorMm2": 2900,
+   "estanca": false,
+   "aristasEnT": 0,
+   "aristasAbiertas": 8,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 3,
+   "textura": false,
+   "triangulos": 12,
+   "degenerados": 0,
+   "areaSuperiorMm2": 3000,
+   "estanca": true,
+   "aristasEnT": 0,
+   "aristasAbiertas": 0,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 4,
+   "textura": true,
+   "triangulos": 2,
+   "degenerados": 0,
+   "areaSuperiorMm2": 3000,
+   "estanca": false,
+   "aristasEnT": 0,
+   "aristasAbiertas": 4,
+   "aristasRepetidas": 0
+  },
+  {
+   "nodo": 5,
+   "textura": true,
+   "triangulos": 2,
+   "degenerados": 0,
+   "areaSuperiorMm2": 3000,
+   "estanca": false,
+   "aristasEnT": 0,
+   "aristasAbiertas": 4,
+   "aristasRepetidas": 0
+  }
+ ],
+ "comprobaciones": {
+  "conforme": true,
+  "paneles": true,
+  "areasNetas": true,
+  "sinDegenerados": true,
+  "estancas": true,
+  "sinBordesAbiertos": true
+ },
+ "veredicto": "APRUEBA",
+ "nota": "Conformidad glTF (validador del proyecto) y estanqueidad se informan por separado; una unión en T (KI-40) no es un fallo de conformidad."
+}

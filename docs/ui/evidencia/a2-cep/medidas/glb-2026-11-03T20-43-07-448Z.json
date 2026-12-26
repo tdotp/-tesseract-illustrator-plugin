@@ -1,0 +1,36 @@
+{
+ "fecha": "2026-11-03T20:43:01.221Z",
+ "nombre": "ebony-activo-plano.glb",
+ "cancelar": false,
+ "manual": false,
+ "hoja": {
+  "captura": "tests/results/ebony-cep/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/ebony-activo-plano.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/ebony-activo-plano.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/ebony-activo-plano.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/ebony-activo-plano.glb",
+  "bytes": 42832,
+  "sha256": "49b756b78adf34d129e275329f4da0db27f86efb19b529eaa6b1625f2febb1cb",
+  "errores": 0
+ },
+ "iguales": [
+  "real-activo-plano.glb"
+ ],
+ "erroresConsola": []
+}

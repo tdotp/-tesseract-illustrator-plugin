@@ -1,0 +1,61 @@
+{
+ "fecha": "2026-11-06T04:11:37.644Z",
+ "pasos": {
+  "carpeta": {
+   "modo": "755",
+   "modoFinal": "755"
+  },
+  "errorConMenu": {
+   "mensaje": {
+    "visible": true,
+    "texto": "Artwork: No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo.",
+    "severidad": "error",
+    "rol": "alert",
+    "accion": "Ver"
+   },
+   "solapan": false,
+   "recibe": [
+    {
+     "opcion": "menu-export",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "menu-diagnostics",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "test-btn",
+     "recibe": "propio"
+    },
+    {
+     "opcion": "maker-link",
+     "recibe": "propio"
+    }
+   ],
+   "captura": "tests/results/ebony-cep/capturas/menu-08-error-con-menu.png",
+   "alCerrar": {
+    "mensajeVisible": false,
+    "menuAbierto": true,
+    "eventos": [
+     "pointerdown:global-message-close",
+     "click:global-message-close"
+    ],
+    "poseIgual": true,
+    "captura": "tests/results/ebony-cep/capturas/menu-09-error-cerrado.png"
+   }
+  },
+  "accionVer": {
+   "seccion": "artwork",
+   "menuAbierto": false,
+   "errorSigue": true
+  },
+  "recuperacion": {
+   "visible": false,
+   "texto": "Artwork: No se pudo exportar el artwork frontal (Front). Illustrator no creó el archivo PNG. Verifique la carpeta temporal y vuelva a intentarlo.",
+   "severidad": "error",
+   "rol": "alert",
+   "accion": "Ver"
+  }
+ },
+ "erroresConsola": []
+}

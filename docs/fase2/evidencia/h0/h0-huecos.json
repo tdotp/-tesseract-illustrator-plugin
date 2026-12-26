@@ -1,0 +1,1443 @@
+{
+ "fecha": "2026-11-10T04:49:11.542Z",
+ "three": "132",
+ "espesor": 0.25,
+ "eps": 0.05,
+ "casos": {
+  "hueco-centrado": {
+   "desc": "Ventana 20×40 centrada en el panel derecho (centroide dentro: KI-05)",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     6400
+    ],
+    "total": 9600
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     2400,
+     3200
+    ],
+    "totalNeto": 5600,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 800,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       60,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2400,
+       "areaInferior": 2400,
+       "areaNeta": 2400,
+       "errorArea": 0,
+       "areaParedes": 90,
+       "paredesEsperadas": 90,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2400,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 400,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1200,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 8884,
+     "bytesSinHuecos": 6676,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "hueco-descentrado": {
+   "desc": "Hueco 10×20 descentrado (KI-06)",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     3200
+    ],
+    "total": 6400
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     3000,
+     3200
+    ],
+    "totalNeto": 6200,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 200,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       70,
+       15
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 3000,
+       "areaInferior": 3000,
+       "areaNeta": 3000,
+       "errorArea": 0,
+       "areaParedes": 75,
+       "paredesEsperadas": 75,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 3000,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 100,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1500,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 8884,
+     "bytesSinHuecos": 6676,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "varios-huecos": {
+   "desc": "Tres huecos en el mismo panel",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     3200
+    ],
+    "total": 6400
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     2675,
+     3200
+    ],
+    "totalNeto": 5875,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 200,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       50,
+       20
+      ]
+     },
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 300,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       67.5,
+       60
+      ]
+     },
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 25,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       52.5,
+       42.5
+      ]
+     }
+    ],
+    "islas": [
+     3,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 3,
+      "solido": {
+       "triangulos": 72,
+       "degenerados": 0,
+       "areaSuperior": 2675,
+       "areaInferior": 2675,
+       "areaNeta": 2675,
+       "errorArea": 0,
+       "areaParedes": 97.5,
+       "paredesEsperadas": 97.5,
+       "variedadCerrada": true,
+       "euler": -4,
+       "eulerEsperado": -4,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 20,
+       "area": 2675,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 260,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1340,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 13304,
+     "bytesSinHuecos": 6676,
+     "triangulos": 106,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "anidados": {
+   "desc": "Hueco 30×60 con una isla 10×20 dentro y un hueco dentro de la isla",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     6400
+    ],
+    "total": 9600
+   },
+   "experimental": {
+    "paneles": 3,
+    "bruta": [
+     3200,
+     3200,
+     200
+    ],
+    "neta": [
+     1400,
+     3200,
+     184
+    ],
+    "totalNeto": 4784,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 1800,
+      "ocupadoPor": "vacío con isla P2",
+      "interpretacion": "perforación con isla",
+      "centro": [
+       60,
+       40
+      ]
+     },
+     {
+      "panel": 2,
+      "tipo": "hueco",
+      "area": 16,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       60,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0,
+     1
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 1400,
+       "areaInferior": 1400,
+       "areaNeta": 1400,
+       "errorArea": 0,
+       "areaParedes": 105,
+       "paredesEsperadas": 105,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 1400,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 900,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 700,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 2,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 184,
+       "areaInferior": 184,
+       "areaNeta": 184,
+       "errorArea": 0,
+       "areaParedes": 19,
+       "paredesEsperadas": 19,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 184,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 128,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1472,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 14048,
+     "bytesSinHuecos": 9628,
+     "triangulos": 94,
+     "triangulosSinHuecos": 42,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 6
+    }
+   }
+  },
+  "borde-0.3": {
+   "desc": "Hueco a 0,3 mm del contorno exterior",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     2791,
+     3200
+    ],
+    "total": 5991
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     2806,
+     3200
+    ],
+    "totalNeto": 6006,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 394,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       69.85,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2806.000061,
+       "areaInferior": 2806.000061,
+       "areaNeta": 2806,
+       "errorArea": 0.000061,
+       "areaParedes": 79.849998,
+       "paredesEsperadas": 79.85,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2806.000061,
+       "errorArea": 0.000061,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 200,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1400,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 8884,
+     "bytesSinHuecos": 6676,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "borde-0.6": {
+   "desc": "Hueco a 0,6 mm del contorno exterior",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     2782,
+     3200
+    ],
+    "total": 5982
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     2812,
+     3200
+    ],
+    "totalNeto": 6012,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 388,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       69.7,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2811.999969,
+       "areaInferior": 2811.999969,
+       "areaNeta": 2812,
+       "errorArea": 0.000031,
+       "areaParedes": 79.700001,
+       "paredesEsperadas": 79.7,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2811.999969,
+       "errorArea": 0.000031,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 200,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1400,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 8884,
+     "bytesSinHuecos": 6676,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "pliegue-0.3": {
+   "desc": "Hueco a 0,3 mm del pliegue",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     2891,
+     3215
+    ],
+    "total": 6106
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3200,
+     3200
+    ],
+    "neta": [
+     2906,
+     3200
+    ],
+    "totalNeto": 6106,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 294,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       47.65,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2905.999985,
+       "areaInferior": 2905.999985,
+       "areaNeta": 2906,
+       "errorArea": 0.000015,
+       "areaParedes": 77.35,
+       "paredesEsperadas": 77.35,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2905.999985,
+       "errorArea": 0.000015,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 150,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1450,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 8884,
+     "bytesSinHuecos": 6676,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "cruzado-por-pliegue": {
+   "desc": "Hueco que cruza el pliegue (20×20 centrado en x=40)",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3000,
+     3000
+    ],
+    "total": 6000
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3000,
+     3000
+    ],
+    "neta": [
+     3000,
+     3000
+    ],
+    "totalNeto": 6000,
+    "anillos": [],
+    "islas": [
+     0,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 28,
+       "degenerados": 0,
+       "areaSuperior": 3000,
+       "areaInferior": 3000,
+       "areaNeta": 3000,
+       "errorArea": 0,
+       "areaParedes": 65,
+       "paredesEsperadas": 65,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 6,
+       "area": 3000,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1500,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 28,
+       "degenerados": 0,
+       "areaSuperior": 3000,
+       "areaInferior": 3000,
+       "areaNeta": 3000,
+       "errorArea": 0,
+       "areaParedes": 65,
+       "paredesEsperadas": 65,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 6,
+       "area": 3000,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1500,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 10252,
+     "bytesSinHuecos": 10252,
+     "triangulos": 68,
+     "triangulosSinHuecos": 68,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "contorno-de-pliegues": {
+   "desc": "Cuadrado de pliegues dentro del panel derecho (región delimitada solo por creases)",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     3200
+    ],
+    "total": 6400
+   },
+   "experimental": {
+    "paneles": 3,
+    "bruta": [
+     3200,
+     3200,
+     800
+    ],
+    "neta": [
+     2400,
+     3200,
+     800
+    ],
+    "totalNeto": 6400,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "crease",
+      "area": 800,
+      "ocupadoPor": "P2",
+      "interpretacion": "región de otro panel (no es perforación)",
+      "centro": [
+       60,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2400,
+       "areaInferior": 2400,
+       "areaNeta": 2400,
+       "errorArea": 0,
+       "areaParedes": 90,
+       "paredesEsperadas": 90,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2400,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 400,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1200,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 2,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 800,
+       "areaInferior": 800,
+       "areaNeta": 800,
+       "errorArea": 0,
+       "areaParedes": 30,
+       "paredesEsperadas": 30,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 800,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 11836,
+     "bytesSinHuecos": 9628,
+     "triangulos": 68,
+     "triangulosSinHuecos": 42,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 6
+    }
+   }
+  },
+  "solapa-mixto": {
+   "desc": "Solapa: corte abierto en U (3 lados) cerrado por un pliegue (región delimitada por corte y crease)",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     3200,
+     3200
+    ],
+    "total": 6400
+   },
+   "experimental": {
+    "paneles": 3,
+    "bruta": [
+     3200,
+     3200,
+     800
+    ],
+    "neta": [
+     2400,
+     3200,
+     800
+    ],
+    "totalNeto": 6400,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "mixto",
+      "area": 800,
+      "ocupadoPor": "P2",
+      "interpretacion": "región de otro panel (no es perforación)",
+      "centro": [
+       60,
+       40
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2400,
+       "areaInferior": 2400,
+       "areaNeta": 2400,
+       "errorArea": 0,
+       "areaParedes": 90,
+       "paredesEsperadas": 90,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2400,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 400,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1200,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3200,
+       "areaInferior": 3200,
+       "areaNeta": 3200,
+       "errorArea": 0,
+       "areaParedes": 60,
+       "paredesEsperadas": 60,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3200,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 2,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 800,
+       "areaInferior": 800,
+       "areaNeta": 800,
+       "errorArea": 0,
+       "areaParedes": 30,
+       "paredesEsperadas": 30,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 800,
+       "errorArea": 0,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 11836,
+     "bytesSinHuecos": 9628,
+     "triangulos": 68,
+     "triangulosSinHuecos": 42,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 6
+    }
+   }
+  },
+  "real-caja-simple (N0-B)": {
+   "desc": "Extracción real de Illustrator, caja simple con un hueco",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     2999.999707,
+     3000.000192
+    ],
+    "total": 5999.999899
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3000.000192,
+     2999.999707
+    ],
+    "neta": [
+     2900.000161,
+     2999.999707
+    ],
+    "totalNeto": 5899.999869,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 100.000031,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       35,
+       69.999999
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2900.000095,
+       "areaInferior": 2900.000095,
+       "areaNeta": 2900.000161,
+       "errorArea": 0.000066,
+       "areaParedes": 65.000001,
+       "paredesEsperadas": 65.000003,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2900.000095,
+       "errorArea": 0.000066,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 56,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1544,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3000.000095,
+       "areaInferior": 3000.000095,
+       "areaNeta": 2999.999707,
+       "errorArea": 0.000388,
+       "areaParedes": 55.000001,
+       "paredesEsperadas": 54.999998,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3000.000095,
+       "errorArea": 0.000388,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 9000,
+     "bytesSinHuecos": 6788,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  },
+  "real-compuesto": {
+   "desc": "Extracción real de Illustrator, trazado compuesto con un hueco",
+   "legacy": {
+    "paneles": 2,
+    "areas": [
+     2999.999707,
+     3000.000192
+    ],
+    "total": 5999.999899
+   },
+   "experimental": {
+    "paneles": 2,
+    "bruta": [
+     3000.000192,
+     2999.999707
+    ],
+    "neta": [
+     2900.000161,
+     2999.999707
+    ],
+    "totalNeto": 5899.999869,
+    "anillos": [
+     {
+      "panel": 0,
+      "tipo": "hueco",
+      "area": 100.000031,
+      "ocupadoPor": "vacío",
+      "interpretacion": "perforación",
+      "centro": [
+       35,
+       69.999999
+      ]
+     }
+    ],
+    "islas": [
+     1,
+     0
+    ],
+    "diagnosticos": []
+   },
+   "prototipo": {
+    "paneles": [
+     {
+      "panel": 0,
+      "huecos": 1,
+      "solido": {
+       "triangulos": 32,
+       "degenerados": 0,
+       "areaSuperior": 2900.000095,
+       "areaInferior": 2900.000095,
+       "areaNeta": 2900.000161,
+       "errorArea": 0.000066,
+       "areaParedes": 65.000001,
+       "paredesEsperadas": 65.000003,
+       "variedadCerrada": true,
+       "euler": 0,
+       "eulerEsperado": 0,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 8,
+       "area": 2900.000095,
+       "errorArea": 0.000066,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 56,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1544,
+       "sinCubrirEnMaterial": 0
+      }
+     },
+     {
+      "panel": 1,
+      "huecos": 0,
+      "solido": {
+       "triangulos": 12,
+       "degenerados": 0,
+       "areaSuperior": 3000.000095,
+       "areaInferior": 3000.000095,
+       "areaNeta": 2999.999707,
+       "errorArea": 0.000388,
+       "areaParedes": 55.000001,
+       "paredesEsperadas": 54.999998,
+       "variedadCerrada": true,
+       "euler": 2,
+       "eulerEsperado": 2,
+       "normalesMalOrientadas": 0
+      },
+      "arte": {
+       "triangulos": 2,
+       "area": 3000.000095,
+       "errorArea": 0.000388,
+       "uvIncoherentes": 0,
+       "muestrasEnHueco": 0,
+       "cubiertasEnHueco": 0,
+       "muestrasEnMaterial": 1600,
+       "sinCubrirEnMaterial": 0
+      }
+     }
+    ],
+    "glb": {
+     "bytes": 9000,
+     "bytesSinHuecos": 6788,
+     "triangulos": 54,
+     "triangulosSinHuecos": 28,
+     "errores": [],
+     "degenerados": 0,
+     "mallas": 4
+    }
+   }
+  }
+ },
+ "fallosPrototipo": []
+}

@@ -1,0 +1,513 @@
+{
+ "fecha": "2026-11-11T21:25:38.899Z",
+ "pasos": {
+  "controles": {
+   "orbita2": {
+    "antes": [
+     206,
+     74,
+     540,
+     390
+    ],
+    "despues": [
+     233,
+     107,
+     533,
+     325
+    ],
+    "deltaPx": 65
+   },
+   "orbita4": {
+    "antes": [
+     230,
+     75,
+     517,
+     389
+    ],
+    "despues": [
+     263,
+     79,
+     509,
+     342
+    ],
+    "deltaPx": 47
+   },
+   "resultado": {
+    "orbita2": true,
+    "orbita4": true,
+    "encuadrar": true,
+    "toleranciaJustificada": true
+   }
+  },
+  "shiftClic": {
+   "baseAntes": "0",
+   "base": {
+    "id": "2",
+    "estado": "Base set to P2",
+    "punto": [
+     164,
+     188
+    ]
+   },
+   "baseDespues": "2",
+   "pestanaAntes": "creases",
+   "pestanaDespues": "creases",
+   "mensaje": "Base cambiada a P2. El plegado se reinició.",
+   "metaDespues": "11 paneles · 10 pliegues · base P2",
+   "plegadoAntesNoNulo": true,
+   "plegadoDespuesCero": true,
+   "generalDespues": "0°",
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-1-shift-clic.png"
+  },
+  "material": {
+   "antes": {
+    "filas": [
+     "-60",
+     "60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "-60",
+     "-60"
+    ],
+    "base": "2",
+    "general": "+60°",
+    "seleccionado": "Pliegue C3 · P7 → P9 · -60°",
+    "pestana": "creases",
+    "espesor": "0,25",
+    "meta": "11 paneles · 10 pliegues · base P2",
+    "mensaje": {
+     "visible": false,
+     "texto": "Base cambiada a P2. El plegado se reinició.",
+     "severidad": "info",
+     "rol": "status",
+     "accion": null
+    },
+    "medida": {
+     "caja": [
+      233,
+      107,
+      533,
+      325
+     ],
+     "lienzo": [
+      748,
+      442
+     ],
+     "css": [
+      599,
+      354
+     ],
+     "dpr": 1.25,
+     "fondo": [
+      21,
+      20,
+      20
+     ],
+     "pixelesSilueta": 36615,
+     "cercaDelUmbralPct": 22.98,
+     "maxFueraSilueta": 55,
+     "tocaBorde": false,
+     "etiquetas": "false"
+    },
+    "caja": [
+     233,
+     107,
+     533,
+     325
+    ]
+   },
+   "despues": {
+    "filas": [
+     "-60",
+     "60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "-60",
+     "-60"
+    ],
+    "base": "2",
+    "general": "+60°",
+    "seleccionado": "Pliegue C3 · P7 → P9 · -60°",
+    "pestana": "material",
+    "espesor": "0,25",
+    "meta": "11 paneles · 10 pliegues · base P2",
+    "mensaje": {
+     "visible": true,
+     "texto": "Material aplicado: Kraft.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    },
+    "medida": {
+     "caja": [
+      234,
+      108,
+      533,
+      325
+     ],
+     "lienzo": [
+      748,
+      442
+     ],
+     "css": [
+      599,
+      354
+     ],
+     "dpr": 1.25,
+     "fondo": [
+      21,
+      20,
+      20
+     ],
+     "pixelesSilueta": 28109,
+     "cercaDelUmbralPct": 31.27,
+     "maxFueraSilueta": 55,
+     "tocaBorde": false,
+     "etiquetas": "false"
+    },
+    "caja": [
+     234,
+     108,
+     533,
+     325
+    ]
+   },
+   "mismaPose": true,
+   "cajaConKraftPx": 1,
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-2-material-kraft.png",
+   "vueltaBlanco": {
+    "filas": [
+     "-60",
+     "60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "60",
+     "-60",
+     "-60",
+     "-60"
+    ],
+    "base": "2",
+    "seleccionado": "Pliegue C3 · P7 → P9 · -60°",
+    "general": "+60°",
+    "caja": [
+     233,
+     107,
+     533,
+     325
+    ],
+    "deltaPx": 0
+   },
+   "mismaCamara": true
+  },
+  "mensajeHerramientas": {
+   "mensaje": "Material aplicado: Kraft.",
+   "recibe": [
+    "fit-view:propio",
+    "labels-toggle:propio",
+    "gesture-help-trigger:propio"
+   ],
+   "eventos": [
+    "pointerdown:labels-toggle",
+    "click:labels-toggle",
+    "pointerdown:labels-toggle",
+    "click:labels-toggle",
+    "pointerdown:gesture-help-trigger",
+    "click:gesture-help-trigger",
+    "pointerdown:gesture-help-trigger",
+    "click:gesture-help-trigger"
+   ],
+   "mensajeSigue": true,
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-3-mensaje-y-herramientas.png"
+  },
+  "materialRepetido": {
+   "mismaPose": true,
+   "mismaCamara": true
+  },
+  "oyentes": {
+   "labels-toggle": 1,
+   "fit-view": 1,
+   "app-menu-trigger": 1,
+   "global-message-close": 1,
+   "apply-thickness-btn": 1,
+   "material-preset": 1
+  },
+  "avisoBase": {
+   "baseAntes": "2",
+   "objetivo": "4",
+   "baseDespues": "4",
+   "mensaje": "Base cambiada a P4. El plegado se reinició.",
+   "severidad": "info",
+   "metaDespues": "11 paneles · 10 pliegues · base P4",
+   "pestanaAntes": "creases",
+   "pestanaDespues": "creases",
+   "plegadoAntesNoNulo": true,
+   "plegadoDespuesCero": true,
+   "generalDespues": "0°",
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-4a-aviso-base.png"
+  },
+  "espesor": {
+   "antes": {
+    "filas": [
+     "20",
+     "45",
+     "-45",
+     "45",
+     "45",
+     "-45",
+     "45",
+     "-45",
+     "-45",
+     "-45"
+    ],
+    "base": "4",
+    "general": "Mixto",
+    "seleccionado": "Pliegue C0 · P4 → P5 · +20°",
+    "pestana": "creases",
+    "espesor": "0,25",
+    "meta": "11 paneles · 10 pliegues · base P4",
+    "mensaje": {
+     "visible": false,
+     "texto": "Base cambiada a P4. El plegado se reinició.",
+     "severidad": "info",
+     "rol": "status",
+     "accion": null
+    },
+    "medida": {
+     "caja": [
+      263,
+      79,
+      509,
+      342
+     ],
+     "lienzo": [
+      748,
+      442
+     ],
+     "css": [
+      599,
+      354
+     ],
+     "dpr": 1.25,
+     "fondo": [
+      21,
+      20,
+      20
+     ],
+     "pixelesSilueta": 31416,
+     "cercaDelUmbralPct": 0.63,
+     "maxFueraSilueta": 55,
+     "tocaBorde": false,
+     "etiquetas": "false"
+    },
+    "caja": [
+     263,
+     79,
+     509,
+     342
+    ]
+   },
+   "despues": {
+    "filas": [
+     "20",
+     "45",
+     "-45",
+     "45",
+     "45",
+     "-45",
+     "45",
+     "-45",
+     "-45",
+     "-45"
+    ],
+    "base": "4",
+    "general": "Mixto",
+    "seleccionado": "Pliegue C0 · P4 → P5 · +20°",
+    "pestana": "material",
+    "espesor": "1,50",
+    "meta": "11 paneles · 10 pliegues · base P4",
+    "mensaje": {
+     "visible": true,
+     "texto": "Espesor aplicado: 1,50 mm.",
+     "severidad": "success",
+     "rol": "status",
+     "accion": null
+    },
+    "medida": {
+     "caja": [
+      263,
+      79,
+      511,
+      342
+     ],
+     "lienzo": [
+      748,
+      442
+     ],
+     "css": [
+      599,
+      354
+     ],
+     "dpr": 1.25,
+     "fondo": [
+      21,
+      20,
+      20
+     ],
+     "pixelesSilueta": 31933,
+     "cercaDelUmbralPct": 0.54,
+     "maxFueraSilueta": 55,
+     "tocaBorde": false,
+     "etiquetas": "false"
+    },
+    "caja": [
+     263,
+     79,
+     511,
+     342
+    ]
+   },
+   "mismaPose": true,
+   "desplazamientoCajaPx": 2,
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-4-espesor-1-5.png",
+   "mismaCamara": true
+  },
+  "espesorVuelta": {
+   "mismaPose": true,
+   "mismaCamara": true,
+   "medida": {
+    "caja": [
+     263,
+     79,
+     509,
+     342
+    ],
+    "lienzo": [
+     748,
+     442
+    ],
+    "css": [
+     599,
+     354
+    ],
+    "dpr": 1.25,
+    "fondo": [
+     21,
+     20,
+     20
+    ],
+    "pixelesSilueta": 31416,
+    "cercaDelUmbralPct": 0.63,
+    "maxFueraSilueta": 55,
+    "tocaBorde": false,
+    "etiquetas": "false"
+   }
+  },
+  "sincronia": {
+   "conPliegueA20": "Mixto",
+   "trasGeneral30": "+30°",
+   "captura": "tests/results/ebony-cep-dev7/capturas/estado-5-general-30.png"
+  },
+  "encuadrar": {
+   "antes": [
+    268,
+    87,
+    533,
+    328
+   ],
+   "despues": [
+    203,
+    75,
+    544,
+    390
+   ],
+   "deltaPx": 65,
+   "medidaDespues": {
+    "caja": [
+     203,
+     75,
+     544,
+     390
+    ],
+    "lienzo": [
+     748,
+     442
+    ],
+    "css": [
+     599,
+     354
+    ],
+    "dpr": 1.25,
+    "fondo": [
+     21,
+     20,
+     20
+    ],
+    "pixelesSilueta": 57645,
+    "cercaDelUmbralPct": 0.07,
+    "maxFueraSilueta": 55,
+    "tocaBorde": false,
+    "etiquetas": "false"
+   }
+  }
+ },
+ "veredictos": {
+  "c1_shiftClic": "APRUEBA",
+  "c7_avisoBase": "APRUEBA",
+  "c2_materialPose": "APRUEBA",
+  "c2_materialCamara": {
+   "veredicto": "APRUEBA",
+   "deltaPx": 0,
+   "tol": 0
+  },
+  "c3_repetidoPose": "APRUEBA",
+  "c3_repetidoCamara": {
+   "veredicto": "APRUEBA",
+   "deltaPx": 0,
+   "tol": 0
+  },
+  "c4_espesorPose": "APRUEBA",
+  "c4_espesorCamara15": {
+   "veredicto": "APRUEBA",
+   "deltaPx": 2,
+   "tol": 3
+  },
+  "c4_espesorCamaraVuelta": {
+   "veredicto": "APRUEBA",
+   "deltaPx": 0,
+   "tol": 0
+  },
+  "c5_sincronia": "APRUEBA",
+  "c6_ki39": "APRUEBA",
+  "c8_encuadrar": "APRUEBA",
+  "c9_consola": "APRUEBA"
+ },
+ "lienzo": {
+  "canvas": [
+   748,
+   442
+  ],
+  "css": [
+   599,
+   354
+  ],
+  "dpr": 1.25,
+  "ventana": [
+   601,
+   701
+  ],
+  "escalaSinCompensar": 1.2487479131886476
+ },
+ "erroresConsola": [],
+ "erroresSeleccion": 0,
+ "veredictoGlobal": "APRUEBA"
+}

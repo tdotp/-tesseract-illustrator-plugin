@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-11-03T20:40:41.680Z",
+ "nombre": "ebony-sombra-plano.glb",
+ "cancelar": false,
+ "manual": false,
+ "hoja": {
+  "captura": "tests/results/ebony-cep/capturas/glb-hoja-guardar.png",
+  "accionesVisibles": [
+   "export-glb-btn"
+  ]
+ },
+ "historial": [
+  "Exporting GLB…",
+  "GLB saved: /private/tmp/tesseract_ebony/ebony-sombra-plano.glb"
+ ],
+ "estado": "GLB saved: /private/tmp/tesseract_ebony/ebony-sombra-plano.glb",
+ "mensaje": {
+  "visible": true,
+  "texto": "GLB guardado en /private/tmp/tesseract_ebony/ebony-sombra-plano.glb",
+  "severidad": "success",
+  "rol": "status",
+  "accion": null
+ },
+ "hojaCerrada": true,
+ "captura": "tests/results/ebony-cep/capturas/glb-resultado-guardar.png",
+ "archivo": {
+  "ruta": "/private/tmp/tesseract_ebony/ebony-sombra-plano.glb",
+  "bytes": 33636,
+  "sha256": "ffafe55f101a84c40c34df19ced427287899cfe113c480b026020f03f95e16e0",
+  "errores": 0
+ },
+ "iguales": [
+  "glb-sombraPlano.glb",
+  "real-sombra-plano.glb"
+ ],
+ "erroresConsola": []
+}

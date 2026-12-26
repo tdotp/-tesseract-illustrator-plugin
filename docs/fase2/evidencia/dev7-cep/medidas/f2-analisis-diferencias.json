@@ -1,0 +1,463 @@
+{
+ "referencia": "docs/release/evidencia/maduracion/glb/glb-activo60.glb",
+ "cep": "/private/tmp/tesseract_ebony/ dev7-n0a-activo-60.glb",
+ "bytes": [
+  68108,
+  68108
+ ],
+ "jsonIgual": true,
+ "atributosDistintos": [
+  {
+   "malla": "mesh_6",
+   "attr": "NORMAL",
+   "componentesDistintos": 60,
+   "de": 396
+  }
+ ],
+ "normales": {
+  "totalRef": 1074,
+  "totalCep": 1074,
+  "vectoresDistintos": 60,
+  "nanOInf": 0,
+  "noUnitarias": 0,
+  "anguloMaxGrados": 0.009774237945185862
+ },
+ "conformidad": {
+  "ref": 0,
+  "cep": 0
+ },
+ "analisisGeometricoIgual": true,
+ "analisisCep": {
+  "mallas": 37,
+  "conTextura": 0,
+  "paneles": 5,
+  "areasSuperiores": [
+   3.362,
+   3.362,
+   3.448,
+   1579.942,
+   1600.012
+  ],
+  "triangulosPaneles": [
+   22,
+   32,
+   4,
+   4,
+   4
+  ],
+  "degenerados": 0,
+  "estancas": 1,
+  "uniones": 6,
+  "abiertas": 18,
+  "repetidas": 0,
+  "detalle": [
+   {
+    "nodo": 0,
+    "textura": false,
+    "triangulos": 22,
+    "degenerados": 0,
+    "areaSuperiorMm2": 1579.942,
+    "estanca": false,
+    "aristasEnT": 6,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 1,
+    "textura": false,
+    "triangulos": 24,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 2,
+    "textura": false,
+    "triangulos": 16,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 3,
+    "textura": false,
+    "triangulos": 24,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 8
+   },
+   {
+    "nodo": 4,
+    "textura": false,
+    "triangulos": 24,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 5,
+    "textura": false,
+    "triangulos": 24,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 6,
+    "textura": false,
+    "triangulos": 44,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 7,
+    "textura": false,
+    "triangulos": 32,
+    "degenerados": 0,
+    "areaSuperiorMm2": 1600.012,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 8,
+    "textura": false,
+    "triangulos": 12,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 9,
+    "textura": false,
+    "triangulos": 20,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 10,
+    "textura": false,
+    "triangulos": 24,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 11,
+    "textura": false,
+    "triangulos": 32,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 13
+   },
+   {
+    "nodo": 12,
+    "textura": false,
+    "triangulos": 12,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": true,
+    "aristasEnT": 0,
+    "aristasAbiertas": 0,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 13,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 14,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 3.448,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 15,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 16,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 3.362,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 17,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 18,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 19,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 20,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 21,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 22,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 3.362,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 23,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 24,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 25,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 26,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 27,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 28,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 29,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 30,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 31,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 32,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 33,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 34,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 35,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   },
+   {
+    "nodo": 36,
+    "textura": false,
+    "triangulos": 4,
+    "degenerados": 0,
+    "areaSuperiorMm2": 0,
+    "estanca": false,
+    "aristasEnT": 0,
+    "aristasAbiertas": 6,
+    "aristasRepetidas": 0
+   }
+  ]
+ }
+}
