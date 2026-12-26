@@ -17,7 +17,7 @@
 | Rama de preservación `legacy/v0.9` en el repositorio oficial | **Hecho** (→ `c14540e`). Las descargas desde GitHub equivalen exactamente a `c14540e` |
 | Integración de V3 conservando ambas historias | **Preparada y validada en local**, en la rama `integracion/consolidacion-oficial` |
 | `tdotp/tesseract-v3-audit` → privado | **Hecho** (verificado con la API); contenido intacto |
-| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El push espera la autorización expresa, las confirmaciones del §5.1 y las baterías completas (§6.1) |
+| Publicar la integración en `main` del repositorio oficial | **DETENIDO antes del push.** Primero por la licencia propietaria de V3. **La licencia ya está decidida y aplicada en local** (PolyForm Shield 1.0.0, §5.1). El 2026-12-26 el titular pidió una última revisión antes de publicar. Quedan pendientes los derechos de texturas, troquel y documentación, y qué hacer con las etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)) |
 | `origin` → repositorio oficial | **No cambiado**, porque la consolidación no se completó. `origin` sigue en `tesseract-v3-audit` (ahora privado); el oficial está como remoto `oficial` |
 
 ## 1. Inventario antes de operar (verificado con la API de GitHub y `git ls-remote`)
@@ -134,9 +134,9 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | `reference/legacy-baseline/`, `panel/` | Derivados del plugin 0.9 (mismo autor) | MIT de origen | No, si se conserva el aviso MIT |
 | `LICENSE` de V3 | Copiado de `tesseract-web` (mismo titular) | Propietaria | Es el texto a sustituir |
 | three.js r132 (`three.min.js`) | Three.js Authors | MIT (cabecera presente) | No |
-| `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera | No (conviene añadir el aviso) |
+| `OrbitControls.js` r132 | Three.js Authors | MIT; el archivo no trae cabecera. Idéntico byte a byte al oficial de r132 (`d4f83a29…`) | No. El texto MIT se añadió en `third_party/licenses/three-r132-MIT.txt` el 2026-12-26 |
 | esbuild 0.28.2 | Evan Wallace | MIT; solo herramienta de build, no se distribuye | No |
-| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | No: el usuario confirmó el 2026-12-26 que son suyas (§5.1) |
+| Texturas de `ui/materiales/` | Cuatro PNG de 5016 px aportados por el usuario como propios (huellas en `tools/materiales/manifiesto.json`) | PolyForm Shield 1.0.0, como el resto de V3 | **Pendiente.** El usuario dijo el 2026-12-26 que son suyas; ese mismo día se comprobó que proceden de imágenes generadas con ChatGPT ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.1) |
 | `linkedin_logo.svg` | Marca de LinkedIn | Marca registrada, no es una licencia de código | No; uso de enlace al perfil, según las normas de marca de LinkedIn |
 | Documentación y evidencias | Usuario | Propietaria (bajo `LICENSE`) | Decidir si van con la misma licencia o con CC BY 4.0 |
 | Código de Adobe | — | — | No se incluye `CSInterface.js`; el panel usa `window.__adobe_cep__` |
@@ -174,9 +174,9 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 - El paquete CEP no incluye hoy el archivo de licencia. Al distribuir V3 habría que incluirlo, lo que es un cambio de build y requiere autorización.
 
 **Pendiente antes de publicar:**
-1. ~~Autorización expresa del push al repositorio oficial~~: **concedida el 2026-12-26** (`main` sin forzar, etiquetas `v3.0.0-rc.1` y `v3.0.1-rc.1`, y `origin` al oficial; sin Releases ni binarios).
+1. **Autorización expresa del push al repositorio oficial: pendiente.** Se concedió y **se retiró** el mismo 2026-12-26, antes de publicar nada, para hacer una última revisión.
 2. ~~Confirmar que «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son el mismo titular~~: **confirmado por el usuario el 2026-12-26** («Sí, soy yo»).
-3. ~~Confirmar los derechos sobre las cuatro texturas originales~~: **el usuario confirmó el 2026-12-26 que son suyas** y que puede publicarlas con esta licencia.
+3. **Derechos: pendiente.** Texturas (el usuario dijo que son suyas, pero los archivos de origen indican que se generaron con IA), troquel «Caja Botánica», documentación y logotipo. Ver [`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) §3.
 4. ~~Autorizar la actualización de la guarda de git de `tests/node/isolation.test.mjs`~~: **autorizada y aplicada el 2026-12-26** (§6.1).
 5. ~~Repetir las baterías completas~~: hecho el 2026-11-20 sobre `bccdb94`, sin regresiones (§6.1).
 6. Recomendado: revisión por un abogado del país del titular.
@@ -190,7 +190,7 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 | 3 | Etiquetas RC | `v3.0.0-rc.1` → `7258524` y `v3.0.1-rc.1` → `1f83f82`; objetos de etiqueta `fd574bf` y `96cc26c` sin cambios |
 | 4 | Archivos funcionales de `3.0.1-rc.1` | Árboles idénticos a `1f83f82` en `src`, `ui`, `panel`, `experimental`, `tools`, `tests`, `reference`, `third_party`, `LICENSE`, `package.json` y `pnpm-lock.yaml`. El bundle reconstruido desde la integración da `main.js` `955a3b9a…`, el fingerprint validado |
 | 5 | Secretos y archivos sensibles | 0 patrones de secretos en todo el historial integrado; 0 archivos `.env`, `.p12`, `.pem`, `.key`, `.zip` o `.zxp`; `historico/` sin rutas personales |
-| 6 | Pruebas | Sin regresiones funcionales (§6.1). Solo fallan los E1 conocidos y la guarda de git, que está pendiente de autorización |
+| 6 | Pruebas | Sin regresiones funcionales. Todos los fallos clasificados en el §6.2: ninguno es del producto |
 | 7 | RC instalado | Árbol del slot `6628de5b…` (`drwx------`), igual antes y después. `main.js` `955a3b9a…` |
 
 ### 6.1 Pruebas sobre la integración
@@ -219,6 +219,41 @@ La construcción fue explícita (`read-tree` + `commit-tree`), sin heurísticas 
 **Conclusión:** sin regresiones funcionales.
 
 **Ejecución anterior, interrumpida:** sobre el candidato `bd6c300` (sin la licencia nueva), quedó colgada unas 17 horas en `tests/browser/a8.test.mjs`, sin Chrome activo; lo probable es que el equipo entrara en reposo. Se detuvo a las 18:19 UTC. Registro: `.scratch/consolidacion/baterias-candidato-bd6c300-interrumpidas.log`.
+
+### 6.2 Repetición del 2026-12-26 y clasificación de los fallos
+
+**Ejecución:** las tres baterías sobre la integración `16e55ae`, de 05:18 a 05:45 UTC, con el RC en el slot e Illustrator cerrado. Los cambios posteriores son solo de documentación. No se modificó ningún golden ni criterio.
+
+| Batería | Correctas | Fallidas | Omitidas |
+|---|---|---|---|
+| `run-all`, Node | 658 de 664 | 4 | 2 |
+| `run-all`, navegador | 147 de 148 | 1 | 0 |
+| `run-all`, producto | **231 de 231** | 0 | 0 |
+| `run-experimental` | 520 de 521 | 1 | 0 |
+| `run-historico`, Node | 658 de 663 | 3 | 2 |
+| `run-historico`, navegador | 147 de 148 | 1 | 0 |
+
+**Son 10 fallos, de 6 pruebas distintas:**
+
+| Clase | Prueba | Veces | Causa | Cómo se demostró |
+|---|---|---|---|---|
+| **Producto** | — | **0** | — | — |
+| **Aislamiento** | `verify-isolation.sh` termina con código 0 | 2 | Exige que no haya ninguna copia de V3 instalada, y el RC lo está | Con una carpeta de usuario temporal y vacía, sin tocar el RC, pasan: 11/11 en la integración y 11/11 en la versión histórica |
+| **Aislamiento** | Dry-run correcto del instalador | 2 | La misma | La misma |
+| **Aislamiento** | El instalador no deja residuos | 2 | La misma | La misma |
+| **Aislamiento** | Aislamiento de extensiones CEP (experimental) | 1 | La misma | Con la carpeta temporal pasa: 11/11 en `f2a3-bundle` |
+| **Entorno** | A9 · golden de interfaz del plugin original | 2 | Chrome 159 escribe `background: none` donde antes escribía `background: transparent` | Con Chrome 147, 32/32 en las dos versiones. Es la única diferencia |
+| **Entorno** | Inventario informativo de APIs | 1 | Escribe en `tests/results/`, una carpeta sin versionar que no existe en un clon nuevo | Sin la carpeta, 6/7; con ella, 7/7 |
+
+**Las 2 omitidas** son también esperadas:
+- una quedó sustituida por otra prueba en A6.5;
+- la otra lee un GLB de `../TESSERACT_MEJORA`, fuera del repositorio.
+
+**La guarda de git** ya pasa, tras la actualización autorizada el 2026-12-26.
+
+**Lo que esto no demuestra.** «0 fallos de producto» no significa que el producto no tenga defectos. Varias pruebas fijan a propósito los defectos conocidos del motor predeterminado, como los 11 de 13 paneles de la Caja Botánica (KI-04, KI-22), y por eso salen en verde. Ver [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) y el README §4.
+
+**Pendiente de autorización:** corregir las dos pruebas de entorno. En la primera habría que aceptar las dos formas equivalentes del estilo; en la segunda, crear la carpeta antes de escribir.
 
 ## 7. Estado final de repositorios y remotos
 

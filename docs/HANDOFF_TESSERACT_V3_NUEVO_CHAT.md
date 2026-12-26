@@ -14,7 +14,7 @@
 
 ### 0.1 Orden de lectura
 
-1. **Este documento**, completo, y [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) (repositorio oficial, versión original v0.9.0-beta, licencias).
+1. **Este documento**, completo, y [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) (repositorio oficial, versión original v0.9.0-beta) y [`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md) (licencias y derechos pendientes).
 2. [`release/TESSERACT_V3_RC_3.0.1-rc.1.md`](release/TESSERACT_V3_RC_3.0.1-rc.1.md): el RC vigente, su identidad, la validación y el **rollback (§6)**.
 3. [`release/REGISTRO_DE_VERSIONES.md`](release/REGISTRO_DE_VERSIONES.md): versiones, fingerprints, etiquetas y publicación.
 4. [`../HANDOFF.md`](../HANDOFF.md): §2 (límites de modificación) y §45–§50 (estado reciente). El resto de `HANDOFF.md` es historia; no hace falta leerlo entero.
@@ -234,7 +234,7 @@ Salvo instrucción nueva, explícita y fechada del usuario, **no**:
   - hacer push a `tesseract-v3-audit`, que ahora es un archivo.
 - **Commits:** añadir trailers de coautoría de IA.
 
-**Pendiente:** la autorización del push al repositorio oficial y los puntos del §5.1 de la consolidación. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
+**Pendiente (2026-12-26):** la autorización del push al repositorio oficial, los derechos sobre texturas, troquel y documentación, y qué hacer con las etiquetas RC ([`LICENCIAS_Y_DERECHOS.md`](LICENCIAS_Y_DERECHOS.md)). El push se autorizó y se retiró ese mismo día, sin publicar nada. La licencia ya está decidida: PolyForm Shield 1.0.0. El cierre de la consolidación (pasos exactos en [`CONSOLIDACION_REPOSITORIOS.md`](CONSOLIDACION_REPOSITORIOS.md) §8).
 
 ## 12. Cómo trabajar en un chat nuevo
 

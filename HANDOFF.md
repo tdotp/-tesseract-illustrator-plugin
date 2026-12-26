@@ -1,6 +1,8 @@
 # HANDOFF — Tesseract V3 (actualizado: **3.0.1-dev.6 EN BANCO (2026-11-10): B/C acotadas e informe H0; sin instalar; sin push** · **EBONY A2 COMPLETADA (2026-11-09): baseline de interfaz `3.0.1-dev.5` congelado; RC `3.0.0-rc.1` instalado** · **LÍNEA DE PRODUCTO 3.0.1-dev.1 (D-0, 2026-11-01): robustez de estado y GLB conforme; RC restaurado en la instalación** · **RELEASE CANDIDATE 3.0.0-rc.1 PREPARADO** (APTO CON RESERVAS; validado en Illustrator real; experimental instalado; nada publicado) · **F2A-3 ENTREGA 2 COMPLETADA** (I-5…I-7: instalación aislada, interfaz experimental, validación en Illustrator REAL; bundle experimental INSTALADO en `~/Library/…/CEP/extensions/tesseract-v3-experimental`; `src/` sin cambios, `dist-a9`) · F2A-3 Entrega 1 completada (I-1…I-4) · F2A-3 propuesta auditada (viable con condiciones C-01…C-03) · F2A-2P cerrada (optimización experimental, resultados idénticos) · F2A-2R cerrada (H-01 y H-02 corregidos) · F2A-2 entregada (adaptador experimental a `PanelModel` v1 y árbol de plegado en `experimental/plegado/`, NO integrado) · F2A-1 aprobada · F2A-0 aprobada · F1 cerrada (1cc1065) · F2A-3/F2B NO iniciadas; V3 NO instalada · 2026-10-27)
 
-> **ESTADO MÁS RECIENTE (2026-11-20, consolidación): repositorio oficial `tdotp/-tesseract-illustrator-plugin` (v0.9.0-beta, MIT). Integración de V3 preparada en local y DETENIDA antes del push por la licencia; `tesseract-v3-audit` PRIVADO como respaldo. RC `3.0.1-rc.1` instalado; B3 no iniciado. Ver §51 y [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).**
+> **ESTADO MÁS RECIENTE (2026-12-26): última revisión antes de publicar. V3 NO publicada en el repositorio oficial; push NO autorizado. Pendientes: derechos de texturas, troquel y documentación, y etiquetas RC. RC `3.0.1-rc.1` instalado sin cambios. Ver §53 y [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md).**
+>
+> **(anterior, 2026-11-20, consolidación) repositorio oficial `tdotp/-tesseract-illustrator-plugin` (v0.9.0-beta, MIT). Integración de V3 preparada en local y DETENIDA antes del push por la licencia; `tesseract-v3-audit` PRIVADO como respaldo. RC `3.0.1-rc.1` instalado; B3 no iniciado. Ver §51 y [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md).**
 >
 > **(anterior, 2026-11-20) RC `3.0.1-rc.1` instalado; repositorio publicado en `tdotp/tesseract-v3-audit` (público, rama predeterminada `main`); B3 no iniciado. Leer primero [`docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md`](docs/HANDOFF_TESSERACT_V3_NUEVO_CHAT.md), sección «Lee esto primero». Estado en §50.**
 >
@@ -675,3 +677,14 @@ Informe completo: [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPO
 - **Detalle y pendientes:** [`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §5.1. Pendientes: autorización del push, titularidad, texturas, guarda de git, baterías completas y revisión legal recomendada.
 - **Baterías:** repetidas sobre la integración `bccdb94` (con la licencia) y sin regresiones funcionales. Producto 231/231, experimental 520/521 (E1), navegador en verde. Solo fallan los E1 conocidos y la guarda de git (detalle en el §6.1 de la consolidación). La ejecución anterior se colgó unas 17 h por el reposo del equipo.
 - **Sin cambios:** código funcional, motores, RC instalado. B3 no iniciado.
+
+## 53. Revisión previa a la publicación (2026-12-26)
+
+- **Publicación detenida por el titular** antes de subir nada. El push se había autorizado ese mismo día y se retiró. Oficial, `v0.9.0-beta` y su Release: sin cambios.
+- **Confirmado por el titular:** «Tatto_Posada», «Gerardo Calambas - Tatto» y «TesserArt» son la misma persona.
+- **Guarda de git** (`tests/node/isolation.test.mjs`): actualizada con autorización. Acepta solo los dos nombres del titular y los dos repositorios de `tdotp`.
+- **Licencias y derechos:** [`docs/LICENCIAS_Y_DERECHOS.md`](docs/LICENCIAS_Y_DERECHOS.md). Las texturas proceden de imágenes generadas con ChatGPT, y falta confirmar la procedencia del troquel «Caja Botánica».
+- **Baterías repetidas** sobre `16e55ae` y clasificadas ([`docs/CONSOLIDACION_REPOSITORIOS.md`](docs/CONSOLIDACION_REPOSITORIOS.md) §6.2): 0 fallos de producto, 7 de aislamiento y 3 de entorno. Sin tocar goldens ni criterios.
+- **README:** nueve materiales a partir de cuatro imágenes, los dos motores, requisitos y limitaciones reales.
+- **Añadido:** texto MIT de three.js r132 en `third_party/licenses/`.
+- **Sin cambios:** código funcional, motores, dependencias y RC instalado. B3 no iniciado.
