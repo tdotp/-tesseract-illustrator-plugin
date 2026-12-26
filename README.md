@@ -191,4 +191,3 @@ Clasificación y pruebas de cada caso: [`docs/CONSOLIDACION_REPOSITORIOS.md`](do
 
 - Illustrator es el único editor vectorial. Se conservan CEP/Chromium y three.js r132.
 - Ningún cambio de código funcional, del motor geométrico, del renderizador ni de la exportación sin autorización del autor.
-- Commits de autor único, sin trailers de coautoría de IA. Sin push, firma ni distribución sin autorización expresa.
